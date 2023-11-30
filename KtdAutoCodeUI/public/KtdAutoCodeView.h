@@ -1,0 +1,216 @@
+/**
+ * @copyright   Shanghai Kuntai Software Technology Co., Ltd. 2023
+ * @license     Shanghai Kuntai Private license.
+ * @author      Kuntai
+ * @file        KtdAutoCodeView.h
+ * @brief       Auto Code View class
+ */
+
+#ifndef KtdAutoCodeView_H
+#define KtdAutoCodeView_H
+
+// Qt
+#include <QBoxLayout>
+#include <QFileDialog>
+#include <QLabel>
+#include <QPaintEvent>
+#include <QVariant>
+#include <QWidget>
+
+// Kt
+#include "KtdBaseView.h"
+
+// Ktd
+#include "KtdAutoCodeDefine.h"
+#include "KtdAutoCodeUI.h"
+
+class QWidget;
+class QResizeEvent;
+class KtwActivityBar;
+class KtdAutoCodeParam;
+class KtwOutputPanel;
+class KtdAtcControlPanel;
+class KtdAtcTablePanel;
+class KtdAtcActionExtendPanel;
+class KtdAtcPropertyPanel;
+class KtdAtcPropertyParam;
+class KtdAtcPrimarySideBar;
+
+/**
+ * @brief Class KtdAutoCodeView
+ */
+class ExportedByKtdAutoCodeUI KtdAutoCodeView : public KtdBaseView {
+    Q_OBJECT;
+    // Q_DISABLE_COPY(KtdAutoCodeView);
+
+public: // base Construct
+    explicit KtdAutoCodeView(QWidget* parent = nullptr);
+    virtual ~KtdAutoCodeView() override;
+
+signals:
+    /**
+     * @brief want show document
+     *
+     * @param content tab index
+     * @return
+     */
+    void contentChange(QVariant text);
+
+    /**
+     * @brief
+     *
+     */
+    void sendLoadFile(QString path);
+
+    /**
+     * @brief signal for primarySideBar hide
+     *
+     */
+    void sendPrimarySideBarHide(bool state, QString iid);
+
+public:
+    /**
+     * @brief Build Dialog
+     *
+     * @return int error code
+     */
+    int build() override;
+
+    /**
+     * @brief close PrimarySideBar
+     */
+    void closePrimarySideBar();
+
+    /**
+     * @brief get IID
+     *
+     * @return QString IID String
+     */
+    QString getIID() const override;
+
+    /**
+     * @brief update tool expand
+     *
+     */
+    void toggleActionExtendPanel(QString iid);
+
+    /**
+     * @brief toggle Code Control Panel
+     *
+     */
+    void toggleImageControlPanel(QString iid);
+
+    /**
+     * @brief toggle Table Panel
+     *
+     */
+    void toggleTablePanel(QString iid);
+
+    /**
+     * @brief toggle Panel Output
+     */
+    void toggleOutputPanel(QString iid);
+
+    /**
+     * @brief update MainExpand(
+     *
+     */
+    void togglePrimarySideBar();
+
+    /**
+     * @brief toggle Panel Property
+     *
+     */
+    void togglePropertyPanel(QString iid);
+
+    /** @brief Set Params to Dialog */
+    virtual int UpdateDialog() override;
+
+    /**
+     * @brief update Table Panel
+     *
+     * @return KtCode
+     */
+    KtCode updateTablePanel();
+
+    /** @brief Update Params From Dialog */
+    virtual int UpdateInfos() override;
+
+    /** @brief Update dialog Sensitivity */
+    virtual void UpdateSensitivity() override;
+
+public slots:
+
+    /**
+     * @brief Slot callback for update footer
+     * @param footerStr string
+     * @return void
+     */
+    void onFooterMessage(const QString& footerStr);
+
+    /**
+     * @brief on Panel Img Property Changed
+     */
+    void onPanelPropertyChanged();
+
+private:
+    /**
+     * @brief init tool active layout
+     * @param parent parent widget
+     * @param layout layout for add widget
+     *
+     */
+    void initActivityBarLayout(QWidget* parent, QBoxLayout* layout);
+
+    /**
+     * @brief init image parse area layout
+     * @param parent parent widget
+     * @param layout layout for add widget
+     *
+     */
+    // void initImageControlLayout(QWidget* parent, QBoxLayout* layout);
+
+    /**
+     * @brief init Img Parse Layout
+     * @param parent parent widget
+     * @param layout layout for add widget
+     */
+    void initImageLayout(QWidget* parent, QBoxLayout* layout);
+
+    /**
+     * @brief init message
+     * @param parent parent widget
+     * @param layout layout for add widget
+     *
+     */
+    void initOutputLayout(QWidget* parent, QBoxLayout* layout);
+
+    /**
+     * @brief init property Layout
+     * @param parent parent widget
+     * @param layout layout for add widget
+     *
+     */
+    // void initPropertyLayout(QWidget* parent, QBoxLayout* layout);
+
+    /**
+     * @brief init tool expand bar Layout
+     * @param parent parent widget
+     * @param layout layout for add widget
+     *
+     */
+    // void initActionExtendLayout(QWidget* parent, QBoxLayout* layout);
+
+public:
+    KtdAutoCodeParam_spr parameter; // parameter
+    KtdAutoCodeCore_spr  core;      // core inside
+private:
+    KtdHeader*            _header;         // header widget
+    QWidget*              _center;         // center widget
+    KtdFooter*            _footer;         // footer widget
+    KtwActivityBar*       _activityBar;    // activity bar
+    KtdAtcPrimarySideBar* _primarySideBar; // main expand frame
+    KtwOutputPanel*       _panelOutput;    // Panel law check
+    KtdAtcTablePanel*     _panelTable;     // Img parse
+};
+#endif

@@ -1,0 +1,10 @@
+NameSuffix,ID,Name,ParamString,DataType,TCKind,DefaultValue,CATAttrInOut,IsList,IsOnTree,Component,Count,IsParamDlg,Unit,Author,CreateDate,Notes
+Param,1,KtmListOfTemp,receiverTable,KtmListOfTemp,,,,,,,0,,,Kevin,2023-07-27,
+Param,2,Property Param shared pointer,propParam,KtdAtcPropertyParam_spr,,nullptr,,,,,0,,,Kevin,2023-10-05,
+Param,3,File Name,FileName,QString,,,sp_IN,,,,0,,,Kevin,2022-10-13,
+Param,4,File Path,FilePath,QString,,,sp_IN,,,,0,,,Kevin,2022-10-13,
+Param,100,Is Modified,isModified,bool,,0,,,,,0,,,Kevin,2023-06-19,
+$NamePrefix,Ktd,the prefix,,,,,,,,,,,,,,
+$NameMiddle,AutoCode,the middle name,,,,,,,,,,,,,,
+$NameSpace,Kt,$Name Space,,,,,,,,,,,,,,
+$AppendFunction,append,the append function name,,,,,,,,,,,,,,

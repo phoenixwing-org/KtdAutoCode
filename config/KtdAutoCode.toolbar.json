@@ -1,0 +1,172 @@
+{
+    "document": "cn.kuntai.doc.KtdAutoCode",
+    "version": "V1.0",
+    "actions": [
+        {
+            "iid": "cn.kt.doc.KtdAutoCodeView.open",
+            "text": "Open",
+            "iconPath": "ktd-image-menu-open-folder.svg"
+        },
+        {
+            "iid": "cn.kt.doc.KtdAutoCodeView.zoomIn",
+            "text": "ZoomIn",
+            "iconPath": "ktd-image-menu-zoom-in.svg"
+        },
+        {
+            "iid": "cn.kt.doc.KtdAutoCodeView.zoomOut",
+            "text": "ZoomOut",
+            "iconPath": "ktd-image-menu-zoom-out.svg"
+        },
+        {
+            "iid": "cn.kt.doc.receiver.ActionExtendPanel",
+            "text": "Tool",
+            "iconPath": "ktd-receiver-toolbar-tool.svg"
+        },
+        {
+            "iid": "cn.kt.doc.receiver.control.panel",
+            "text": "Cont.",
+            "iconPath": "ktd-receiver-toolbar-control.svg"
+        },
+        {
+            "iid": "cn.kt.doc.receiver.TablePanel",
+            "text": "Table",
+            "iconPath": "ktd-receiver-toolbar-image.svg"
+        },
+        {
+            "iid": "cn.kt.doc.receiver.PropertyPanel",
+            "text": "Props",
+            "iconPath": "ktd-receiver-toolbar-property.svg"
+        },
+        {
+            "iid": "cn.kt.doc.receiver.OutputPanel",
+            "text": "Output",
+            "iconPath": "cn.kt.doc.receiver.OutputPanel.svg"
+        },
+        {
+            "iid": "cn.kt.doc.KtdAutoCode.toolExpand.close",
+            "text": "",
+            "iconPath": "cn.kt.doc.KtdAutoCode.toolExpand.close.svg"
+        },
+        {
+            "iid": "cn.kt.doc.KtdAutoCode.toolExpand.copy",
+            "text": "",
+            "iconPath": "cn.kt.doc.KtdAutoCode.toolExpand.copy.svg"
+        },
+        {
+            "iid": "cn.kt.doc.KtdAutoCode.toolExpand.intersection",
+            "text": "",
+            "iconPath": "ktd-receiver-tool-expand-intersection.svg"
+        },
+        {
+            "iid": "cn.kt.doc.KtdAutoCode.toolExpand.clip",
+            "text": "",
+            "iconPath": "ktd-receiver-tool-expand-clip.svg"
+        },
+        {
+            "iid": "cn.kt.doc.KtdAutoCode.toolExpand.revoke",
+            "text": "",
+            "iconPath": "ktd-receiver-tool-expand-revoke.svg"
+        },
+        {
+            "iid": "cn.kt.doc.KtdAutoCode.toolExpand.reduce",
+            "text": "",
+            "iconPath": "ktd-receiver-tool-expand-reduce.svg"
+        },
+        {
+            "iid": "cn.kt.doc.KtdAutoCode.toolExpand.amplify",
+            "text": "",
+            "iconPath": "ktd-receiver-tool-expand-amplify.svg"
+        },
+        {
+            "iid": "cn.kt.doc.KtdAutoCode.toolExpand.save",
+            "text": "Save",
+            "iconPath": "ktd-receiver-tool-expand-save.svg"
+        },
+        {
+            "iid": "cn.kt.doc.KtdAutoCodeView.refresh",
+            "text": "Refresh",
+            "iconPath": "ktd-receiver-tool-expand-re.svg"
+        },
+        {
+            "iid": "cn.kt.doc.KtdAutoCodeView.showGrid",
+            "text": "Grid"
+        },
+        {
+            "iid": "cn.kt.doc.KtdAutoCodeView.showImage",
+            "text": "Table"
+        },
+        {
+            "iid": "cn.kt.doc.KtdAutoCodeView.showRuler",
+            "text": "Ruler"
+        },
+        {
+            "iid": "cn.kt.doc.KtdAutoCodeView.showSeries",
+            "text": "Series"
+        },
+        {
+            "iid": "cn.kt.doc.KtdAutoCodeView.showColorBar",
+            "text": "Color Bar"
+        }
+    ],
+    "toolbars": [
+        {
+            "iid": "cn.kuntai.module.KtdAutoCode.main",
+            "text": "Auto Code Main Toolbar",
+            "actions": [
+                "cn.kt.doc.KtdAutoCodeView.open",
+                "cn.kt.doc.KtdAutoCodeView.refresh"
+            ]
+        },
+        {
+            "iid": "cn.kuntai.module.KtdAutoCode.left",
+            "text": "Auto Code Active Toolbar",
+            "actions": [
+                "cn.kt.doc.receiver.ActionExtendPanel",
+                "cn.kt.doc.receiver.control.panel",
+                "cn.kt.doc.receiver.PropertyPanel",
+                "cn.kt.doc.receiver.TablePanel",
+                "cn.kt.doc.receiver.OutputPanel"
+            ]
+        },
+        {
+            "iid": "cn.kuntai.module.KtdAutoCode.toolExpand1",
+            "text": "Auto Code toolExpand Toolbar",
+            "actions": [
+                "cn.kt.doc.KtdAutoCode.toolExpand.close",
+                "cn.kt.doc.KtdAutoCodeView.open",
+                "cn.kt.doc.KtdAutoCode.toolExpand.copy",
+                "cn.kt.doc.KtdAutoCode.toolExpand.intersection",
+                "cn.kt.doc.KtdAutoCode.toolExpand.clip"
+            ]
+        },
+        {
+            "iid": "cn.kuntai.module.KtdAutoCode.toolExpand2",
+            "text": "Auto Code toolExpand Toolbar",
+            "actions": [
+                "cn.kt.doc.KtdAutoCode.toolExpand.revoke",
+                "cn.kt.doc.KtdAutoCode.toolExpand.reduce",
+                "cn.kt.doc.KtdAutoCode.toolExpand.amplify",
+                "cn.kt.doc.KtdAutoCode.toolExpand.save",
+                "cn.kt.doc.KtdAutoCodeView.refresh"
+            ]
+        },
+        {
+            "iid": "cn.kuntai.module.KtdAutoCode.ImageControl1",
+            "text": "Auto Code ImageControl1 Toolbar",
+            "actions": [
+                "cn.kt.doc.KtdAutoCodeView.showGrid",
+                "cn.kt.doc.KtdAutoCodeView.showImage",
+                "cn.kt.doc.KtdAutoCodeView.showRuler"
+            ]
+        },
+        {
+            "iid": "cn.kuntai.module.KtdAutoCode.ImageControl2",
+            "text": "Auto Code ImageControl1 Toolbar",
+            "actions": [
+                "cn.kt.doc.KtdAutoCodeView.showSeries",
+                "cn.kt.doc.KtdAutoCodeView.showColorBar"
+            ]
+        }
+    ],
+    "note": "This is actions for receiver document"
+}

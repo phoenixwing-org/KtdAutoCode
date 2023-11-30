@@ -1,0 +1,91 @@
+/**
+ * @copyright   Shanghai Kuntai Software Technology Co., Ltd. 2023
+ * @license     Shanghai Kuntai Private license.
+ * @author      Kuntai
+ * @file        KtdAutoCodeCmd.h
+ * @version		V1.0
+ * @brief		Command class
+ */
+
+#ifndef KtdAutoCodeCmd_H
+#define KtdAutoCodeCmd_H
+
+// Kt
+#include "KtdAutoCodeDefine.h"
+#include "KtdAutoCodeUI.h"
+#include "KtdBaseCmd.h"
+
+/**
+ * @brief Class KtdAutoCodeCmd
+ */
+class ExportedByKtdAutoCodeUI KtdAutoCodeCmd : public KtdBaseCmd {
+    Q_OBJECT;
+    Q_DISABLE_COPY(KtdAutoCodeCmd);
+
+public:
+    explicit KtdAutoCodeCmd(QObject* parent = nullptr);
+    ~KtdAutoCodeCmd() override;
+
+signals:
+    /**
+     * @brief Emit when footer is need to update
+     * @param footerStr footer information
+     * @return void
+     */
+    void sendUpdateFooter(const QString& footerStr);
+
+public:
+    /**
+     * @brief Build Dialog
+     *
+     * @param parent QWidget parent
+     * @return int error code. only can bind once
+     */
+    int buildDialog(QWidget* parent = nullptr) override;
+
+    /**
+     * @brief Get the Iid object
+     *
+     * @return QString
+     */
+    QString getIID() const override;
+
+public slots:
+
+    /**
+     * @brief treat action
+     * @param iid action iid
+     * @param value extend value
+     * @return int
+     */
+    virtual int onAction(const QString& iid, const QString& value = "") override;
+
+    /**
+     * @brief load file
+     *
+     * @param filePath  the path of load file
+     * @return int 0:load success -1:load failed
+     */
+    int onLoadFile(QString filePath);
+
+    /**
+     * @brief
+     *
+     * @return int error code
+     */
+    int onOpen();
+
+    /**
+     * @brief
+     *
+     * @return show or hide activity bar
+     */
+    void onShowPrimarySideBar();
+
+private:
+    KtdAutoCodeCore_spr     core;       // core inside
+    KtdAutoCodeParam_spr    parameter;  // parameter inside
+    KtdAtcPropertyParam_spr _propParam; // property
+    KtdAutoCodeView*        dialog;     // dialog inside
+};
+#endif
