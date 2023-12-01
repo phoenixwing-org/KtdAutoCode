@@ -108,21 +108,19 @@ void KtdAtcPropertyPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
 
     // clang-format off
 
-    // 1, ImgDispStyle, NOT SUPPORT, QComboBox, 1
+    // 1, ClassPrefix, NO ACTION, QLineEdit, 0
 
-    // 2, ImgColorStyle, NOT SUPPORT, QComboBox, 1
+    // 2, ClassMiddle, NO ACTION, QLineEdit, 0
 
-    // 3, ImgColorCount, NO ACTION, QComboBox, 0
+    // 3, ItemSuffix, NO ACTION, QLineEdit, 0
 
-    // 4, isRulerVisible, NO ACTION, CheckButton, 0
+    // 4, AppendFun, NO ACTION, QComboBox, 0
 
-    // 5, isColorBarVisible, NO ACTION, CheckButton, 0
+    // 5, SearchStr, NO ACTION, QLineEdit, 0
 
-    // 6, isGridVisible, NO ACTION, CheckButton, 0
+    // 6, ReplaceStr, NO ACTION, QLineEdit, 0
 
-    // 7, isImageVisible, NO ACTION, CheckButton, 0
-
-    // 8, isSeriesVisible, NO ACTION, CheckButton, 0
+    // 7, IsSingleSuffix, NO ACTION, CheckButton, 0
 
     // clang-format on
     // END KEVIN CAA WIZARD SECTION KtdAtcPropertyParam DIALOG NOTIFY
@@ -159,23 +157,19 @@ int KtdAtcPropertyPanel::UpdateDialog() {
 
     // clang-format off
 
-    // 1, ImgDispStyle,
-    ui->comboBoxImgDispStyle->setCurrentIndex(parameter->ImgDispStyle);
+    // 1, ClassPrefix, ,NO ACTION, QLineEdit,0
 
-    // 2, ImgColorStyle,
-    ui->comboBoxImgColorStyle->setCurrentIndex(parameter->ImgColorStyle);
+    // 2, ClassMiddle, ,NO ACTION, QLineEdit,0
 
-    // 3, ImgColorCount, ,NO ACTION, QComboBox,0
+    // 3, ItemSuffix, ,NO ACTION, QLineEdit,0
 
-    // 4, isRulerVisible, ,NO ACTION, CheckButton,0
+    // 4, AppendFun, ,NO ACTION, QComboBox,0
 
-    // 5, isColorBarVisible, ,NO ACTION, CheckButton,0
+    // 5, SearchStr, ,NO ACTION, QLineEdit,0
 
-    // 6, isGridVisible, ,NO ACTION, CheckButton,0
+    // 6, ReplaceStr, ,NO ACTION, QLineEdit,0
 
-    // 7, isImageVisible, ,NO ACTION, CheckButton,0
-
-    // 8, isSeriesVisible, ,NO ACTION, CheckButton,0
+    // 7, IsSingleSuffix, ,NO ACTION, CheckButton,0
 
     // clang-format on
     // END KEVIN CAA WIZARD SECTION KtdAtcPropertyParam QT UPDATE DIALOG
@@ -183,16 +177,6 @@ int KtdAtcPropertyPanel::UpdateDialog() {
     SetAcceptOnNotifyOfValueChange(true); // connect
 
     //=User code here:==========================================
-
-    // 2, ImgColorStyle,
-    int index = ui->comboBoxImgColorStyle->findData(parameter->ImgColorStyle);
-    if (index < 0) index = 0;                          // correct
-    ui->comboBoxImgColorStyle->setCurrentIndex(index); // set index
-
-    // 3, ImgColorCount,
-    index = ui->comboBoxImgColorCount->findData(parameter->ImgColorCount);
-    if (index < 0) index = 0;                          // correct
-    ui->comboBoxImgColorCount->setCurrentIndex(index); // set index
 
     UpdateSensitivity();
 
@@ -210,35 +194,24 @@ int KtdAtcPropertyPanel::UpdateInfos() {
 
     // clang-format off
 
-    // 1, ImgDispStyle,
-    parameter->ImgDispStyle = ui->comboBoxImgDispStyle->currentIndex();
+    // 1, ClassPrefix, ,NO ACTION, QLineEdit,0
 
-    // 2, ImgColorStyle,
-    parameter->ImgColorStyle = ui->comboBoxImgColorStyle->currentIndex();
+    // 2, ClassMiddle, ,NO ACTION, QLineEdit,0
 
-    // 3, ImgColorCount, ,NO ACTION, QComboBox,0
+    // 3, ItemSuffix, ,NO ACTION, QLineEdit,0
 
-    // 4, isRulerVisible, ,NO ACTION, CheckButton,0
+    // 4, AppendFun, ,NO ACTION, QComboBox,0
 
-    // 5, isColorBarVisible, ,NO ACTION, CheckButton,0
+    // 5, SearchStr, ,NO ACTION, QLineEdit,0
 
-    // 6, isGridVisible, ,NO ACTION, CheckButton,0
+    // 6, ReplaceStr, ,NO ACTION, QLineEdit,0
 
-    // 7, isImageVisible, ,NO ACTION, CheckButton,0
-
-    // 8, isSeriesVisible, ,NO ACTION, CheckButton,0
+    // 7, IsSingleSuffix, ,NO ACTION, CheckButton,0
 
     // clang-format on
     // END KEVIN CAA WIZARD SECTION KtdAtcPropertyParam QT UPDATE INFORS
 
     //=User code here:==========================================
-
-    // 2, ImgColorStyle,
-    parameter->ImgColorStyle = ui->comboBoxImgColorStyle->currentData().toInt();
-
-    // 3, ImgColorCount,
-    parameter->ImgColorCount = ui->comboBoxImgColorCount->currentData().toInt();
-    parameter->correctValues(); // correct
 
     return 0;
 }

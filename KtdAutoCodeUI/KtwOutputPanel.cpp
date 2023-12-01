@@ -32,7 +32,7 @@ KtCode KtwOutputPanel::build() {
     KtwBasePanel::setTitle(tr("Output "));
     KtwBasePanel::setMinimumHeight(150);
     KtwBasePanel::setBaseSize(600, 300);
-    KtwBasePanel::setIcon("cn.kt.doc.receiver.OutputPanel.svg"); // icon
+    KtwBasePanel::setIcon("cn.kt.doc.AutoCode.OutputPanel.svg"); // icon
     KtCode code = KtwBasePanel::build();                   // build
 
     // 主框架

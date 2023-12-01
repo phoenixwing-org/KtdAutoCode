@@ -84,31 +84,31 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     KT_DEBUG_FUNCTION_NAME_QT() << iid << "," << value;
     if (nullptr == dialog) return 123456;
 
-    if (0 == iid.compare("cn.kt.doc.KtdAutoCodeView.open")) {
+    if (0 == iid.compare("cn.kt.doc.AutoCode.View.open")) {
         onOpen();
     }
-    else if (0 == iid.compare("cn.kt.doc.KtdAutoCodeView.refresh")) {
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.View.refresh")) {
         dialog->UpdateDialog();
     }
-    else if (0 == iid.compare("cn.kt.doc.receiver.PrimarySideBar")) {
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.PrimarySideBar")) {
         onShowPrimarySideBar();
     }
-    else if (0 == iid.compare("cn.kt.doc.receiver.ActionExtendPanel")) {
-        if (dialog) dialog->toggleActionExtendPanel("cn.kt.doc.receiver.ActionExtendPanel");
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.ActionExtendPanel")) {
+        if (dialog) dialog->toggleActionExtendPanel("cn.kt.doc.AutoCode.ActionExtendPanel");
     }
-    else if (0 == iid.compare("cn.kt.doc.receiver.TablePanel")) {
-        if (dialog) dialog->toggleTablePanel("cn.kt.doc.receiver.TablePanel");
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.TablePanel")) {
+        if (dialog) dialog->toggleTablePanel("cn.kt.doc.AutoCode.TablePanel");
     }
-    else if (0 == iid.compare("cn.kt.doc.receiver.control.panel")) {
-        if (dialog) dialog->toggleImageControlPanel("cn.kt.doc.receiver.control.panel");
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.control.panel")) {
+        if (dialog) dialog->toggleControlPanel("cn.kt.doc.AutoCode.control.panel");
     }
-    else if (0 == iid.compare("cn.kt.doc.receiver.PropertyPanel")) {
-        if (dialog) dialog->togglePropertyPanel("cn.kt.doc.receiver.PropertyPanel"); // toggle
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.PropertyPanel")) {
+        if (dialog) dialog->togglePropertyPanel("cn.kt.doc.AutoCode.PropertyPanel"); // toggle
     }
-    else if (0 == iid.compare("cn.kt.doc.receiver.OutputPanel")) {
-        if (dialog) dialog->toggleOutputPanel("cn.kt.doc.receiver.OutputPanel"); // toggle
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.OutputPanel")) {
+        if (dialog) dialog->toggleOutputPanel("cn.kt.doc.AutoCode.OutputPanel"); // toggle
     }
-    else if (0 == iid.compare("cn.kt.doc.receiver.closeChildPanel")) {
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.closeChildPanel")) {
         if (dialog) dialog->closePrimarySideBar(); // close PrimarySideBar
     }
     return 0;

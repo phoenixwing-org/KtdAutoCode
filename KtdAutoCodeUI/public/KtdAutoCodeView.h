@@ -98,7 +98,7 @@ public:
      * @brief toggle Code Control Panel
      *
      */
-    void toggleImageControlPanel(QString iid);
+    void toggleControlPanel(QString iid);
 
     /**
      * @brief toggle Table Panel
@@ -168,7 +168,7 @@ private:
      * @param layout layout for add widget
      *
      */
-    // void initImageControlLayout(QWidget* parent, QBoxLayout* layout);
+    // void initControlLayout(QWidget* parent, QBoxLayout* layout);
 
     /**
      * @brief init Img Parse Layout

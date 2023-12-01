@@ -222,7 +222,7 @@ void KtdAutoCodeView::toggleActionExtendPanel(QString iid) {
     if (_primarySideBar->isPanelActionExtendNull()) return; // check
 
     // sub panel is visible, then hide main panel
-    // QString iid = "cn.kt.doc.receiver.ActionExtendPanel";
+    // QString iid = "cn.kt.doc.AutoCode.ActionExtendPanel";
     if (_primarySideBar->isPanelActionExtendIsVisible()) {
         _primarySideBar->hide();
         emit sendPrimarySideBarHide(true, iid);
@@ -234,18 +234,18 @@ void KtdAutoCodeView::toggleActionExtendPanel(QString iid) {
     }
 }
 //--------------------------------------------------------------------
-void KtdAutoCodeView::toggleImageControlPanel(QString iid) {
+void KtdAutoCodeView::toggleControlPanel(QString iid) {
     if (!_primarySideBar) return;
-    if (_primarySideBar->isPanelImageControlNull()) return; // check
+    if (_primarySideBar->isPanelControlNull()) return; // check
 
     // sub panel is visible, then hide main panel
-    if (_primarySideBar->isPanelImageControlIsVisible()) {
+    if (_primarySideBar->isPanelControlIsVisible()) {
         _primarySideBar->hide();
         emit sendPrimarySideBarHide(true, iid);
     }
     else {
-        _primarySideBar->showPanelImageControl(); // show sub panel
-        _primarySideBar->show();                  // show main panel
+        _primarySideBar->showPanelControl(); // show sub panel
+        _primarySideBar->show();             // show main panel
         emit sendPrimarySideBarHide(false, iid);
     }
 }

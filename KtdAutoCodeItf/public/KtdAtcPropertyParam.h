@@ -66,68 +66,60 @@ public:
     // @version 3.3.3, (2023)
 
     /**
-     * @brief Table Display Fill Mode
+     * @brief Class Prefix
      * @author Kuntai
-     * @date 2023-9-1
+     * @date 2023-08-27
      * @id 1
      */
-    int ImgDispStyle;
+    QString ClassPrefix;
 
     /**
-     * @brief Table Color Style
+     * @brief Class Middle
      * @author Kuntai
      * @date 2023-9-1
      * @id 2
      */
-    int ImgColorStyle;
+    QString ClassMiddle;
 
     /**
-     * @brief Table Color Count
+     * @brief Item Suffix
      * @author Kuntai
      * @date 2023-9-1
      * @id 3
      */
-    int ImgColorCount;
+    QString ItemSuffix;
 
     /**
-     * @brief Is Ruler Visible
+     * @brief AppedFun
      * @author Kuntai
-     * @date 2023-08-27
+     * @date 2023-9-1
      * @id 4
      */
-    bool isRulerVisible;
+    QString AppendFun;
 
     /**
-     * @brief Is ColorBar Visible
+     * @brief Search Str
      * @author Kuntai
      * @date 2023-08-27
      * @id 5
      */
-    bool isColorBarVisible;
+    QString SearchStr;
 
     /**
-     * @brief Is Grid Visible
+     * @brief Replace Str
      * @author Kuntai
      * @date 2023-08-27
      * @id 6
      */
-    bool isGridVisible;
+    QString ReplaceStr;
 
     /**
-     * @brief Is Table Visible
+     * @brief Is Single Suffix
      * @author Kuntai
      * @date 2023-08-27
      * @id 7
      */
-    bool isImageVisible;
-
-    /**
-     * @brief Is Series Visible
-     * @author Kuntai
-     * @date 2023-08-27
-     * @id 8
-     */
-    bool isSeriesVisible;
+    bool IsSingleSuffix;
 
     // clang-format on
     // END KEVIN CAA WIZARD SECTION KtdAtcPropertyParam PARAM DECLARATION

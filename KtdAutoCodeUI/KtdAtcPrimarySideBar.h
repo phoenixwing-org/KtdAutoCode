@@ -65,7 +65,7 @@ public:
     /**
      * @brief count Visible Frames
      */
-    KtCode KtdAtcPrimarySideBar::countVisibleFrames();
+    KtCode countVisibleFrames();
 
     /**
      * @brief check
@@ -80,12 +80,12 @@ public:
     /**
      * @brief check
      */
-    bool isPanelImageControlIsVisible() const;
+    bool isPanelControlIsVisible() const;
 
     /**
      * @brief check
      */
-    bool isPanelImageControlNull() const;
+    bool isPanelControlNull() const;
 
     /**
      * @brief check
@@ -100,24 +100,24 @@ public:
     /**
      * @brief show
      */
-    KtCode KtdAtcPrimarySideBar::showPanelActionExtend();
+    KtCode showPanelActionExtend();
 
     /**
      * @brief show
      */
-    KtCode KtdAtcPrimarySideBar::showPanelImageControl();
+    KtCode showPanelControl();
 
     /**
      * @brief show
      */
-    KtCode KtdAtcPrimarySideBar::showPanelProperty();
+    KtCode showPanelProperty();
 
     /**
      * @brief update Table Panel
      *
      * @return KtCode
      */
-    KtCode KtdAtcPrimarySideBar::updatePropertyPanel();
+    KtCode updatePropertyPanel();
 
 public slots:
     /**
@@ -140,7 +140,7 @@ private:
      * @param layout layout for add widget
      *
      */
-    void initImageControlLayout(QWidget* parent, QBoxLayout* layout);
+    void initControlLayout(QWidget* parent, QBoxLayout* layout);
 
     /**
      * @brief init property Layout

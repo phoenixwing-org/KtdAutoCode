@@ -33,14 +33,14 @@
     <widget class="QWidget" name="widgetCenter" native="true">
      <layout class="QFormLayout" name="formLayout">
       <item row="0" column="0">
-       <widget class="QLabel" name="labelImageTitle">
+       <widget class="QLabel" name="labelClassPrefix">
         <property name="text">
          <string>Title</string>
         </property>
        </widget>
       </item>
       <item row="0" column="1">
-       <widget class="QLineEdit" name="lineEditImageTitle">
+       <widget class="QLineEdit" name="lineEditClassPrefix">
         <property name="toolTip">
          <string>this is a line edit</string>
         </property>

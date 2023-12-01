@@ -63,7 +63,7 @@ KtCode KtwActivityBar::build(const char* iid) {
     layoutH->setSpacing(0);                   // space
     layoutH->setContentsMargins(0, 0, 0, 0);  // margin
     KtwToolButton* hide_button = new KtwToolButton(this);
-    hide_button->setIID("cn.kt.doc.receiver.PrimarySideBar"); // iid
+    hide_button->setIID("cn.kt.doc.AutoCode.PrimarySideBar"); // iid
     QSize size1 = QSize(24, 24);
     QIcon icon1;
     // read icon file

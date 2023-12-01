@@ -68,8 +68,8 @@ KtCode KtdAtcControlPanel::build() {
         vLayout->setContentsMargins(0, 5, 0, 0);
 
         // 第一行按钮
-        QString s1  = KT_IID_TOOLBAR_KtdAutoCode_ImageControl1;
-        char*   iid = KT_IID_TOOLBAR_KtdAutoCode_ImageControl1;
+        QString s1  = KT_IID_TOOLBAR_KtdAutoCode_Control1;
+        char*   iid = KT_IID_TOOLBAR_KtdAutoCode_Control1;
         if (s1.length() < 5) return 123456; // check iid
         QHBoxLayout* h1Layout = new QHBoxLayout();
         // toolbar
@@ -83,8 +83,8 @@ KtCode KtdAtcControlPanel::build() {
                 this, SIGNAL(sendAction(QString, QString)));
 
         // 第二行按钮
-        s1  = KT_IID_TOOLBAR_KtdAutoCode_ImageControl2;
-        iid = KT_IID_TOOLBAR_KtdAutoCode_ImageControl2;
+        s1  = KT_IID_TOOLBAR_KtdAutoCode_Control2;
+        iid = KT_IID_TOOLBAR_KtdAutoCode_Control2;
         if (s1.length() < 5) return 123456; // check iid
         QHBoxLayout* h2Layout = new QHBoxLayout();
         // toolbar

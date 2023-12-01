@@ -44,7 +44,7 @@ KtCode KtdAtcPrimarySideBar::build(KtdAtcPropertyParam_spr& smart) {
     _mainExpandVLayout->setContentsMargins(0, 0, 0, 0); // set margin
 
     initActionExtendLayout(nullptr, _mainExpandVLayout);    // toolExpandLayout module
-    initImageControlLayout(nullptr, _mainExpandVLayout);    // imagePropertyLayout module
+    initControlLayout(nullptr, _mainExpandVLayout);         // imagePropertyLayout module
     initPropertyLayout(nullptr, _mainExpandVLayout, smart); // propertyLayout module
 
     _mainExpandVLayout->addStretch(1);
@@ -75,7 +75,7 @@ void KtdAtcPrimarySideBar::initActionExtendLayout(QWidget* parent, QBoxLayout* p
     parentLayout->addWidget(_panelActionExtend); // add to parent layout
 }
 //-------------------------------------------------------
-void KtdAtcPrimarySideBar::initImageControlLayout(QWidget* parent, QBoxLayout* parentLayout) {
+void KtdAtcPrimarySideBar::initControlLayout(QWidget* parent, QBoxLayout* parentLayout) {
     if (_panelTableControl) return;                      // only create once
     _panelTableControl = new KtdAtcControlPanel(parent); // new one
     _panelTableControl->build();                         // build
@@ -107,11 +107,11 @@ bool KtdAtcPrimarySideBar::isPanelActionExtendNull() const {
     return _panelActionExtend == nullptr;
 }
 //-----------------------------------------------------------------
-bool KtdAtcPrimarySideBar::isPanelImageControlIsVisible() const {
+bool KtdAtcPrimarySideBar::isPanelControlIsVisible() const {
     return _panelTableControl->isVisible();
 }
 //-----------------------------------------------------------------
-bool KtdAtcPrimarySideBar::isPanelImageControlNull() const {
+bool KtdAtcPrimarySideBar::isPanelControlNull() const {
     return _panelTableControl == nullptr;
 }
 //-----------------------------------------------------------------
@@ -132,7 +132,7 @@ KtCode KtdAtcPrimarySideBar::showPanelActionExtend() {
     return 0;
 }
 //-----------------------------------------------------------------
-KtCode KtdAtcPrimarySideBar::showPanelImageControl() {
+KtCode KtdAtcPrimarySideBar::showPanelControl() {
     _panelTableControl->show();
     return 0;
 }

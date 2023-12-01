@@ -21,14 +21,13 @@ KtdAtcPropertyParam::KtdAtcPropertyParam()
     // START KEVIN CAA WIZARD SECTION KtdAtcPropertyParam PARAM CONSTRUCTOR
 
     // clang-format off
-    : ImgDispStyle(2) // 1
-    , ImgColorStyle(4) // 2
-    , ImgColorCount(64) // 3
-    , isRulerVisible(1) // 4
-    , isColorBarVisible(1) // 5
-    , isGridVisible(1) // 6
-    , isImageVisible(1) // 7
-    , isSeriesVisible(1) // 8
+    : ClassPrefix() // 1
+    , ClassMiddle() // 2
+    , ItemSuffix() // 3
+    , AppendFun() // 4
+    , SearchStr() // 5
+    , ReplaceStr() // 6
+    , IsSingleSuffix() // 7
 
 // clang-format on
 // END KEVIN CAA WIZARD SECTION KtdAtcPropertyParam PARAM CONSTRUCTOR
@@ -40,14 +39,13 @@ KtdAtcPropertyParam::~KtdAtcPropertyParam() {
     // START KEVIN CAA WIZARD SECTION KtdAtcPropertyParam PARAM DESTRUCTOR
 
     // clang-format off
-    // ImgDispStyle = 2; // 1
-    // ImgColorStyle = 4; // 2
-    // ImgColorCount = 64; // 3
-    // isRulerVisible = 1; // 4
-    // isColorBarVisible = 1; // 5
-    // isGridVisible = 1; // 6
-    // isImageVisible = 1; // 7
-    // isSeriesVisible = 1; // 8
+    // ClassPrefix = ""; // 1
+    // ClassMiddle = ""; // 2
+    // ItemSuffix = ""; // 3
+    // AppendFun = ""; // 4
+    // SearchStr = ""; // 5
+    // ReplaceStr = ""; // 6
+    // IsSingleSuffix = ; // 7
 
     // clang-format on
     // END KEVIN CAA WIZARD SECTION KtdAtcPropertyParam PARAM DESTRUCTOR
@@ -62,14 +60,13 @@ KtdAtcPropertyParam& KtdAtcPropertyParam::operator=(const KtdAtcPropertyParam& i
     // START KEVIN CAA WIZARD SECTION KtdAtcPropertyParam PARAM EQUAL
 
     // clang-format off
-    ImgDispStyle = iOriginal.ImgDispStyle; // 1
-    ImgColorStyle = iOriginal.ImgColorStyle; // 2
-    ImgColorCount = iOriginal.ImgColorCount; // 3
-    isRulerVisible = iOriginal.isRulerVisible; // 4
-    isColorBarVisible = iOriginal.isColorBarVisible; // 5
-    isGridVisible = iOriginal.isGridVisible; // 6
-    isImageVisible = iOriginal.isImageVisible; // 7
-    isSeriesVisible = iOriginal.isSeriesVisible; // 8
+    ClassPrefix = iOriginal.ClassPrefix; // 1
+    ClassMiddle = iOriginal.ClassMiddle; // 2
+    ItemSuffix = iOriginal.ItemSuffix; // 3
+    AppendFun = iOriginal.AppendFun; // 4
+    SearchStr = iOriginal.SearchStr; // 5
+    ReplaceStr = iOriginal.ReplaceStr; // 6
+    IsSingleSuffix = iOriginal.IsSingleSuffix; // 7
 
     // clang-format on
     // END KEVIN CAA WIZARD SECTION KtdAtcPropertyParam PARAM EQUAL
@@ -79,38 +76,36 @@ KtdAtcPropertyParam& KtdAtcPropertyParam::operator=(const KtdAtcPropertyParam& i
 //--------------------------------------------------------------------
 int KtdAtcPropertyParam::correctValues() {
     int counter = 0; // count
-    if (ImgColorCount < 4) {
-        ImgColorCount = 4; // correct
-        counter++;
-    }
+                     // TODO
     return counter;
 }
 //--------------------------------------------------------------------
 QString KtdAtcPropertyParam::json() const {
-    QString json0 =
-        QString("{\"ImgDispStyle\":%1,\"ImgColorStyle\":\"%2\",\"ImgColorCount\":\"%3\"}")
-            .arg(ImgDispStyle)
-            .arg(ImgColorStyle)
-            .arg(ImgColorCount);
+    QString json0;
+    //  TODO =
+    //    QString("{\"ImgDispStyle\":%1,\"ImgColorStyle\":\"%2\",\"ImgColorCount\":\"%3\"}")
+    //        .arg(ImgDispStyle)
+    //        .arg(ImgColorStyle)
+    //        .arg(ImgColorCount);
     return json0;
 }
 //--------------------------------------------------------------------
 void KtdAtcPropertyParam::registerRead() {
     KT_DEBUG_FUNCTION_NAME_QT();
-    QSettings setting("HKEY_CURRENT_USER\\SOFTWARE\\KuntaiSoft\\KtdAutoCodeItf",
+    QSettings setting("HKEY_CURRENT_USER\\SOFTWARE\\KuntaiSoft\\KtdAutoCode",
                       QSettings::NativeFormat); // open
 
-    ImgDispStyle  = setting.value("ImgDispStyle").toInt();
-    ImgColorStyle = setting.value("ImgColorStyle").toInt();
-    ImgColorCount = setting.value("ImgColorCount").toInt();
+    // ImgDispStyle  = setting.value("ImgDispStyle").toInt();
+    // ImgColorStyle = setting.value("ImgColorStyle").toInt();
+    // ImgColorCount = setting.value("ImgColorCount").toInt();
 }
 //--------------------------------------------------------------------
 void KtdAtcPropertyParam::registerWrite() {
     KT_DEBUG_FUNCTION_NAME_QT();
-    QSettings setting("HKEY_CURRENT_USER\\SOFTWARE\\KuntaiSoft\\KtdAutoCodeItf",
+    QSettings setting("HKEY_CURRENT_USER\\SOFTWARE\\KuntaiSoft\\KtdAutoCode",
                       QSettings::NativeFormat); // open
 
-    setting.setValue("ImgDispStyle", ImgDispStyle);
-    setting.setValue("ImgColorStyle", ImgColorStyle);
-    setting.setValue("ImgColorCount", ImgColorCount);
+    //   setting.setValue("ImgDispStyle", ImgDispStyle);
+    //   setting.setValue("ImgColorStyle", ImgColorStyle);
+    //   setting.setValue("ImgColorCount", ImgColorCount);
 }

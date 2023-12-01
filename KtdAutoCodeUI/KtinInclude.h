@@ -19,8 +19,8 @@
 #define KT_IID_TOOLBAR_KtdAutoCode_Left "cn.kuntai.module.KtdAutoCode.left"
 #define KT_IID_TOOLBAR_KtdAutoCode_ToolExpand1 "cn.kuntai.module.KtdAutoCode.toolExpand1"
 #define KT_IID_TOOLBAR_KtdAutoCode_ToolExpand2 "cn.kuntai.module.KtdAutoCode.toolExpand2"
-#define KT_IID_TOOLBAR_KtdAutoCode_ImageControl1 "cn.kuntai.module.KtdAutoCode.ImageControl1"
-#define KT_IID_TOOLBAR_KtdAutoCode_ImageControl2 "cn.kuntai.module.KtdAutoCode.ImageControl2"
+#define KT_IID_TOOLBAR_KtdAutoCode_Control1 "cn.kuntai.module.KtdAutoCode.Control1"
+#define KT_IID_TOOLBAR_KtdAutoCode_Control2 "cn.kuntai.module.KtdAutoCode.Control2"
 
 // 图像的尺寸
 
