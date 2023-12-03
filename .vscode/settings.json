@@ -124,6 +124,7 @@
         "Pixmap",
         "propertys",
         "qlineargradient",
+        "qobject",
         "QTDIR"
     ],
     "svg.preview.background": "editor",

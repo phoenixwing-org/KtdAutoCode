@@ -53,34 +53,12 @@ KtCode KtdAtcPropertyPanel::build() {
 
     initialComboImgColorCount(); // initial count
 
-    // 初始化Disp样式的combo
-    ui->comboBoxImgDispStyle->addItem(tr("Origin Size"));
-    ui->comboBoxImgDispStyle->addItem(tr("Fill"));
-    ui->comboBoxImgDispStyle->addItem(tr("Ratio"));
-
     UpdateDialog(); // Update dialog
     return 0;
 }
 //----------------------------------------
 void KtdAtcPropertyPanel::initialComboImgColorCount() {
-    // Initial list
-    std::vector<int> valueList;
-    valueList.push_back(4);
-    valueList.push_back(8);
-    valueList.push_back(16);
-    valueList.push_back(32);
-    valueList.push_back(64);
-    valueList.push_back(128);
-    valueList.push_back(256);
-    valueList.push_back(512);
-    valueList.push_back(1024);
-
-    // initial combo
-    ui->comboBoxImgColorCount->clear();
-    QString title = tr("%1 colors");
-    for (size_t i = 0; i < valueList.size(); i++) {
-        ui->comboBoxImgColorCount->addItem(title.arg(valueList[ i ]), valueList[ i ]);
-    }
+    // TODO delete
 }
 //----------------------------------------
 void KtdAtcPropertyPanel::onValueChanged() {
@@ -100,17 +78,11 @@ void KtdAtcPropertyPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
     KT_DEBUG_FUNCTION_NAME_QT();
 
     if (isConnect) {
-        connect(ui->comboBoxImgDispStyle, SIGNAL(currentIndexChanged(int)), this,
-                SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
-        connect(ui->comboBoxImgColorStyle, SIGNAL(currentIndexChanged(int)), this,
-                SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
-        connect(ui->comboBoxImgColorCount, SIGNAL(currentIndexChanged(int)), this,
+        connect(ui->comboBoxAppendFunction, SIGNAL(currentIndexChanged(int)), this,
                 SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
     }
     else {
-        disconnect(ui->comboBoxImgDispStyle, 0, 0, 0);  // disconnect all
-        disconnect(ui->comboBoxImgColorStyle, 0, 0, 0); // disconnect all
-        disconnect(ui->comboBoxImgColorCount, 0, 0, 0); // disconnect all
+        disconnect(ui->comboBoxAppendFunction, 0, 0, 0); // disconnect all
     }
 }
 //----------------------------------------
@@ -138,23 +110,28 @@ int KtdAtcPropertyPanel::UpdateDialog() {
     // 3, NamePrefix, 
     ui->lineEditNamePrefix->setText( parameter->NamePrefix);
 
-    // 4, NameMiddle, ,NO ACTION, QLineEdit,0
+    // 4, NameMiddle, 
+    ui->lineEditNameMiddle->setText( parameter->NameMiddle);
 
-    // 5, NameSpace, ,NO ACTION, QLineEdit,0
+    // 5, NameSpace, 
+    ui->lineEditNameSpace->setText( parameter->NameSpace);
 
-    // 6, AppendFunction, ,NO ACTION, QComboBox,0
+    // 6, AppendFunction, 
+    ui->comboBoxAppendFunction->setEditText(parameter->AppendFunction);
 
     // 7, suffixList, ,NO ACTION, ,0
 
-    // 8, SearchStr, ,NO ACTION, QLineEdit,0
+    // 8, SearchStr, 
+    ui->lineEditSearchStr->setText( parameter->SearchStr);
 
-    // 9, ReplaceStr, ,NO ACTION, QLineEdit,0
+    // 9, ReplaceStr, 
+    ui->lineEditReplaceStr->setText( parameter->ReplaceStr);
 
     // 10, IsSingleSuffix, ,NO ACTION, CheckButton,0
 
     // 11, modelMain_spr, ,NO ACTION, ,0
 
-    // 100, RecentFolders, ,NO ACTION, ,0
+    // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
     // 101, fileList, ,NO ACTION, ,0
 
@@ -188,23 +165,28 @@ int KtdAtcPropertyPanel::UpdateInfos() {
     // 3, NamePrefix, 
     parameter->NamePrefix = ui->lineEditNamePrefix->text();
 
-    // 4, NameMiddle, ,NO ACTION, QLineEdit,0
+    // 4, NameMiddle, 
+    parameter->NameMiddle = ui->lineEditNameMiddle->text();
 
-    // 5, NameSpace, ,NO ACTION, QLineEdit,0
+    // 5, NameSpace, 
+    parameter->NameSpace = ui->lineEditNameSpace->text();
 
-    // 6, AppendFunction, ,NO ACTION, QComboBox,0
+    // 6, AppendFunction, 
+    parameter->AppendFunction = ui->comboBoxAppendFunction->currentText();
 
     // 7, suffixList, ,NO ACTION, ,0
 
-    // 8, SearchStr, ,NO ACTION, QLineEdit,0
+    // 8, SearchStr, 
+    parameter->SearchStr = ui->lineEditSearchStr->text();
 
-    // 9, ReplaceStr, ,NO ACTION, QLineEdit,0
+    // 9, ReplaceStr, 
+    parameter->ReplaceStr = ui->lineEditReplaceStr->text();
 
     // 10, IsSingleSuffix, ,NO ACTION, CheckButton,0
 
     // 11, modelMain_spr, ,NO ACTION, ,0
 
-    // 100, RecentFolders, ,NO ACTION, ,0
+    // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
     // 101, fileList, ,NO ACTION, ,0
 

@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>308</width>
-    <height>351</height>
+    <width>249</width>
+    <height>238</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -33,13 +33,23 @@
     <widget class="QWidget" name="widgetCenter" native="true">
      <layout class="QFormLayout" name="formLayout">
       <item row="0" column="0">
-       <widget class="QLabel" name="labelNamePrefix">
+       <widget class="QLabel" name="labelRecentFolders">
         <property name="text">
-         <string>Title</string>
+         <string>Folder</string>
         </property>
        </widget>
       </item>
       <item row="0" column="1">
+       <widget class="QComboBox" name="comboBoxRecentFolders"/>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="labelNamePrefix">
+        <property name="text">
+         <string>Prefix</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
        <widget class="QLineEdit" name="lineEditNamePrefix">
         <property name="toolTip">
          <string>this is a line edit</string>
@@ -49,166 +59,101 @@
         </property>
        </widget>
       </item>
-      <item row="1" column="0">
-       <widget class="QLabel" name="labelDataUnit">
-        <property name="text">
-         <string>Data Unit</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="1">
-       <widget class="QComboBox" name="comboBox">
-        <item>
-         <property name="text">
-          <string>Degree</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>m</string>
-         </property>
-        </item>
-       </widget>
-      </item>
       <item row="2" column="0">
-       <widget class="QLabel" name="labelImgDispStyle">
+       <widget class="QLabel" name="labelNameMiddle">
         <property name="text">
-         <string>Fill Mode</string>
+         <string>Middle</string>
         </property>
        </widget>
       </item>
       <item row="2" column="1">
-       <widget class="QComboBox" name="comboBoxImgDispStyle"/>
+       <widget class="QLineEdit" name="lineEditNameMiddle">
+        <property name="toolTip">
+         <string>this is a line edit</string>
+        </property>
+        <property name="readOnly">
+         <bool>false</bool>
+        </property>
+       </widget>
       </item>
       <item row="3" column="0">
-       <widget class="QLabel" name="labelImgColorStyle">
+       <widget class="QLabel" name="labelNameSpace">
         <property name="text">
-         <string>Color Style</string>
+         <string>Name Space</string>
         </property>
        </widget>
       </item>
       <item row="3" column="1">
-       <widget class="QComboBox" name="comboBoxImgColorStyle"/>
+       <widget class="QLineEdit" name="lineEditNameSpace">
+        <property name="toolTip">
+         <string>this is a line edit</string>
+        </property>
+        <property name="readOnly">
+         <bool>false</bool>
+        </property>
+       </widget>
       </item>
       <item row="4" column="0">
-       <widget class="QLabel" name="labelImgColorCount">
+       <widget class="QLabel" name="labelSearchStr">
         <property name="text">
-         <string>Color Count</string>
+         <string>Search</string>
         </property>
        </widget>
       </item>
       <item row="4" column="1">
-       <widget class="QComboBox" name="comboBoxImgColorCount"/>
+       <widget class="QLineEdit" name="lineEditSearchStr">
+        <property name="toolTip">
+         <string>this is a line edit</string>
+        </property>
+        <property name="readOnly">
+         <bool>false</bool>
+        </property>
+       </widget>
       </item>
       <item row="5" column="0">
-       <widget class="QLabel" name="labelFirstStart">
+       <widget class="QCheckBox" name="checkBoxReplaceStr">
         <property name="text">
-         <string>First Start</string>
+         <string>Replace</string>
         </property>
        </widget>
       </item>
       <item row="5" column="1">
-       <widget class="QDoubleSpinBox" name="doubleSpinBoxFirstStart">
-        <property name="minimum">
-         <double>-360.000000000000000</double>
+       <widget class="QLineEdit" name="lineEditReplaceStr">
+        <property name="toolTip">
+         <string>this is a line edit</string>
         </property>
-        <property name="maximum">
-         <double>360.000000000000000</double>
+        <property name="readOnly">
+         <bool>false</bool>
         </property>
        </widget>
       </item>
       <item row="6" column="0">
-       <widget class="QLabel" name="labelFirstEnd">
+       <widget class="QLabel" name="labelDataUnit">
         <property name="text">
-         <string>First End</string>
+         <string>Append</string>
         </property>
        </widget>
       </item>
       <item row="6" column="1">
-       <widget class="QDoubleSpinBox" name="doubleSpinBoxFirstEnd">
-        <property name="minimum">
-         <double>-360.000000000000000</double>
-        </property>
-        <property name="maximum">
-         <double>360.000000000000000</double>
-        </property>
-       </widget>
-      </item>
-      <item row="7" column="0">
-       <widget class="QLabel" name="labelSecondStart">
-        <property name="text">
-         <string>Second Start</string>
-        </property>
+       <widget class="QComboBox" name="comboBoxAppendFunction">
+        <item>
+         <property name="text">
+          <string>append</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>push_back</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Append</string>
+         </property>
+        </item>
        </widget>
       </item>
       <item row="7" column="1">
-       <widget class="QDoubleSpinBox" name="doubleSpinBoxSecondStart">
-        <property name="minimum">
-         <double>-90.000000000000000</double>
-        </property>
-        <property name="maximum">
-         <double>90.000000000000000</double>
-        </property>
-       </widget>
-      </item>
-      <item row="8" column="0">
-       <widget class="QLabel" name="labelSecondEnd">
-        <property name="text">
-         <string>Second End</string>
-        </property>
-       </widget>
-      </item>
-      <item row="8" column="1">
-       <widget class="QDoubleSpinBox" name="doubleSpinBoxSecondEnd">
-        <property name="minimum">
-         <double>-90.000000000000000</double>
-        </property>
-        <property name="maximum">
-         <double>90.000000000000000</double>
-        </property>
-       </widget>
-      </item>
-      <item row="9" column="0">
-       <widget class="QLabel" name="labelImgFirstCount">
-        <property name="text">
-         <string>First Count</string>
-        </property>
-       </widget>
-      </item>
-      <item row="9" column="1">
-       <widget class="QSpinBox" name="spinBoxFirstCount">
-        <property name="toolTip">
-         <string>this is a spin box</string>
-        </property>
-        <property name="readOnly">
-         <bool>true</bool>
-        </property>
-        <property name="maximum">
-         <number>100000</number>
-        </property>
-       </widget>
-      </item>
-      <item row="10" column="0">
-       <widget class="QLabel" name="labelImgSecondCount">
-        <property name="text">
-         <string>Second Count</string>
-        </property>
-       </widget>
-      </item>
-      <item row="10" column="1">
-       <widget class="QSpinBox" name="spinBoxSecondCount">
-        <property name="toolTip">
-         <string>this is a spin box</string>
-        </property>
-        <property name="readOnly">
-         <bool>true</bool>
-        </property>
-        <property name="maximum">
-         <number>100000</number>
-        </property>
-       </widget>
-      </item>
-      <item row="11" column="1">
        <spacer name="verticalSpacer">
         <property name="orientation">
          <enum>Qt::Vertical</enum>
