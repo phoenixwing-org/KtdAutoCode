@@ -30,17 +30,6 @@ public:
         _isValid = true;
     };
     virtual ~KtdAutoCodeItemExt(){};
-
-    /**
-     * @brief Override the command() in the interface
-     * @return full command for debugging use
-     */
-    inline QString command() const override;
 };
 
-//--------------------------------------------------------------------
-QString KtdAutoCodeItemExt::command() const {
-    // TODO your code
-    return "";
-};
 #endif

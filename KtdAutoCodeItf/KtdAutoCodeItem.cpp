@@ -111,3 +111,66 @@ KtdAutoCodeItem& KtdAutoCodeItem::operator=(const KtdAutoCodeItem& iOriginal) {
 void KtdAutoCodeItem::dump() {
     // std::cout << "{\"FontSize\":" << FontSize << " }" << std::endl;
 }
+//--------------------------------------------------------------------
+bool KtdAutoCodeItem::setValue(const QString& iString, int iID) {
+
+    QString str = iString.trimmed();
+
+    switch (iID) {
+    case KevinCAAParamColID::NameSuffix:
+        NameSuffix = str;
+        break;
+    case KevinCAAParamColID::ID:
+        // TODO  ID = static_cast<int>(str);
+        break;
+    case KevinCAAParamColID::Name:
+        Name = str;
+        break;
+    case KevinCAAParamColID::ParamString:
+        ParamString = str;
+        break;
+    case KevinCAAParamColID::DataType:
+        DataType = str;
+        break;
+    case KevinCAAParamColID::TCKind:
+        TCKind = str;
+        break;
+    case KevinCAAParamColID::DefaultValue:
+        DefaultValue = str;
+        break;
+    case KevinCAAParamColID::CATAttrInOut:
+        CATAttrInOut = str;
+        break;
+    case KevinCAAParamColID::IsList:
+        // TODO  IsList = GetBooleanStringValue(str);
+        break;
+    case KevinCAAParamColID::IsOnTree:
+        // TODO IsOnTree = GetBooleanStringValue(str);
+        break;
+    case KevinCAAParamColID::Component:
+        Component = str;
+        break;
+    case KevinCAAParamColID::ComponentCount:
+        // TODO  ComponentCount = static_cast<int>(str);
+        break;
+    case KevinCAAParamColID::IsParamDlg:
+        // TODO  IsParamDlg = static_cast<int>(str); // GetBooleanStringValue(str);
+        break;
+    case KevinCAAParamColID::Unit:
+        Unit = str;
+        break;
+    case KevinCAAParamColID::Author:
+        Author = str;
+        break;
+    case KevinCAAParamColID::CreateDate:
+        CreateDate = str;
+        break;
+    case KevinCAAParamColID::Notes:
+        Notes = str;
+        break;
+    default:
+        return false;
+    }
+
+    return true;
+}

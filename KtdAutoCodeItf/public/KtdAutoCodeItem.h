@@ -42,18 +42,14 @@ public:
      */
     void dump();
 
-    /**
-     * @brief Return the full command that is used for the launching
-     *
-     * @return QString of the command
-     */
-    virtual QString command() const {
-        return QString();
-    };
-
     bool isValid() const {
         return _isValid;
     };
+
+    /**
+     * @brief setValue
+     */
+    bool setValue(const QString& iString, int iID);
 
 protected:
     /**

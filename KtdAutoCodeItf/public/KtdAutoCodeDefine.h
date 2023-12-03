@@ -30,4 +30,29 @@ using KtdAutoCodeTableModel_spr = std::shared_ptr<KtdAutoCodeTableModel>;
 /** @brief define IID of view */
 #define IID_VIEW_KtdAutoCodeView "cn.kt.view.KtdAutoCodeView"
 
+namespace KevinCAAParamColID {
+
+/**
+ * @brief Item ID enum
+ */
+enum ColID {
+    NameSuffix,
+    ID,
+    Name,
+    ParamString,
+    DataType,
+    TCKind,
+    DefaultValue,
+    CATAttrInOut,
+    IsList,
+    IsOnTree,
+    Component,
+    ComponentCount,
+    IsParamDlg,
+    Unit,
+    Author,
+    CreateDate,
+    Notes,
+};
+} // namespace KevinCAAParamColID
 #endif
