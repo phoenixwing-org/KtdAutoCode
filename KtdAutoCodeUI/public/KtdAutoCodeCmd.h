@@ -96,6 +96,12 @@ public slots:
      */
     void onShowPrimarySideBar();
 
+    /**
+     * @brief update the model contents after receiving the 'done' signal from the load delegate
+     * @return void
+     */
+    void onUpdateModel();
+
 private:
     KtdAutoCodeCore_spr  core;      // core inside
     KtdAutoCodeParam_spr parameter; // parameter inside

@@ -70,8 +70,8 @@ KtCode KtdAtcTablePanel::build() {
 
         _tableView = new QTableView(_centerFrame);
         // setup table view
-        if (parameter->modelMain_spr) {
-            _tableView->setModel(parameter->modelMain_spr.get());
+        if (parameter->spModelMain) {
+            _tableView->setModel(parameter->spModelMain.get());
         }
         _tableView->horizontalHeader()->setStretchLastSection(true);
         _tableView->setEditTriggers(QAbstractItemView::AllEditTriggers);

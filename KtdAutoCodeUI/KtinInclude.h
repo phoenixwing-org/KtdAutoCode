@@ -10,6 +10,8 @@
 #include <QMessageBox>
 
 // Kt
+#include "../KtdAutoCodeItf/public/KtdAutoCodeParam.h"
+#include "../KtdAutoCodeItf/public/KtdAutoCodeTableModel.h"
 #include "KtCoreDefine.h"
 #include "KtdAutoCodeDefine.h"
 
@@ -36,27 +38,4 @@
 #define IAMGE_PROPERTY_HEIGHT 90
 
 #define TOOL_ACTIVE_WIDTH 48
-
-#define PROPERTY_WIDTH TOOL_EXPAND_WIDTH
-#define PROPERTY_HEIGHT 400
-
-#define PROPERTY_LABEL_WIDTH 100
-#define PROPERTY_LABEL_HEIGHT 40
-
-#define LAW_POINT_WIDTH IMAGE_PARSE_AREA_WIDTH
-#define IMAGE_PARSE_AREA_WIDTH 600
-#define LAW_POINT_HEIGHT 200
-
-#define GRID_HORIZONTAL_LINE_COUNT 8
-#define GRID_VERTICAL_LINE_COUNT 12
-
-#define MARGIN_TOP 5
-#define MARGIN_LEFT 0
-#define MARGIN_RIGHT 0
-#define MARGIN_BOTTOM 5
-
-// control horizontal distance between _seriesVer and image
-#define IMAGE_MARGIN_LEFT 20
-
-#define END_PADDING 10
-#define START_PADDING 10
+#

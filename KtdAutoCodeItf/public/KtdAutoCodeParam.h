@@ -170,7 +170,7 @@ public:
      * @date 2023-12-02
      * @id 11
      */
-    KtdAutoCodeTableModel_spr modelMain_spr;
+    KtdAutoCodeTableModel_spr spModelMain;
 
     /**
      * @brief Recent Folders

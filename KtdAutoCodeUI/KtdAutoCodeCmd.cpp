@@ -20,6 +20,9 @@
 #include "../KtdAutoCodeItf/public/KtdAutoCodeParam.h"
 #include "../KtdAutoCodeItf/public/KtinLoadDelegate.h"
 
+// inside
+#include "KtinInclude.h"
+
 //------------------------------------------------
 KtdAutoCodeCmd::KtdAutoCodeCmd(QObject* parent)
     : KtdBaseCmd(parent)
@@ -73,6 +76,10 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
     connect(this, SIGNAL(errorDetected(QString)), dialog, SLOT(onErrorDetected(QString)),
             Qt::QueuedConnection);
 
+    // connect signal/slot for async load
+    connect(KtinLoadDelegate::getInstance().get(), SIGNAL(done()), this, SLOT(onUpdateModel()),
+            Qt::QueuedConnection);
+
     onLoadConfig(); // 界面OK， load config
 
     // TODO 临时调试加载
@@ -122,6 +129,7 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
 //------------------------------------------------
 int KtdAutoCodeCmd::onLoadModelFile(const QString& filePath) {
     if (!parameter) return KT_E_POINTER;
+    KT_DEBUG_FUNCTION_NAME_QT();
     KtinError error;
 
     parameter->CurrentFile = filePath;
@@ -137,6 +145,7 @@ int KtdAutoCodeCmd::onLoadModelFile(const QString& filePath) {
 //--------------------------------------------------
 int KtdAutoCodeCmd::onLoadConfig() {
     if (!parameter) return KT_E_POINTER;
+    KT_DEBUG_FUNCTION_NAME_QT();
 
     parameter->registerRead();
     dialog->UpdateDialog();
@@ -169,4 +178,10 @@ int KtdAutoCodeCmd::onOpen() {
 //--------------------------------------------------
 void KtdAutoCodeCmd::onShowPrimarySideBar() {
     dialog->togglePrimarySideBar();
+}
+//------------------------------------------------
+void KtdAutoCodeCmd::onUpdateModel() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    // load data in model
+    if (parameter) parameter->spModelMain->loadData();
 }

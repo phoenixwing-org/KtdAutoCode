@@ -129,7 +129,7 @@ int KtdAtcPropertyPanel::UpdateDialog() {
 
     // 10, IsSingleSuffix, ,NO ACTION, CheckButton,0
 
-    // 11, modelMain_spr, ,NO ACTION, ,0
+    // 11, spModelMain, ,NO ACTION, ,0
 
     // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
@@ -184,7 +184,7 @@ int KtdAtcPropertyPanel::UpdateInfos() {
 
     // 10, IsSingleSuffix, ,NO ACTION, CheckButton,0
 
-    // 11, modelMain_spr, ,NO ACTION, ,0
+    // 11, spModelMain, ,NO ACTION, ,0
 
     // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
