@@ -28,6 +28,13 @@ public:
 
 signals:
     /**
+     * @brief Emit when error is detected
+     * @param errString error information
+     * @return void
+     */
+    void errorDetected(const QString& errString);
+
+    /**
      * @brief Emit when footer is need to update
      * @param footerStr footer information
      * @return void
@@ -61,12 +68,19 @@ public slots:
     virtual int onAction(const QString& iid, const QString& value = "") override;
 
     /**
-     * @brief load file
+     * @brief load config file
+     *
+     * @return int 0:load success -1:load failed
+     */
+    int onLoadConfig();
+
+    /**
+     * @brief load Model Data
      *
      * @param filePath  the path of load file
      * @return int 0:load success -1:load failed
      */
-    int onLoadFile(QString filePath);
+    int onLoadModelFile(const QString& filePath);
 
     /**
      * @brief

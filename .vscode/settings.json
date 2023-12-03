@@ -108,7 +108,9 @@
         "optional": "cpp",
         "stop_token": "cpp",
         "thread": "cpp",
-        "variant": "cpp"
+        "variant": "cpp",
+        "qbytearray": "cpp",
+        "qprocessenvironment": "cpp"
     },
     "editor.formatOnSave": true,
     "cSpell.words": [

@@ -7,6 +7,7 @@
 
 // Qt
 #include <QDebug>
+#include <QMessageBox>
 
 // Kt
 #include "KtCoreDefine.h"

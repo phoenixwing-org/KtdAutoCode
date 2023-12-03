@@ -24,6 +24,8 @@
 // pre-declare
 class KtdAutoCodeTableModel;
 
+#define KT_FILE_KtAutoCode_DATA "KtFileItem.json"
+
 /**
  * @brief Class KtdAutoCodeParam
  */
@@ -68,6 +70,11 @@ public:
      * @brief save the configurations into the file
      */
     void saveToFile(KtinError* err = nullptr);
+
+    /**
+     * @brief set Debug Data
+     */
+    void setDebugData();
 
 public:
     // START KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM DECLARATION

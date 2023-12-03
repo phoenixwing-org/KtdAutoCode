@@ -11,7 +11,6 @@
 #include <QByteArray>
 #include <QDir>
 #include <QFile>
-#include <QProcessEnvironment>
 #include <QStandardPaths>
 
 // Ktin
@@ -20,46 +19,40 @@
 #include "KtinInclude.h"
 
 //------------------------------------------------------
-KtinFileLoader::KtinFileLoader(QString fileName)
-    : _fileName(fileName) {
+KtinFileLoader::KtinFileLoader()
+    : _filePath() {
 }
 //------------------------------------------------------
 KtinFileLoader::~KtinFileLoader() {
 }
 //------------------------------------------------------
-void KtinFileLoader::asyncLoad(const KtdAutoCodeParam* param) {
+void KtinFileLoader::asyncLoad(const QString& filePath) {
+    if (filePath.length() <= 0) return;
     // This is to avoid multiple loading in parallel
     if (nullptr != _file) {
         qDebug() << "Previous file loading is still in progress. Try later.";
         return;
     }
 
-    // TODO 自定义路径
-    QString dataPath = QProcessEnvironment::systemEnvironment().value("T_ROOT");
-    if (dataPath.length() == 0) {
-        dataPath = "E:\\KtRootViewer\\data\\AutoCode";
-    }
+    // file
+    _filePath = filePath;
+    _file     = new QFile(filePath, this);
 
-    QDir dir(dataPath); // dir
-                        // file
-    QString fileName = dir.path() + "/" + _fileName;
-    _file            = new QFile(fileName, this);
-
-    qDebug() << __FUNCTION__ << "About to load from file " << fileName;
+    qDebug() << __FUNCTION__ << "About to load from file " << filePath;
 
     if (!_file->exists()) {
-        qDebug() << __FUNCTION__ << fileName << " does not exist";
+        qDebug() << __FUNCTION__ << filePath << " does not exist";
         _file->deleteLater();
         _file = nullptr;
-        emit error(fileName + " does not exist");
+        emit error(filePath + " does not exist");
         return;
     }
 
     if (!_file->open(QIODevice::ReadOnly | QIODevice::Text)) {
-        qDebug() << __FUNCTION__ << "Error when opening " << fileName;
+        qDebug() << __FUNCTION__ << "Error when opening " << filePath;
         _file->deleteLater();
         _file = nullptr;
-        emit error("Error when opening " + fileName);
+        emit error("Error when opening " + filePath);
         return;
     }
 

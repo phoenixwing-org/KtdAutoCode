@@ -10,7 +10,6 @@
 
 // Qt
 #include <QProcess>
-#include <QProcessEnvironment>
 
 // Kt
 #include "KtdAutoCodeDelegate.h"

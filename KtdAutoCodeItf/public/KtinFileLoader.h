@@ -18,8 +18,6 @@
 #include "KtinInclude.h"
 #include "KtinLoader.h"
 
-#define KT_FILE_KtAutoCode_DATA "KtFileItem.json"
-
 /**
  * @brief Loader for loading JSON file from filesystem
  */
@@ -30,7 +28,7 @@ public:
     /**
      * @brief constructor
      */
-    explicit KtinFileLoader(QString fileName = KT_FILE_KtAutoCode_DATA);
+    explicit KtinFileLoader();
 
     /**
      * @brief destructor
@@ -39,9 +37,9 @@ public:
 
     /**
      * @brief start the asynchronous load
-     * @param param
+     * @param filePath file path
      */
-    void asyncLoad(const KtdAutoCodeParam* param) override;
+    void asyncLoad(const QString& filePath) override;
 
     /**
      * @brief read the data from the source. Note this function must be called from inside the slot
@@ -52,6 +50,6 @@ public:
 
 private:
     QFile*  _file{nullptr};
-    QString _fileName;
+    QString _filePath;
 };
 #endif

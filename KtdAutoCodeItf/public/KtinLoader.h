@@ -40,9 +40,9 @@ public:
 
     /**
      * @brief start the asynchronous load
-     * @param param
+     * @param filePath file path
      */
-    virtual void asyncLoad(const KtdAutoCodeParam* param) = 0;
+    virtual void asyncLoad(const QString& filePath) = 0;
 
     /**
      * @brief read the data from the source. Note this function must be called from inside the slot

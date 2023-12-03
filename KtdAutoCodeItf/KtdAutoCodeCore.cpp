@@ -45,14 +45,13 @@ KtCode KtdAutoCodeCore::parseFileToData() {
     if (!parameter) return KT_E_POINTER;
 
     KT_DEBUG_FUNCTION_NAME_QT();
-    QString   filePath = parameter->CurrentFolder + "/" + parameter->CurrentFile;
-    QFileInfo fi(filePath);
-    if (!fi.exists()) {
-        qDebug() << "file is not exist:" << filePath;
+    QFileInfo file(parameter->CurrentFile);
+    if (!file.exists()) {
+        qDebug() << "file is not exist:" << parameter->CurrentFile;
         return KT_E_FILE_EXISTS;
     }
 
-    QString suffix = fi.suffix().toLower(); // suffix
+    QString suffix = file.suffix().toLower(); // suffix
     qDebug() << "suffix :" << suffix;
     if (suffix != "json") {
         qDebug() << "suffix  is not json";

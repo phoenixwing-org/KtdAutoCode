@@ -78,10 +78,10 @@ unique_ptr<KtdAutoCodeItem> KtinLoadDelegate::buildItemFromJsonObject(const QJso
     return item;
 }
 //------------------------------------------------
-void KtinLoadDelegate::fetchDataFromExternalSource(KtdAutoCodeParam* param, KtinError* err) {
+void KtinLoadDelegate::fetchDataFromExternalSource(const QString& filePath, KtinError* err) {
     // start the loading
     _itemsSwap.clear();
-    _loader->asyncLoad(param);
+    _loader->asyncLoad(filePath);
 }
 //------------------------------------------------
 bool KtinLoadDelegate::loadItemData() {

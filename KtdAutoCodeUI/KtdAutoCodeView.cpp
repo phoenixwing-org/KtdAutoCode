@@ -214,6 +214,10 @@ void KtdAutoCodeView::initOutputLayout(QWidget* parent, QBoxLayout* parentLayout
     _panelOutput->build();                   // build
     parentLayout->addWidget(_panelOutput);   // add to parent layout
 }
+// -----------------------------------------------------------------
+void KtdAutoCodeView::onErrorDetected(const QString& errStr) {
+    showErrorDialog(errStr);
+}
 //----------------------------------------------------------------
 void KtdAutoCodeView::onFooterMessage(const QString& footerStr) {
     _footer->setMessage(footerStr);
@@ -223,6 +227,11 @@ void KtdAutoCodeView::onPanelPropertyChanged() {
     KT_DEBUG_FUNCTION_NAME_QT();
 
     this->updateTablePanel(); // update image area
+}
+// -----------------------------------------------------------------
+void KtdAutoCodeView::showErrorDialog(const QString& errString) {
+    QString Message = QString("<html><b>Details:</b> %1 </html>").arg(errString);
+    QMessageBox::warning(this, "Error", Message, QMessageBox::Ok);
 }
 //--------------------------------------------------------------------
 void KtdAutoCodeView::toggleActionExtendPanel(QString iid) {

@@ -59,7 +59,7 @@ signals:
      * @brief
      *
      */
-    void sendLoadFile(QString path);
+    void loadModelFile(QString path);
 
     /**
      * @brief signal for primarySideBar hide
@@ -86,6 +86,13 @@ public:
      * @return QString IID String
      */
     QString getIID() const override;
+
+    /**
+     * @brief Show a MessageBox of error
+     * @param errStr error information
+     * @return void
+     */
+    void showErrorDialog(const QString& errStr);
 
     /**
      * @brief update tool expand
@@ -139,6 +146,13 @@ public:
     virtual void UpdateSensitivity() override;
 
 public slots:
+
+    /**
+     * @brief Slot callback for visualize error
+     * @param error string
+     * @return void
+     */
+    void onErrorDetected(const QString& errStr);
 
     /**
      * @brief Slot callback for update footer

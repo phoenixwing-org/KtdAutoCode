@@ -16,6 +16,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonParseError>
+#include <QProcessEnvironment>
 #include <QSettings>
 #include <QStandardPaths>
 
@@ -45,8 +46,8 @@ KtdAutoCodeParam::KtdAutoCodeParam(QObject* parent)
     , RecentFolders() // 100
     , fileList() // 101
 
-// clang-format on
-// END KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM CONSTRUCTOR
+    // clang-format on
+    // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM CONSTRUCTOR
     , QObject(parent) {
     // url for debug
     modelMain_spr = std::make_shared<KtdAutoCodeTableModel>();
@@ -223,4 +224,26 @@ void KtdAutoCodeParam::saveToFile(KtinError* err) {
 
     fileToWrite.flush();
     fileToWrite.close();
+}
+//--------------------------------------------------------------------
+void KtdAutoCodeParam::setDebugData() {
+    // TODO 自定义路径
+    CurrentFolder = QProcessEnvironment::systemEnvironment().value("KT_ROOT");
+    if (CurrentFolder.length() == 0) {
+        CurrentFolder = "E:\\KtRoot\\data\\AutoCode";
+    }
+    else {
+        CurrentFolder.append("\\data\\AutoCode");
+    }
+
+    // 设置路径
+    CurrentFile = CurrentFolder + "\\" + KT_FILE_KtAutoCode_DATA;
+
+    // 其他的
+    NamePrefix     = "Kt";        // 3
+    NameMiddle     = "AutoCode";  // 4
+    NameSpace      = "Kt";        // 5
+    AppendFunction = "append";    // 6
+    SearchStr      = "AutoCode";  // 8
+    ReplaceStr     = "SmartCode"; // 9
 }

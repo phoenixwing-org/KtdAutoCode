@@ -18,6 +18,7 @@
 // KtdAutoCode
 #include "../KtdAutoCodeItf/public/KtdAutoCodeCore.h"
 #include "../KtdAutoCodeItf/public/KtdAutoCodeParam.h"
+#include "../KtdAutoCodeItf/public/KtinLoadDelegate.h"
 
 //------------------------------------------------
 KtdAutoCodeCmd::KtdAutoCodeCmd(QObject* parent)
@@ -47,9 +48,6 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
     qDebug() << "KtdAutoCodeCmd:buildDialog";
     if (NULL != dialog) return (_build = 100301);
 
-    // read
-    parameter->registerRead(); // read param
-
     // dialog
     dialog            = new KtdAutoCodeView(parent);
     _build            = this->bind(dialog);
@@ -66,11 +64,20 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
     connect(dialog, SIGNAL(sendAction(QString, QString)), this, SLOT(onAction(QString, QString)),
             Qt::QueuedConnection);
 
-    connect(dialog, SIGNAL(sendLoadFile(QString)), this, SLOT(onLoadFile(QString)),
+    connect(dialog, SIGNAL(loadModelFile(QString)), this, SLOT(onLoadModelFile(QString)),
             Qt::QueuedConnection);
 
     connect(this, SIGNAL(sendUpdateFooter(QString)), dialog, SLOT(onFooterMessage(QString)),
             Qt::QueuedConnection);
+
+    connect(this, SIGNAL(errorDetected(QString)), dialog, SLOT(onErrorDetected(QString)),
+            Qt::QueuedConnection);
+
+    onLoadConfig(); // 界面OK， load config
+
+    // TODO 临时调试加载
+    parameter->setDebugData();               // 设置临时数据
+    onLoadModelFile(parameter->CurrentFile); // 加载临时数据
 
     return _build;
 }
@@ -112,27 +119,28 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     }
     return 0;
 }
+//------------------------------------------------
+int KtdAutoCodeCmd::onLoadModelFile(const QString& filePath) {
+    if (!parameter) return KT_E_POINTER;
+    KtinError error;
+
+    parameter->CurrentFile = filePath;
+    // fetch data from network and/or file
+    KtinLoadDelegate::getInstance()->fetchDataFromExternalSource(filePath, &error);
+
+    if (error.error != KtinError::NoError) {
+        emit errorDetected(error.errorString());
+        return KT_E_FILE_OPEN;
+    }
+    return 0;
+}
 //--------------------------------------------------
-int KtdAutoCodeCmd::onLoadFile(QString filePath) {
-    // do not check parameter and core, must be not null
-    KT_DEBUG_FUNCTION_NAME_QT() << filePath;
+int KtdAutoCodeCmd::onLoadConfig() {
+    if (!parameter) return KT_E_POINTER;
 
-    int code = 0;
-    if (filePath.isEmpty()) {
-        code = KT_E_FILE_EXISTS;
-    }
-    else {
-        // set param
-        parameter->CurrentFile   = filePath;
-        parameter->CurrentFolder = "";
-
-        // parse to KtmListOfTemp
-        code = core->parseFileToData();
-    }
-
-    // update dialog
-    if (0 == code) dialog->UpdateDialog();
-    return code;
+    parameter->registerRead();
+    dialog->UpdateDialog();
+    return 0;
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onOpen() {
@@ -150,7 +158,7 @@ int KtdAutoCodeCmd::onOpen() {
                                                     tr("Json Table Files (*.json);;All(*.*)"));
     if (!filePath.isEmpty()) {
         // do not update dialog
-        code             = onLoadFile(filePath);
+        code             = onLoadModelFile(filePath);
         QString fileName = filePath.right(filePath.length() - filePath.lastIndexOf("/") - 1);
         emit    sendUpdateFooter(fileName);
     }

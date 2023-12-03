@@ -41,9 +41,5 @@ int main(int argc, char* argv[]) {
     // default windows title
     cmd.giveMyView()->setWindowTitle(QObject::tr("Kt Auto Code - %1").arg(version));
 
-    // TODO : test only
-    QString dir0 = qApp->applicationDirPath();
-    dir0.append("/sample.json");
-    cmd.onLoadFile(dir0); // load
     return app.exec();
 }

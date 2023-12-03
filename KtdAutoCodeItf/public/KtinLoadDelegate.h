@@ -50,10 +50,10 @@ public:
 
     /**
      * @brief fetch data from external source, data will be stored in local swap
-     * @param param that holds all the models to be loaded
+     * @param filePath file to be loaded
      * @param error
      */
-    void fetchDataFromExternalSource(KtdAutoCodeParam* param, KtinError* error);
+    void fetchDataFromExternalSource(const QString& filePath, KtinError* error);
 
     /**
      * @brief load the data from swap to the KtdAutoCodeItem model. Should be called after 'done' is
