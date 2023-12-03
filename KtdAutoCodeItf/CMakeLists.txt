@@ -34,6 +34,16 @@ public/KtdAutoCodeParam.h
 KtdAutoCodeParam.cpp
 public/KtdAtcPropertyParam.h
 KtdAtcPropertyParam.cpp
+public/KtdAutoCodeTableModel.h
+KtdAutoCodeTableModel.cpp
+public/KtinLoadDelegate.h
+KtinLoadDelegate.cpp 
+public/KtinError.h
+public/KtinLoader.h
+public/KtinFileLoader.h
+KtinFileLoader.cpp
+public/KtdAutoCodeItem.h
+KtdAutoCodeItem.cpp
 )
 
 # set library

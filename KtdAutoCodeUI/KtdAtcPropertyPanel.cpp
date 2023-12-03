@@ -108,13 +108,13 @@ void KtdAtcPropertyPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
 
     // clang-format off
 
-    // 1, ClassPrefix, NO ACTION, QLineEdit, 0
+    // 1, NamePrefix, NO ACTION, QLineEdit, 0
 
-    // 2, ClassMiddle, NO ACTION, QLineEdit, 0
+    // 2, NameMiddle, NO ACTION, QLineEdit, 0
 
     // 3, ItemSuffix, NO ACTION, QLineEdit, 0
 
-    // 4, AppendFun, NO ACTION, QComboBox, 0
+    // 4, AppendFunction, NO ACTION, QComboBox, 0
 
     // 5, SearchStr, NO ACTION, QLineEdit, 0
 
@@ -157,13 +157,13 @@ int KtdAtcPropertyPanel::UpdateDialog() {
 
     // clang-format off
 
-    // 1, ClassPrefix, ,NO ACTION, QLineEdit,0
+    // 1, NamePrefix, ,NO ACTION, QLineEdit,0
 
-    // 2, ClassMiddle, ,NO ACTION, QLineEdit,0
+    // 2, NameMiddle, ,NO ACTION, QLineEdit,0
 
     // 3, ItemSuffix, ,NO ACTION, QLineEdit,0
 
-    // 4, AppendFun, ,NO ACTION, QComboBox,0
+    // 4, AppendFunction, ,NO ACTION, QComboBox,0
 
     // 5, SearchStr, ,NO ACTION, QLineEdit,0
 
@@ -194,13 +194,13 @@ int KtdAtcPropertyPanel::UpdateInfos() {
 
     // clang-format off
 
-    // 1, ClassPrefix, ,NO ACTION, QLineEdit,0
+    // 1, NamePrefix, ,NO ACTION, QLineEdit,0
 
-    // 2, ClassMiddle, ,NO ACTION, QLineEdit,0
+    // 2, NameMiddle, ,NO ACTION, QLineEdit,0
 
     // 3, ItemSuffix, ,NO ACTION, QLineEdit,0
 
-    // 4, AppendFun, ,NO ACTION, QComboBox,0
+    // 4, AppendFunction, ,NO ACTION, QComboBox,0
 
     // 5, SearchStr, ,NO ACTION, QLineEdit,0
 

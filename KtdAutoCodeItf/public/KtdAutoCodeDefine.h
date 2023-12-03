@@ -26,9 +26,9 @@ typedef std::shared_ptr<KtdAutoCodeParam> KtdAutoCodeParam_spr;
 typedef std::shared_ptr<KtdAutoCodeCore> KtdAutoCodeCore_spr;
 
 /** @brief define IID of command */
-#define IID_CMD_KtdAutoCodeCmd "cn.kuntai.cmd.KtdAutoCodeCmd"
+#define IID_CMD_KtdAutoCodeCmd "cn.kt.cmd.KtdAutoCodeCmd"
 
 /** @brief define IID of view */
-#define IID_VIEW_KtdAutoCodeView "cn.kuntai.view.KtdAutoCodeView"
+#define IID_VIEW_KtdAutoCodeView "cn.kt.view.KtdAutoCodeView"
 
 #endif

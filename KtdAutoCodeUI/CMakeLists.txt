@@ -37,6 +37,8 @@ public/KtdAutoCodeCmd.h
 KtdAutoCodeCmd.cpp 
 
 # private
+KtdAutoCodeDelegate.h
+KtdAutoCodeDelegate.cpp 
 KtdAutoCodePlugin.h
 KtdAutoCodePlugin.cpp 
 KtwActivityBar.h

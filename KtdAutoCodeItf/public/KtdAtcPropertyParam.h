@@ -15,9 +15,6 @@
 // Kt
 #include "KtdAutoCodeItf.h"
 
-// TODO 临时：KtmListOfTemp
-using KtmListOfTemp = std::vector<int>;
-
 /**
  * @brief Class KtdAtcPropertyParam
  */
@@ -71,7 +68,7 @@ public:
      * @date 2023-08-27
      * @id 1
      */
-    QString ClassPrefix;
+    QString NamePrefix;
 
     /**
      * @brief Class Middle
@@ -79,7 +76,7 @@ public:
      * @date 2023-9-1
      * @id 2
      */
-    QString ClassMiddle;
+    QString NameMiddle;
 
     /**
      * @brief Item Suffix
@@ -90,12 +87,12 @@ public:
     QString ItemSuffix;
 
     /**
-     * @brief AppedFun
+     * @brief Append Function
      * @author Kuntai
      * @date 2023-9-1
      * @id 4
      */
-    QString AppendFun;
+    QString AppendFunction;
 
     /**
      * @brief Search Str

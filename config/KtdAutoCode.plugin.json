@@ -1,18 +1,18 @@
 {
-    "iid": "cn.kuntai.plugin.KtdAutoCode",
+    "iid": "cn.kt.plugin.KtdAutoCode",
     "version": "V1.0",
     "PluginLib": [
         "KtdAutoCodeUI.dll"
     ],
     "commands": [
         {
-            "iid": "cn.kuntai.cmd.KtdNewCmd",
+            "iid": "cn.kt.cmd.KtdNewCmd",
             "TabTitle": "Auto Code",
             "IconSource": ":/icon/ktd-new-empty-image.svg",
             "IconLarge": ":/icon/ktd-new-empty-image.svg",
             "DocCommand": "KtdAutoCodeCmd",
             "DocModules": [
-                "cn.kuntai.module.KtdAutoCode.main"
+                "cn.kt.module.KtdAutoCode.main"
             ]
         }
     ]

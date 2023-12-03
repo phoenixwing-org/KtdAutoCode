@@ -16,8 +16,8 @@
 
 // Kt
 #include "KtdAutoCodeDefine.h"
-
-class KtdAutoCodeParam;
+#include "KtdAutoCodeItem.h"
+#include "KtdAutoCodeParam.h"
 
 /**
  * @brief Class KtdAutoCodeCore
@@ -43,7 +43,7 @@ public:
     KtCode calculateColorTable();
 
     /**
-     * @brief parse file to KtmListOfTemp data
+     * @brief parse file  data
      * @return error code
      */
     KtCode parseFileToData();
@@ -53,6 +53,14 @@ public:
      * @return error code
      */
     KtCode pretreat();
+
+    /**
+     * @brief start the select KtdAutoCodeItem
+     * @param pointer to the KtdAutoCodeItem
+     * @param error
+     * @return void
+     */
+    void start(const std::unique_ptr<KtdAutoCodeItem>&, KtinError*);
 
 public:
     KtdAutoCodeParam_spr parameter; // parameter pointer

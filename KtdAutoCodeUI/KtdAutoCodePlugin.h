@@ -15,11 +15,10 @@
 #include "KtdAutoCodeUI.h"
 #include "KtdBasePlugin.h"
 
-
 /**
  * @brief iid for KtdAutoCode
  */
-#define IID_PLUGIN_KtdAutoCode "cn.kuntai.plugin.KtdAutoCode"
+#define IID_PLUGIN_KtdAutoCode "cn.kt.plugin.KtdAutoCode"
 
 /**
  * @brief Text document Register

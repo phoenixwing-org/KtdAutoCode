@@ -60,8 +60,6 @@ KtCode KtdAutoCodeCore::parseFileToData() {
         return KT_E_FILE_PARSE;
     }
 
-    KtmListOfTemp& table = parameter->receiverTable;
-
     // read json
     KtCode code = 0; // update property
 
@@ -76,4 +74,7 @@ KtCode KtdAutoCodeCore::pretreat() {
     }
     _pretreat = 1002; // unfinished
     return _pretreat;
+}
+//------------------------------------------------
+void KtdAutoCodeCore::start(const std::unique_ptr<KtdAutoCodeItem>& lch, KtinError* err) {
 }

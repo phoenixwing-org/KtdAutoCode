@@ -1,5 +1,5 @@
 {
-    "document": "cn.kuntai.doc.KtdAutoCode",
+    "document": "cn.kt.doc.KtdAutoCode",
     "version": "V1.0",
     "actions": [
         {
@@ -110,7 +110,7 @@
     ],
     "toolbars": [
         {
-            "iid": "cn.kuntai.module.KtdAutoCode.main",
+            "iid": "cn.kt.module.KtdAutoCode.main",
             "text": "Auto Code Main Toolbar",
             "actions": [
                 "cn.kt.doc.AutoCode.View.open",
@@ -118,7 +118,7 @@
             ]
         },
         {
-            "iid": "cn.kuntai.module.KtdAutoCode.left",
+            "iid": "cn.kt.module.KtdAutoCode.left",
             "text": "Auto Code Active Toolbar",
             "actions": [
                 "cn.kt.doc.AutoCode.ActionExtendPanel",
@@ -129,7 +129,7 @@
             ]
         },
         {
-            "iid": "cn.kuntai.module.KtdAutoCode.toolExpand1",
+            "iid": "cn.kt.module.KtdAutoCode.toolExpand1",
             "text": "Auto Code toolExpand Toolbar",
             "actions": [
                 "cn.kt.doc.AutoCode.toolExpand.close",
@@ -140,7 +140,7 @@
             ]
         },
         {
-            "iid": "cn.kuntai.module.KtdAutoCode.toolExpand2",
+            "iid": "cn.kt.module.KtdAutoCode.toolExpand2",
             "text": "Auto Code toolExpand Toolbar",
             "actions": [
                 "cn.kt.doc.AutoCode.toolExpand.revoke",
@@ -151,7 +151,7 @@
             ]
         },
         {
-            "iid": "cn.kuntai.module.KtdAutoCode.Control1",
+            "iid": "cn.kt.module.KtdAutoCode.Control1",
             "text": "Auto Code Control1 Toolbar",
             "actions": [
                 "cn.kt.doc.AutoCode.View.showGrid",
@@ -160,7 +160,7 @@
             ]
         },
         {
-            "iid": "cn.kuntai.module.KtdAutoCode.Control2",
+            "iid": "cn.kt.module.KtdAutoCode.Control2",
             "text": "Auto Code Control1 Toolbar",
             "actions": [
                 "cn.kt.doc.AutoCode.View.showSeries",

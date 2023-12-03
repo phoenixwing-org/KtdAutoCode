@@ -21,10 +21,10 @@ KtdAtcPropertyParam::KtdAtcPropertyParam()
     // START KEVIN CAA WIZARD SECTION KtdAtcPropertyParam PARAM CONSTRUCTOR
 
     // clang-format off
-    : ClassPrefix() // 1
-    , ClassMiddle() // 2
+    : NamePrefix() // 1
+    , NameMiddle() // 2
     , ItemSuffix() // 3
-    , AppendFun() // 4
+    , AppendFunction() // 4
     , SearchStr() // 5
     , ReplaceStr() // 6
     , IsSingleSuffix() // 7
@@ -39,10 +39,10 @@ KtdAtcPropertyParam::~KtdAtcPropertyParam() {
     // START KEVIN CAA WIZARD SECTION KtdAtcPropertyParam PARAM DESTRUCTOR
 
     // clang-format off
-    // ClassPrefix = ""; // 1
-    // ClassMiddle = ""; // 2
+    // NamePrefix = ""; // 1
+    // NameMiddle = ""; // 2
     // ItemSuffix = ""; // 3
-    // AppendFun = ""; // 4
+    // AppendFunction = ""; // 4
     // SearchStr = ""; // 5
     // ReplaceStr = ""; // 6
     // IsSingleSuffix = ; // 7
@@ -60,10 +60,10 @@ KtdAtcPropertyParam& KtdAtcPropertyParam::operator=(const KtdAtcPropertyParam& i
     // START KEVIN CAA WIZARD SECTION KtdAtcPropertyParam PARAM EQUAL
 
     // clang-format off
-    ClassPrefix = iOriginal.ClassPrefix; // 1
-    ClassMiddle = iOriginal.ClassMiddle; // 2
+    NamePrefix = iOriginal.NamePrefix; // 1
+    NameMiddle = iOriginal.NameMiddle; // 2
     ItemSuffix = iOriginal.ItemSuffix; // 3
-    AppendFun = iOriginal.AppendFun; // 4
+    AppendFunction = iOriginal.AppendFunction; // 4
     SearchStr = iOriginal.SearchStr; // 5
     ReplaceStr = iOriginal.ReplaceStr; // 6
     IsSingleSuffix = iOriginal.IsSingleSuffix; // 7

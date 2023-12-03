@@ -61,10 +61,6 @@ add_subdirectory (KtdAutoCodeItf)
 add_subdirectory (KtdAutoCodeUI) 
 
 # exe 
-add_subdirectory (KtdAutoCodeEntry) 
-
-# 编译顺序 
-add_dependencies(KtdAutoCodeEntry KtdAutoCodeUI)
-add_dependencies(KtdAutoCodeUI KtdAutoCodeItf)
+add_subdirectory (KtdAutoCodeEntry)  
 
 message("<<============END " ${PROJECT_NAME} " ===================" )
