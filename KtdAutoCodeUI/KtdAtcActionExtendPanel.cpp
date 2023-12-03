@@ -31,7 +31,7 @@ KtdAtcActionExtendPanel::~KtdAtcActionExtendPanel() {
 KtCode KtdAtcActionExtendPanel::build() {
     if (_windowLayout) return 0; // only create once
 
-    KtwBasePanel::setTitle(tr("Tools"));
+    KtwBasePanel::setTitle(tr("Config Files"));
     KtwBasePanel::setMinimumHeight(TOOL_EXPAND_HEIGHT);
     KtwBasePanel::setBaseSize(TOOL_EXPAND_WIDTH, TOOL_EXPAND_HEIGHT);
     KtwBasePanel::setIcon("ktd-receiver-toolbar-tool.svg"); // icon

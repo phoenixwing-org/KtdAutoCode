@@ -34,7 +34,7 @@ KtdAtcControlPanel::~KtdAtcControlPanel() {
 KtCode KtdAtcControlPanel::build() {
     if (_windowLayout) return 0; // only create once
 
-    KtwBasePanel::setTitle(tr("Code Control"));
+    KtwBasePanel::setTitle(tr("Search & Replace"));
     KtwBasePanel::setMinimumHeight(IAMGE_PROPERTY_HEIGHT);
     KtwBasePanel::setBaseSize(IAMGE_PROPERTY_WIDTH, IAMGE_PROPERTY_HEIGHT);
     KtwBasePanel::setIcon("ktd-receiver-toolbar-control.svg"); // icon

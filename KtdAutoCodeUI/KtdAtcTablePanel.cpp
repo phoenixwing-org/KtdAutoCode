@@ -48,7 +48,7 @@ KtCode KtdAtcTablePanel::build() {
     //===================================
     // 10. 父类设定
     //===================================
-    KtwBasePanel::setTitle(tr("Table"));
+    KtwBasePanel::setTitle(tr("Configurations"));
     KtwBasePanel::setMinimumHeight(150);
     KtwBasePanel::setBaseSize(600, 300);
     KtwBasePanel::setIcon("ktd-receiver-toolbar-image.svg"); // icon
@@ -96,6 +96,8 @@ int KtdAtcTablePanel::UpdateDialog() {
     // 00. 数据准备
     //===================================
     int code = 0; // 错误码
+
+    _tableView->resizeColumnsToContents(); // 设置所有列宽度自适应内容
 
     return 0;
 }

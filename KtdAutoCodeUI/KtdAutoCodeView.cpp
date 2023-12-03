@@ -115,13 +115,15 @@ int KtdAutoCodeView::build() {
 
         _primarySideBar->build();
 
-        // panel Control
-        {
-            // TODO: 雙向通信
-            KtdAtcPropertyPanel* property = _primarySideBar->_panelProperty;
-            property->setParameter(parameter);
-            property->UpdateDialog();
-        }
+        // 获得Panel的指针：
+        _panelProperty     = _primarySideBar->_panelProperty;     // Panel Property
+        _panelControl      = _primarySideBar->_panelControl;      // Panel Control
+        _panelActionExtend = _primarySideBar->_panelActionExtend; // Panel Action
+
+        // TODO: 倒过来，view里面创建panel 传递给sideBar
+
+        // 传递指针
+        _panelProperty->setParameter(parameter);
 
         connect(_primarySideBar, SIGNAL(sendAction(QString, QString)), // br
                 this, SIGNAL(sendAction(QString, QString)));
@@ -327,6 +329,9 @@ int KtdAutoCodeView::UpdateDialog() {
         // get value from table
         _primarySideBar->updatePropertyPanel(); // update property area
     }
+
+    if (_panelProperty) _panelProperty->UpdateDialog();
+    // if (_panelControl) _panelControl->UpdateDialog(); 没有这个函数
 
     this->updateTablePanel(); // update image area
 

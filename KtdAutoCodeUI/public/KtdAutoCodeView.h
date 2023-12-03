@@ -218,12 +218,15 @@ public:
     KtdAutoCodeParam_spr parameter; // parameter
     KtdAutoCodeCore_spr  core;      // core inside
 private:
-    KtdHeader*            _header;         // header widget
-    QWidget*              _center;         // center widget
-    KtdFooter*            _footer;         // footer widget
-    KtwActivityBar*       _activityBar;    // activity bar
-    KtdAtcPrimarySideBar* _primarySideBar; // main expand frame
-    KtwOutputPanel*       _panelOutput;    // Panel law check
-    KtdAtcTablePanel*     _panelTable;     // Panel table
+    KtdHeader*               _header{nullptr};            // header widget
+    QWidget*                 _center{nullptr};            // center widget
+    KtdFooter*               _footer{nullptr};            // footer widget
+    KtwActivityBar*          _activityBar{nullptr};       // activity bar
+    KtdAtcPrimarySideBar*    _primarySideBar{nullptr};    // main expand frame
+    KtwOutputPanel*          _panelOutput{nullptr};       // Panel law check
+    KtdAtcTablePanel*        _panelTable{nullptr};        // Panel table
+    KtdAtcPropertyPanel*     _panelProperty{nullptr};     // Panel Property
+    KtdAtcControlPanel*      _panelControl{nullptr};      // Panel Control
+    KtdAtcActionExtendPanel* _panelActionExtend{nullptr}; // Panel tool check
 };
 #endif

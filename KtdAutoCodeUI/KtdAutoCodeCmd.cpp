@@ -183,5 +183,6 @@ void KtdAutoCodeCmd::onShowPrimarySideBar() {
 void KtdAutoCodeCmd::onUpdateModel() {
     KT_DEBUG_FUNCTION_NAME_QT();
     // load data in model
-    if (parameter) parameter->spModelMain->loadData();
+    if (parameter) parameter->spModelMain->loadData(); // 转移数据
+    if (dialog) dialog->UpdateDialog();                // 界面更新、自动缩放
 }
