@@ -83,9 +83,8 @@ public slots:
     void onShowPrimarySideBar();
 
 private:
-    KtdAutoCodeCore_spr     core;       // core inside
-    KtdAutoCodeParam_spr    parameter;  // parameter inside
-    KtdAtcPropertyParam_spr _propParam; // property
-    KtdAutoCodeView*        dialog;     // dialog inside
+    KtdAutoCodeCore_spr  core;      // core inside
+    KtdAutoCodeParam_spr parameter; // parameter inside
+    KtdAutoCodeView*     dialog;    // dialog inside
 };
 #endif

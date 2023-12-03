@@ -102,7 +102,13 @@
         "locale": "cpp",
         "xlocbuf": "cpp",
         "xlocmon": "cpp",
-        "xloctime": "cpp"
+        "xloctime": "cpp",
+        "forward_list": "cpp",
+        "iomanip": "cpp",
+        "optional": "cpp",
+        "stop_token": "cpp",
+        "thread": "cpp",
+        "variant": "cpp"
     },
     "editor.formatOnSave": true,
     "cSpell.words": [

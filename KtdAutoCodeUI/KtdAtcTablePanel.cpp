@@ -6,16 +6,20 @@
  */
 
 // Qt
+#include <QAbstractItemView>
 #include <QFrame>
+#include <QHeaderView>
 #include <QLabel>
+#include <QTableView>
 #include <QVBoxLayout>
 
 // Kt
-#include "../KtdAutoCodeItf/public/KtdAutoCodeParam.h"
 #include "KtdActionParam.h"
-#include "KtdAtcPropertyParam.h"
 #include "KtdAtcTablePanel.h"
 
+// Itf
+#include "../KtdAutoCodeItf/public/KtdAutoCodeParam.h"
+#include "../KtdAutoCodeItf/public/KtdAutoCodeTableModel.h"
 
 // inside
 #include "KtinInclude.h"
@@ -27,8 +31,7 @@ KtdAtcTablePanel::KtdAtcTablePanel(QWidget* parent)
     , _labelTitle(nullptr)
     , _centerFrame(nullptr)
     , parameter(nullptr)
-    , core(nullptr)
-    , _propParam(nullptr) {
+    , core(nullptr) {
 }
 //--------------------------------------------------------
 KtdAtcTablePanel::~KtdAtcTablePanel() {
@@ -37,11 +40,10 @@ KtdAtcTablePanel::~KtdAtcTablePanel() {
     _centerFrame = nullptr;
     parameter    = nullptr;
     core         = nullptr;
-    _propParam   = nullptr;
 }
 //--------------------------------------------------------
 KtCode KtdAtcTablePanel::build() {
-    if (_centerFrame) return 0; // only create once
+    if (_centerFrame || !parameter) return 0; // only create once
 
     //===================================
     // 10. 父类设定
@@ -60,30 +62,30 @@ KtCode KtdAtcTablePanel::build() {
     KtwBasePanel::addWidget(_centerFrame, 1); // add to layout
     _centerFrame->setStyleSheet("background-color:#FAFAFA");
     _centerFrame->setMinimumWidth(400);
+    // center
+    {
+
+        QVBoxLayout* vLayout = new QVBoxLayout(_centerFrame);
+        vLayout->setContentsMargins(3, 3, 3, 3);
+
+        _tableView = new QTableView(_centerFrame);
+        // setup table view
+        if (parameter->modelMain_spr) {
+            _tableView->setModel(parameter->modelMain_spr.get());
+        }
+        _tableView->horizontalHeader()->setStretchLastSection(true);
+        _tableView->setEditTriggers(QAbstractItemView::AllEditTriggers);
+        _tableView->setSelectionBehavior(QAbstractItemView::SelectRows);
+        _tableView->resizeColumnsToContents(); // 设置所有列宽度自适应内容
+        vLayout->addWidget(_tableView);
+    }
 
     return 0;
 }
-//------------------------------------------------------------
-void KtdAtcTablePanel::calculateSize() {
-    KT_DEBUG_FUNCTION_NAME_QT();
-
-    // 10. 传递参数
-}
-//----------------------------------------
-void KtdAtcTablePanel::resizeEvent(QResizeEvent* event) {
-    UpdateDialog(); // 可选自动修改大小
-}
-//--------------------------------------------------------------------
-void KtdAtcTablePanel::resizeWidget() {
-    KT_DEBUG_FUNCTION_NAME_QT();
-
-    QRect rect; // 临时变量
-}
 //--------------------------------------------------------------------
 void KtdAtcTablePanel::setParameter(const KtdAutoCodeCore_spr& core0) {
-    core       = core0;                // set core
-    parameter  = core0->parameter;     // set parameter
-    _propParam = parameter->propParam; // set sub parameter
+    core      = core0;            // set core
+    parameter = core0->parameter; // set parameter
 }
 //----------------------------------------
 int KtdAtcTablePanel::UpdateDialog() {

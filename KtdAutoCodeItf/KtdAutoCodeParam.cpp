@@ -31,36 +31,46 @@ KtdAutoCodeParam::KtdAutoCodeParam(QObject* parent)
     // START KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM CONSTRUCTOR
 
     // clang-format off
-    : NameMiddle() // 1
-    , NamePrefix() // 2
-    , BaseDir() // 3
-    , ConfigList() // 4
-    , ModelMain(NULL) // 5
-    , propParam(nullptr) // 6
-    , FileName() // 7
-    , FilePath() // 8
+    : CurrentFolder() // 1
+    , CurrentFile() // 2
+    , NamePrefix("Kt") // 3
+    , NameMiddle("AutoCode") // 4
+    , NameSpace("Kt") // 5
+    , AppendFunction("append") // 6
+    , suffixList() // 7
+    , SearchStr("AutoCode") // 8
+    , ReplaceStr("SmartCode") // 9
+    , IsSingleSuffix(1) // 10
+    , modelMain_spr(nullptr) // 11
+    , RecentFolders() // 100
+    , fileList() // 101
 
     // clang-format on
     // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM CONSTRUCTOR
     , QObject(parent) {
     // url for debug
-    ModelMain = new KtdAutoCodeTableModel();
-    loadFromFile();
+    modelMain_spr = std::make_shared<KtdAutoCodeTableModel>();
 }
 //--------------------------------------------------------------------
 KtdAutoCodeParam::~KtdAutoCodeParam() {
-    delete ModelMain;
+    modelMain_spr = nullptr; // 12
+
     // START KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM DESTRUCTOR
 
     // clang-format off
-    // NameMiddle = ""; // 1
-    // NamePrefix = ""; // 2
-    // BaseDir = ""; // 3
-    // ConfigList = ""; // 4
-    ModelMain = NULL; // 5
-    // propParam = nullptr; // 6
-    // FileName = ""; // 7
-    // FilePath = ""; // 8
+    // CurrentFolder = ""; // 1
+    // CurrentFile = ""; // 2
+    // NamePrefix = "Kt"; // 3
+    // NameMiddle = "AutoCode"; // 4
+    // NameSpace = "Kt"; // 5
+    // AppendFunction = "append"; // 6
+    // suffixList = ""; // 7
+    // SearchStr = "AutoCode"; // 8
+    // ReplaceStr = "SmartCode"; // 9
+    // IsSingleSuffix = 1; // 10
+    // modelMain_spr = nullptr; // 11
+    // RecentFolders = ""; // 100
+    // fileList = ""; // 101
 
     // clang-format on
     // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM DESTRUCTOR
@@ -76,14 +86,19 @@ KtdAutoCodeParam& KtdAutoCodeParam::operator=(const KtdAutoCodeParam& iOriginal)
     // START KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM EQUAL
 
     // clang-format off
-    NameMiddle = iOriginal.NameMiddle; // 1
-    NamePrefix = iOriginal.NamePrefix; // 2
-    BaseDir = iOriginal.BaseDir; // 3
-    ConfigList = iOriginal.ConfigList; // 4
-    // ModelMain = iOriginal.ModelMain; // 5
-    propParam = iOriginal.propParam; // 6
-    FileName = iOriginal.FileName; // 7
-    FilePath = iOriginal.FilePath; // 8
+    CurrentFolder = iOriginal.CurrentFolder; // 1
+    CurrentFile = iOriginal.CurrentFile; // 2
+    NamePrefix = iOriginal.NamePrefix; // 3
+    NameMiddle = iOriginal.NameMiddle; // 4
+    NameSpace = iOriginal.NameSpace; // 5
+    AppendFunction = iOriginal.AppendFunction; // 6
+    suffixList = iOriginal.suffixList; // 7
+    SearchStr = iOriginal.SearchStr; // 8
+    ReplaceStr = iOriginal.ReplaceStr; // 9
+    IsSingleSuffix = iOriginal.IsSingleSuffix; // 10
+    modelMain_spr = iOriginal.modelMain_spr; // 11
+    RecentFolders = iOriginal.RecentFolders; // 100
+    fileList = iOriginal.fileList; // 101
 
     // clang-format on
     // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM EQUAL
@@ -99,19 +114,24 @@ void KtdAutoCodeParam::dump() {
 //--------------------------------------------------------------------
 QString KtdAutoCodeParam::json() const {
     QString json0 =
-        QString("{\"FileName\":\"%2\",\"FilePath\":\"%3\"}").arg(FileName).arg(FilePath);
+        QString("{\"NamePrefix\":\"%2\",\"NameMiddle\":\"%3\"}").arg(NamePrefix).arg(NameMiddle);
     return json0;
 }
 //--------------------------------------------------------------------
-void KtdAutoCodeParam::loadFromFile(KtinError* err) {
-    QString configPath = QStandardPaths::writableLocation(QStandardPaths::ConfigLocation);
+void KtdAutoCodeParam::registerRead() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    // TODO use file loader
+    // TODO read from
+    // C:\Users\xxx\AppData\Roaming\Kuntai\KtAutoCode\KtAutoCodeUserData.json
+
+    QString configPath = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
     QDir    dir(configPath);
     dir.cdUp();
     dir.setPath(dir.path() + "/" + KT_APPNAME_KtAutoCode);
     QString fileName = dir.path() + "/" + KT_FILE_KtAutoCode_CONFIG;
     QFile   file(fileName);
 
-    qDebug() << __FUNCTION__ << "About to load config from file " << fileName;
+    qDebug() << __FUNCTION__ << "To load config from file " << fileName;
 
     if (!file.exists()) {
         qDebug() << __FUNCTION__ << fileName << " does not exist";
@@ -121,7 +141,7 @@ void KtdAutoCodeParam::loadFromFile(KtinError* err) {
 
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
         qDebug() << __FUNCTION__ << "Error when opening " << fileName;
-        KT_ERROR(err, KtinError::IOError, "Error when opening " + fileName)
+        // TODO  KT_ERROR(err, KtinError::IOError, "Error when opening " + fileName)
         return;
     }
 
@@ -130,7 +150,7 @@ void KtdAutoCodeParam::loadFromFile(KtinError* err) {
 
     if (data.isNull() || data.isEmpty()) {
         qDebug() << __FUNCTION__ << "IO error or empty file " << fileName;
-        KT_ERROR(err, KtinError::IOError, "IO error or empty file " + fileName)
+        // TODO KT_ERROR(err, KtinError::IOError, "IO error or empty file " + fileName)
         return;
     }
 
@@ -139,37 +159,30 @@ void KtdAutoCodeParam::loadFromFile(KtinError* err) {
 
     if (doc.isNull()) {
         qDebug() << __FUNCTION__ << " Error while loading json document: " << jsonErr.errorString();
-        KT_ERROR(err, KtinError::JsonParseError, "Parsing JSON error: " + jsonErr.errorString())
+        // TODO   KT_ERROR(err, KtinError::JsonParseError, "Parsing JSON error: " +
+        // jsonErr.errorString())
         return;
     }
 
     if (!doc.isObject()) {
         qDebug() << __FUNCTION__ << " Loaded json document is not object";
-        KT_ERROR(err, KtinError::InvalidFileFormat, "Invalid JSON data")
+        // TODO KT_ERROR(err, KtinError::InvalidFileFormat, "Invalid JSON data")
         return;
     }
 
     // load data into member variables
-    NamePrefix = doc.object()[ "NamePrefix" ].toString();
-    NameMiddle = doc.object()[ "NameMiddle" ].toString();
-}
-//--------------------------------------------------------------------
-void KtdAutoCodeParam::registerRead() {
-    KT_DEBUG_FUNCTION_NAME_QT();
-    QSettings setting("HKEY_CURRENT_USER\\SOFTWARE\\KuntaiSoft\\KtdAutoCodeItf",
-                      QSettings::NativeFormat); // open
+    CurrentFolder = doc.object()[ "operateDirectory" ].toString();
+    SearchStr     = doc.object()[ "stringSearch" ].toString();
+    ReplaceStr    = doc.object()[ "stringReplace" ].toString();
 
-    FileName = setting.value("FileName").toString();
-    FilePath = setting.value("FilePath").toString();
+    // TODO: directories
 }
 //--------------------------------------------------------------------
 void KtdAutoCodeParam::registerWrite() {
     KT_DEBUG_FUNCTION_NAME_QT();
-    QSettings setting("HKEY_CURRENT_USER\\SOFTWARE\\KuntaiSoft\\KtdAutoCodeItf",
-                      QSettings::NativeFormat); // open
-
-    setting.setValue("FileName", FileName);
-    setting.setValue("FilePath", FilePath);
+    // TODO use file loader
+    // TODO write json to
+    // C:\Users\Administrator\AppData\Roaming\Kuntai\KtAutoCode\KtAutoCodeUserData.json
 }
 //--------------------------------------------------------------------
 void KtdAutoCodeParam::saveToFile(KtinError* err) {

@@ -9,7 +9,6 @@
 
 // Kt
 #include "KtdAtcPropertyPanel.h"
-#include "../KtdAutoCodeItf/public/KtdAtcPropertyParam.h"
 #include "KtdActionParam.h"
 #include "ui_KtdAtcPropertyFrame.h"
 
@@ -63,10 +62,6 @@ KtCode KtdAtcPropertyPanel::build() {
     return 0;
 }
 //----------------------------------------
-KtdAtcPropertyParam_spr KtdAtcPropertyPanel::getParameter() {
-    return parameter;
-}
-//----------------------------------------
 void KtdAtcPropertyPanel::initialComboImgColorCount() {
     // Initial list
     std::vector<int> valueList;
@@ -104,27 +99,6 @@ void KtdAtcPropertyPanel::showMessage(const QString& msg) {
 void KtdAtcPropertyPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
     KT_DEBUG_FUNCTION_NAME_QT();
 
-    // START KEVIN CAA WIZARD SECTION KtdAtcPropertyParam DIALOG NOTIFY
-
-    // clang-format off
-
-    // 1, NamePrefix, NO ACTION, QLineEdit, 0
-
-    // 2, NameMiddle, NO ACTION, QLineEdit, 0
-
-    // 3, ItemSuffix, NO ACTION, QLineEdit, 0
-
-    // 4, AppendFunction, NO ACTION, QComboBox, 0
-
-    // 5, SearchStr, NO ACTION, QLineEdit, 0
-
-    // 6, ReplaceStr, NO ACTION, QLineEdit, 0
-
-    // 7, IsSingleSuffix, NO ACTION, CheckButton, 0
-
-    // clang-format on
-    // END KEVIN CAA WIZARD SECTION KtdAtcPropertyParam DIALOG NOTIFY
-
     if (isConnect) {
         connect(ui->comboBoxImgDispStyle, SIGNAL(currentIndexChanged(int)), this,
                 SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
@@ -140,7 +114,7 @@ void KtdAtcPropertyPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
     }
 }
 //----------------------------------------
-void KtdAtcPropertyPanel::setParameter(KtdAtcPropertyParam_spr& smart) {
+void KtdAtcPropertyPanel::setParameter(KtdAutoCodeParam_spr& smart) {
     parameter = smart;
 }
 //----------------------------------------
@@ -153,26 +127,39 @@ int KtdAtcPropertyPanel::UpdateDialog() {
     // Kt Auto Code: Param Update QT Dialog
     //===========================================
 
-    // START KEVIN CAA WIZARD SECTION KtdAtcPropertyParam QT UPDATE DIALOG
+    // START KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE DIALOG
 
     // clang-format off
 
-    // 1, NamePrefix, ,NO ACTION, QLineEdit,0
+    // 1, CurrentFolder, ,NO ACTION, QLineEdit,0
 
-    // 2, NameMiddle, ,NO ACTION, QLineEdit,0
+    // 2, CurrentFile, ,NO ACTION, ,0
 
-    // 3, ItemSuffix, ,NO ACTION, QLineEdit,0
+    // 3, NamePrefix, 
+    ui->lineEditNamePrefix->setText( parameter->NamePrefix);
 
-    // 4, AppendFunction, ,NO ACTION, QComboBox,0
+    // 4, NameMiddle, ,NO ACTION, QLineEdit,0
 
-    // 5, SearchStr, ,NO ACTION, QLineEdit,0
+    // 5, NameSpace, ,NO ACTION, QLineEdit,0
 
-    // 6, ReplaceStr, ,NO ACTION, QLineEdit,0
+    // 6, AppendFunction, ,NO ACTION, QComboBox,0
 
-    // 7, IsSingleSuffix, ,NO ACTION, CheckButton,0
+    // 7, suffixList, ,NO ACTION, ,0
+
+    // 8, SearchStr, ,NO ACTION, QLineEdit,0
+
+    // 9, ReplaceStr, ,NO ACTION, QLineEdit,0
+
+    // 10, IsSingleSuffix, ,NO ACTION, CheckButton,0
+
+    // 11, modelMain_spr, ,NO ACTION, ,0
+
+    // 100, RecentFolders, ,NO ACTION, ,0
+
+    // 101, fileList, ,NO ACTION, ,0
 
     // clang-format on
-    // END KEVIN CAA WIZARD SECTION KtdAtcPropertyParam QT UPDATE DIALOG
+    // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE DIALOG
 
     SetAcceptOnNotifyOfValueChange(true); // connect
 
@@ -190,26 +177,39 @@ int KtdAtcPropertyPanel::UpdateInfos() {
     // Kt Auto Code: Param Update QT param
     //===========================================
 
-    // START KEVIN CAA WIZARD SECTION KtdAtcPropertyParam QT UPDATE INFORS
+    // START KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE INFORS
 
     // clang-format off
 
-    // 1, NamePrefix, ,NO ACTION, QLineEdit,0
+    // 1, CurrentFolder, ,NO ACTION, QLineEdit,0
 
-    // 2, NameMiddle, ,NO ACTION, QLineEdit,0
+    // 2, CurrentFile, ,NO ACTION, ,0
 
-    // 3, ItemSuffix, ,NO ACTION, QLineEdit,0
+    // 3, NamePrefix, 
+    parameter->NamePrefix = ui->lineEditNamePrefix->text();
 
-    // 4, AppendFunction, ,NO ACTION, QComboBox,0
+    // 4, NameMiddle, ,NO ACTION, QLineEdit,0
 
-    // 5, SearchStr, ,NO ACTION, QLineEdit,0
+    // 5, NameSpace, ,NO ACTION, QLineEdit,0
 
-    // 6, ReplaceStr, ,NO ACTION, QLineEdit,0
+    // 6, AppendFunction, ,NO ACTION, QComboBox,0
 
-    // 7, IsSingleSuffix, ,NO ACTION, CheckButton,0
+    // 7, suffixList, ,NO ACTION, ,0
+
+    // 8, SearchStr, ,NO ACTION, QLineEdit,0
+
+    // 9, ReplaceStr, ,NO ACTION, QLineEdit,0
+
+    // 10, IsSingleSuffix, ,NO ACTION, CheckButton,0
+
+    // 11, modelMain_spr, ,NO ACTION, ,0
+
+    // 100, RecentFolders, ,NO ACTION, ,0
+
+    // 101, fileList, ,NO ACTION, ,0
 
     // clang-format on
-    // END KEVIN CAA WIZARD SECTION KtdAtcPropertyParam QT UPDATE INFORS
+    // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE INFORS
 
     //=User code here:==========================================
 

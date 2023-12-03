@@ -13,7 +13,6 @@
 #include <QString>
 
 // Kt
-#include "public/KtdAtcPropertyParam.h"
 #include "public/KtdAutoCodeCore.h"
 #include "public/KtdAutoCodeParam.h"
 
@@ -46,7 +45,7 @@ KtCode KtdAutoCodeCore::parseFileToData() {
     if (!parameter) return KT_E_POINTER;
 
     KT_DEBUG_FUNCTION_NAME_QT();
-    QString   filePath = parameter->FilePath;
+    QString   filePath = parameter->CurrentFolder + "/" + parameter->CurrentFile;
     QFileInfo fi(filePath);
     if (!fi.exists()) {
         qDebug() << "file is not exist:" << filePath;
@@ -62,6 +61,7 @@ KtCode KtdAutoCodeCore::parseFileToData() {
 
     // read json
     KtCode code = 0; // update property
+    qDebug() << __FUNCTION__ << "TODO Read json";
 
     return code;
 }

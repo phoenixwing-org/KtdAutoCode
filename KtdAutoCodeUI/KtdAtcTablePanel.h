@@ -24,8 +24,8 @@ class QVBoxLayout;
 class QLabel;
 class QFrame;
 class QResizeEvent;
+class QTableView;
 class KtdAutoCodeParam;
-class KtdAtcPropertyParam;
 
 /**
  * @brief Ktd Panel Table
@@ -50,18 +50,6 @@ public:
     virtual KtCode build() override;
 
     /**
-     * @brief calculate panel's Widgets Size
-     *
-     */
-    void calculateSize();
-
-    /**
-     * @brief resize panel's Widgets(draw)
-     *
-     */
-    void resizeWidget();
-
-    /**
      * @brief set Parameter
      * @param core core pointer
      */
@@ -83,19 +71,15 @@ public:
     /** @brief Update dialog Sensitivity */
     virtual void UpdateSensitivity() override;
 
-protected:
-    /** @brief resize Event */
-    void resizeEvent(QResizeEvent* event) override;
-
 public:
     KtdAutoCodeCore_spr core; // core
 
 protected:
-    QVBoxLayout*            _layout;      // layout for window
-    QLabel*                 _labelTitle;  // title for panel
-    QFrame*                 _centerFrame; // center widget
-    KtdAtcPropertyParam_spr _propParam;   // parameter for properties
-    KtdAutoCodeParam_spr    parameter;    // parameter
+    QVBoxLayout*         _layout{nullptr};      // layout for window
+    QLabel*              _labelTitle{nullptr};  // title for panel
+    QFrame*              _centerFrame{nullptr}; // center widget
+    QTableView*          _tableView{nullptr};   // table
+    KtdAutoCodeParam_spr parameter;             // parameter
 };
 
 #endif

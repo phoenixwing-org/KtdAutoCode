@@ -25,27 +25,27 @@ KtdAtcPrimarySideBar::KtdAtcPrimarySideBar(QWidget* parent)
     : QFrame(parent)
     , _mainExpandVLayout(nullptr)
     , _panelActionExtend(nullptr)
-    , _panelTableControl(nullptr)
+    , _panelControl(nullptr)
     , _panelProperty(nullptr) {
 }
 //--------------------------------------------------------
 KtdAtcPrimarySideBar::~KtdAtcPrimarySideBar() {
     _mainExpandVLayout = nullptr;
     _panelActionExtend = nullptr;
-    _panelTableControl = nullptr;
+    _panelControl      = nullptr;
     _panelProperty     = nullptr;
 }
 //--------------------------------------------------------
-KtCode KtdAtcPrimarySideBar::build(KtdAtcPropertyParam_spr& smart) {
+KtCode KtdAtcPrimarySideBar::build() {
     if (_mainExpandVLayout) return 0; // only create once
 
     _mainExpandVLayout = new QVBoxLayout(this);         // main Expand Vertical Layout
     _mainExpandVLayout->setSpacing(0);                  // set space
     _mainExpandVLayout->setContentsMargins(0, 0, 0, 0); // set margin
 
-    initActionExtendLayout(nullptr, _mainExpandVLayout);    // toolExpandLayout module
-    initControlLayout(nullptr, _mainExpandVLayout);         // imagePropertyLayout module
-    initPropertyLayout(nullptr, _mainExpandVLayout, smart); // propertyLayout module
+    initActionExtendLayout(nullptr, _mainExpandVLayout); // toolExpandLayout module
+    initControlLayout(nullptr, _mainExpandVLayout);      // imagePropertyLayout module
+    initPropertyLayout(nullptr, _mainExpandVLayout);     // propertyLayout module
 
     _mainExpandVLayout->addStretch(1);
 
@@ -76,23 +76,22 @@ void KtdAtcPrimarySideBar::initActionExtendLayout(QWidget* parent, QBoxLayout* p
 }
 //-------------------------------------------------------
 void KtdAtcPrimarySideBar::initControlLayout(QWidget* parent, QBoxLayout* parentLayout) {
-    if (_panelTableControl) return;                      // only create once
-    _panelTableControl = new KtdAtcControlPanel(parent); // new one
-    _panelTableControl->build();                         // build
+    if (_panelControl) return;                      // only create once
+    _panelControl = new KtdAtcControlPanel(parent); // new one
+    _panelControl->build();                         // build
 
-    connect(_panelTableControl, SIGNAL(sendAction(QString, QString)), // br
+    connect(_panelControl, SIGNAL(sendAction(QString, QString)), // br
             this, SIGNAL(sendAction(QString, QString)));
 
-    parentLayout->addWidget(_panelTableControl); // add to parent layout
+    parentLayout->addWidget(_panelControl); // add to parent layout
 }
 //-------------------------------------------------------
-void KtdAtcPrimarySideBar::initPropertyLayout(QWidget* parent, QBoxLayout* parentLayout,
-                                              KtdAtcPropertyParam_spr& smart) {
+void KtdAtcPrimarySideBar::initPropertyLayout(QWidget* parent, QBoxLayout* parentLayout) {
     if (_panelProperty) return;                       // only create once
     _panelProperty = new KtdAtcPropertyPanel(parent); // new one
-    _panelProperty->setParameter(smart);              // pass param
-    _panelProperty->build();                          // build
-    parentLayout->addWidget(_panelProperty);          // add to parent layout
+
+    _panelProperty->build();                 // build
+    parentLayout->addWidget(_panelProperty); // add to parent layout
 
     // connect change
     connect(_panelProperty, SIGNAL(valueChanged()), this, SLOT(onPanelPropertyChanged()),
@@ -108,11 +107,11 @@ bool KtdAtcPrimarySideBar::isPanelActionExtendNull() const {
 }
 //-----------------------------------------------------------------
 bool KtdAtcPrimarySideBar::isPanelControlIsVisible() const {
-    return _panelTableControl->isVisible();
+    return _panelControl->isVisible();
 }
 //-----------------------------------------------------------------
 bool KtdAtcPrimarySideBar::isPanelControlNull() const {
-    return _panelTableControl == nullptr;
+    return _panelControl == nullptr;
 }
 //-----------------------------------------------------------------
 bool KtdAtcPrimarySideBar::isPanelPropertyIsVisible() const {
@@ -133,7 +132,7 @@ KtCode KtdAtcPrimarySideBar::showPanelActionExtend() {
 }
 //-----------------------------------------------------------------
 KtCode KtdAtcPrimarySideBar::showPanelControl() {
-    _panelTableControl->show();
+    _panelControl->show();
     return 0;
 }
 //-----------------------------------------------------------------

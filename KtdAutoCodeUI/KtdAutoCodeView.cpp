@@ -23,6 +23,7 @@
 
 // Ktd
 #include "KtdAtcPrimarySideBar.h"
+#include "KtdAtcPropertyPanel.h"
 #include "KtdAtcTablePanel.h"
 #include "KtdAutoCodeView.h"
 #include "KtwActionToolbar.h"
@@ -32,7 +33,6 @@
 #include "KtwToolButton.h"
 
 // KtdAutoCodeItf
-#include "../KtdAutoCodeItf/public/KtdAtcPropertyParam.h"
 #include "../KtdAutoCodeItf/public/KtdAutoCodeParam.h"
 
 // inside
@@ -113,7 +113,15 @@ int KtdAutoCodeView::build() {
 
         //_primarySideBar->setFixedWidth(TOOL_EXPAND_WIDTH);
 
-        _primarySideBar->build(parameter->propParam);
+        _primarySideBar->build();
+
+        // panel Control
+        {
+            // TODO: 雙向通信
+            KtdAtcPropertyPanel* property = _primarySideBar->_panelProperty;
+            property->setParameter(parameter);
+            property->UpdateDialog();
+        }
 
         connect(_primarySideBar, SIGNAL(sendAction(QString, QString)), // br
                 this, SIGNAL(sendAction(QString, QString)));
@@ -136,7 +144,7 @@ int KtdAutoCodeView::build() {
 
         mainLayout->addWidget(splitter);
 
-        initImageLayout(this, rightLayout);  // image
+        initTableLayout(this, rightLayout);  // image
         initOutputLayout(this, rightLayout); // law
     }
 
@@ -184,7 +192,7 @@ void KtdAutoCodeView::initActivityBarLayout(QWidget* parent, QBoxLayout* parentL
     parentLayout->addWidget(_activityBar); //.add to parent layout
 }
 //-------------------------------------------------------
-void KtdAutoCodeView::initImageLayout(QWidget* parent, QBoxLayout* parentLayout) {
+void KtdAutoCodeView::initTableLayout(QWidget* parent, QBoxLayout* parentLayout) {
     if (_panelTable) return;
 
     //.set sizePolicy

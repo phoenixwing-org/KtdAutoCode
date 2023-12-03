@@ -17,7 +17,6 @@
 
 // Kt
 #include "KtCoreDefine.h"
-#include "KtdAtcPropertyParam.h"
 #include "KtdAutoCodeDefine.h"
 #include "KtdAutoCodeItf.h"
 #include "KtinError.h"
@@ -41,23 +40,17 @@ public:
     KtdAutoCodeParam& operator=(const KtdAutoCodeParam&);
 
 public:
-
     /**
      * @brief cout class members for debug
      * @return void
      */
     void dump();
- 
+
     /**
      * @brief create json class
      * @return json string
      */
     QString json() const;
-    
-    /**
-     * @brief load the configurations from the file
-     */
-    void loadFromFile(KtinError* err = nullptr);
 
     /**
      * @brief register Read
@@ -76,7 +69,6 @@ public:
      */
     void saveToFile(KtinError* err = nullptr);
 
-
 public:
     // START KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM DECLARATION
 
@@ -86,68 +78,108 @@ public:
     // @version 3.3.3, (2023)
 
     /**
-     * @brief Class Middle String
+     * @brief Current Folder
      * @author Kuntai
      * @date 2023-12-02
      * @id 1
      */
-    QString NameMiddle;
+    QString CurrentFolder;
+
+    /**
+     * @brief Current File
+     * @author Kevin
+     * @date 2023-12-02
+     * @id 2
+     */
+    QString CurrentFile;
 
     /**
      * @brief Class Prefix String
      * @author Kuntai
      * @date 2023-12-02
-     * @id 2
+     * @id 3
      */
     QString NamePrefix;
 
     /**
-     * @brief Base Dir
-     * @author Kuntai
-     * @date 2023-12-02
-     * @id 3
-     */
-    QString BaseDir;
-
-    /**
-     * @brief Config List
+     * @brief Class Middle String
      * @author Kuntai
      * @date 2023-12-02
      * @id 4
      */
-    QStringList ConfigList;
+    QString NameMiddle;
+
+    /**
+     * @brief Name Space
+     * @author Kuntai
+     * @date 2023-12-02
+     * @id 5
+     */
+    QString NameSpace;
+
+    /**
+     * @brief Append Function
+     * @author Kuntai
+     * @date 2023-12-02
+     * @id 6
+     */
+    QString AppendFunction;
+
+    /**
+     * @brief Suffix List
+     * @author Kuntai
+     * @date 2023-12-02
+     * @id 7
+     */
+    QStringList suffixList;
+
+    /**
+     * @brief Search Str
+     * @author Kuntai
+     * @date 2023-12-02
+     * @id 8
+     */
+    QString SearchStr;
+
+    /**
+     * @brief Replace Str
+     * @author Kuntai
+     * @date 2023-12-02
+     * @id 9
+     */
+    QString ReplaceStr;
+
+    /**
+     * @brief Is Single Suffix
+     * @author Kuntai
+     * @date 2023-12-02
+     * @id 10
+     */
+    int IsSingleSuffix;
 
     /**
      * @brief Main Table Model
      * @author Kuntai
      * @date 2023-12-02
-     * @id 5
+     * @id 11
      */
-    KtdAutoCodeTableModel* ModelMain;
+    KtdAutoCodeTableModel_spr modelMain_spr;
 
     /**
-     * @brief Property Param shared pointer
-     * @author Kevin
-     * @date 2023-10-05
-     * @id 6
+     * @brief Recent Folders
+     * @author Kuntai
+     * @date 2023-12-02
+     * @id 100
      */
-    KtdAtcPropertyParam_spr propParam;
+    QStringList RecentFolders;
 
     /**
-     * @brief File Name
-     * @author Kevin
-     * @date 2022-10-13
-     * @id 7
+     * @brief Config file List
+     * @author Kuntai
+     * @date 2023-12-02
+     * @id 101
      */
-    QString FileName;
-
-    /**
-     * @brief File Path
-     * @author Kevin
-     * @date 2022-10-13
-     * @id 8
-     */
-    QString FilePath;
+    QStringList fileList;
 
     // clang-format on
     // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM DECLARATION

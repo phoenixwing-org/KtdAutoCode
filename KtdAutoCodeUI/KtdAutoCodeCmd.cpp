@@ -31,7 +31,6 @@ KtdAutoCodeCmd::KtdAutoCodeCmd(QObject* parent)
 
     // 智能指针赋值
     core->parameter = parameter;
-    _propParam      = parameter->propParam;
 }
 //------------------------------------------------
 KtdAutoCodeCmd::~KtdAutoCodeCmd() {
@@ -124,8 +123,8 @@ int KtdAutoCodeCmd::onLoadFile(QString filePath) {
     }
     else {
         // set param
-        parameter->FilePath = filePath;
-        parameter->FileName = "";
+        parameter->CurrentFile   = filePath;
+        parameter->CurrentFolder = "";
 
         // parse to KtmListOfTemp
         code = core->parseFileToData();

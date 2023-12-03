@@ -32,8 +32,6 @@ public/KtdAutoCodeCore.h
 KtdAutoCodeCore.cpp
 public/KtdAutoCodeParam.h
 KtdAutoCodeParam.cpp
-public/KtdAtcPropertyParam.h
-KtdAtcPropertyParam.cpp
 public/KtdAutoCodeTableModel.h
 KtdAutoCodeTableModel.cpp
 public/KtinLoadDelegate.h

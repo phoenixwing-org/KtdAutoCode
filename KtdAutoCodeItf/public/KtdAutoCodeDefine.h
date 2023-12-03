@@ -12,18 +12,17 @@
 
 // pre-declare
 class KtdAutoCodeParam;
-class KtdAtcPropertyParam;
 class KtdAutoCodeCore;
 class KtdAutoCodeView;
-
-// shared pointer of KtdAtcPropertyParam
-typedef std::shared_ptr<KtdAtcPropertyParam> KtdAtcPropertyParam_spr;
+class KtdAutoCodeTableModel;
 
 // shared pointer of KtdAutoCodeParam
-typedef std::shared_ptr<KtdAutoCodeParam> KtdAutoCodeParam_spr;
+using KtdAutoCodeParam_spr = std::shared_ptr<KtdAutoCodeParam>;
 
 // shared pointer of KtdAutoCodeCore
-typedef std::shared_ptr<KtdAutoCodeCore> KtdAutoCodeCore_spr;
+using KtdAutoCodeCore_spr = std::shared_ptr<KtdAutoCodeCore>;
+
+using KtdAutoCodeTableModel_spr = std::shared_ptr<KtdAutoCodeTableModel>;
 
 /** @brief define IID of command */
 #define IID_CMD_KtdAutoCodeCmd "cn.kt.cmd.KtdAutoCodeCmd"

@@ -15,6 +15,7 @@
 
 // Ktd
 #include "KtdAutoCodeDefine.h"
+#include "KtdAutoCodeParam.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -64,12 +65,6 @@ public:
     virtual KtCode build() override;
 
     /**
-     * @brief get shared smart pointer
-     * @note outside pointer
-     */
-    KtdAtcPropertyParam_spr getParameter();
-
-    /**
      * @brief  initial Combo Color Count
      */
     void initialComboImgColorCount();
@@ -85,7 +80,7 @@ public:
      * @param[in] smart shared smart pointer
      * @note
      */
-    void setParameter(KtdAtcPropertyParam_spr& smart);
+    void setParameter(KtdAutoCodeParam_spr& smart);
 
     /**
      * @brief
@@ -109,7 +104,7 @@ public slots:
     void onValueChanged();
 
 private:
-    KtdAtcPropertyParam_spr  parameter;   // Property Param
+    KtdAutoCodeParam_spr     parameter;   // Param
     Ui::KtdAtcPropertyFrame* ui;          // inside ui
     QString                  _title1;     // panel title string
     QVBoxLayout*             _layout;     // layout for window

@@ -4,7 +4,7 @@
             "name": "Windows",
             "includePath": [
                 "${workspaceFolder}/**",
-                "${QT5DIR}/include/**",
+                "${QT5_DIR}/include/**",
                 "${KT_INCLUDES}/**"
             ],
             "defines": [],

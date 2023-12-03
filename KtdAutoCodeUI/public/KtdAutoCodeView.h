@@ -33,7 +33,6 @@ class KtdAtcControlPanel;
 class KtdAtcTablePanel;
 class KtdAtcActionExtendPanel;
 class KtdAtcPropertyPanel;
-class KtdAtcPropertyParam;
 class KtdAtcPrimarySideBar;
 
 /**
@@ -149,7 +148,7 @@ public slots:
     void onFooterMessage(const QString& footerStr);
 
     /**
-     * @brief on Panel Img Property Changed
+     * @brief on Panel Panel Property Changed
      */
     void onPanelPropertyChanged();
 
@@ -171,11 +170,11 @@ private:
     // void initControlLayout(QWidget* parent, QBoxLayout* layout);
 
     /**
-     * @brief init Img Parse Layout
+     * @brief init Panel panel Layout
      * @param parent parent widget
      * @param layout layout for add widget
      */
-    void initImageLayout(QWidget* parent, QBoxLayout* layout);
+    void initTableLayout(QWidget* parent, QBoxLayout* layout);
 
     /**
      * @brief init message
@@ -211,6 +210,6 @@ private:
     KtwActivityBar*       _activityBar;    // activity bar
     KtdAtcPrimarySideBar* _primarySideBar; // main expand frame
     KtwOutputPanel*       _panelOutput;    // Panel law check
-    KtdAtcTablePanel*     _panelTable;     // Img parse
+    KtdAtcTablePanel*     _panelTable;     // Panel table
 };
 #endif

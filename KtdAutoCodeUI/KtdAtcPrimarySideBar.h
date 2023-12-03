@@ -60,7 +60,7 @@ public:
     /**
      * @brief initial
      */
-    virtual KtCode build(KtdAtcPropertyParam_spr& smart);
+    virtual KtCode build();
 
     /**
      * @brief count Visible Frames
@@ -121,7 +121,7 @@ public:
 
 public slots:
     /**
-     * @brief on Panel Img Property Changed
+     * @brief on Panel Panel Property Changed
      */
     void onPanelPropertyChanged();
 
@@ -148,13 +148,15 @@ private:
      * @param layout layout for add widget
      *
      */
-    void initPropertyLayout(QWidget* parent, QBoxLayout* layout, KtdAtcPropertyParam_spr& smart);
+    void initPropertyLayout(QWidget* parent, QBoxLayout* layout);
+
+public:
+    KtdAtcPropertyPanel* _panelProperty; // Panel Property
+    KtdAtcControlPanel*  _panelControl;  // Panel Control
 
 protected:
     QVBoxLayout*             _mainExpandVLayout; // layout for primary side bar
     KtdAtcActionExtendPanel* _panelActionExtend; // Panel tool check
-    KtdAtcControlPanel*      _panelTableControl; // Panel image check
-    KtdAtcPropertyPanel*     _panelProperty;     // Img Property
 };
 
 #endif
