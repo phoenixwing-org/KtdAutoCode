@@ -238,6 +238,7 @@ void KtdAutoCodeParam::setDebugData() {
 
     // 设置路径
     CurrentFile = CurrentFolder + "\\" + KT_FILE_KtAutoCode_DATA;
+    CurrentFile = CurrentFolder + "\\" + "KtdAutoCodeItem.csv";
 
     // 其他的
     NamePrefix     = "Kt";        // 3

@@ -16,6 +16,9 @@
 #include <QString>
 #include <QStringList>
 
+// sys
+#include <memory>
+
 // Ktd
 #include "KtdAutoCodeDefine.h"
 
@@ -55,7 +58,7 @@ protected:
     /**
      * @brief Indicate if this instance is valid or not
      */
-    bool _isValid{false};
+    bool _isValid{true};
 
 public:
     // START KEVIN CAA WIZARD SECTION KtdAutoCodeItem PARAM DECLARATION
@@ -204,4 +207,6 @@ public:
     // clang-format on
     // END KEVIN CAA WIZARD SECTION KtdAutoCodeItem PARAM DECLARATION
 };
+
+using KtdAutoCodeItem_upr = std::unique_ptr<KtdAutoCodeItem>;
 #endif

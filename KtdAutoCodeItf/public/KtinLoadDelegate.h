@@ -18,8 +18,10 @@
 #include <QJsonObject>
 #include <QObject>
 
+#include "KtCode.h"
+#include "KtdAutoCodeParam.h"
+
 // pre-delcare
-class KtdAutoCodeParam;
 class KtdAutoCodeItem;
 class KtinLoader;
 class KtdAutoCodeTableModel;
@@ -42,6 +44,7 @@ class ExportedByKtdAutoCodeItf KtinLoadDelegate : public QObject {
 public:
     virtual ~KtinLoadDelegate();
 
+public:
     /**
      * @brief Singleton accessor
      * @return shared pointer
@@ -49,11 +52,18 @@ public:
     static std::unique_ptr<KtinLoadDelegate>& getInstance();
 
     /**
-     * @brief fetch data from external source, data will be stored in local swap
+     * @brief fetch data from csv source, data will be stored in local swap
      * @param filePath file to be loaded
      * @param error
      */
-    void fetchDataFromExternalSource(const QString& filePath, KtinError* error);
+    KtCode fetchDataCsv(const QString& filePath, KtinError* error);
+
+    /**
+     * @brief fetch data from json source, data will be stored in local swap
+     * @param filePath file to be loaded
+     * @param error
+     */
+    KtCode fetchDataJson(const QString& filePath, KtinError* error);
 
     /**
      * @brief load the data from swap to the KtdAutoCodeItem model. Should be called after 'done' is
@@ -93,6 +103,18 @@ private:
     KtinLoadDelegate& operator=(KtinLoadDelegate const&) = delete;
 
 private:
+    // @nodoc
+    KtCode emplace_back(std::unique_ptr<KtdAutoCodeItem>& item);
+
+    /**
+     * @brief load the Json Data
+     * @return success or fail
+     */
+    KtCode loadDataJson();
+
+    // @nodoc
+    static std::unique_ptr<KtdAutoCodeItem> parseItemCsv(QStringList& listStr);
+
     /**
      * @brief A simple factory function to parse a JSON object and return a new created
      * KtdAutoCodeItem
@@ -100,18 +122,13 @@ private:
      * @param QJsonObject
      * @return unique_ptr<KtdAutoCodeItem>
      */
-    static std::unique_ptr<KtdAutoCodeItem> buildItemFromJsonObject(const QJsonObject& jsonObj);
-
-    /**
-     * @brief load the Item Data
-     * @return success or fail
-     */
-    bool loadItemData();
+    static std::unique_ptr<KtdAutoCodeItem> parseItemJson(const QJsonObject& jsonObj);
 
 private:
     static std::unique_ptr<KtinLoadDelegate> _instance;
     std::unique_ptr<KtinLoader>              _loader{nullptr};
 
     std::vector<std::unique_ptr<KtdAutoCodeItem>> _itemsSwap{};
+    KtdAutoCodeParam                              _paramSwap;
 };
 #endif
