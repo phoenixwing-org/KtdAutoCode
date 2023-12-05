@@ -1,6 +1,6 @@
 NameSuffix,ID,Name,ParamString,DataType,TCKind,DefaultValue,CATAttrInOut,IsList,IsOnTree,Component,Count,IsParamDlg,Unit,Author,CreateDate,Notes
 Item,1,Name Suffix,NameSuffix,QString,,,,,,QLineEdit,0,,,Kevin,2023-12-02,
-Item,2,item id,ID,QString,,2,,,,QSpinBox,0,,,Kevin,2023-12-02,
+Item,2,item id,ID,int,,2,,,,QSpinBox,0,,,Kevin,2023-12-02,
 Item,3,Title Note,Name,QString,,,,,,QLineEdit,0,,,Kevin,2023-12-02,
 Item,4,Param String,ParamString,QString,,,,,,QLineEdit,0,,,Kevin,2023-12-02,
 Item,5,Data Type,DataType,QString,,,,,,QLineEdit,0,,,Kevin,2023-12-02,

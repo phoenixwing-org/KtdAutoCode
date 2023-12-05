@@ -18,13 +18,14 @@
 // Kt inside
 #include "KtinInclude.h"
 
+using namespace KevinCAAParamColID; // 枚举的空间
 //--------------------------------------------------------------------
 KtdAutoCodeItem::KtdAutoCodeItem()
     // START KEVIN CAA WIZARD SECTION KtdAutoCodeItem PARAM CONSTRUCTOR
 
     // clang-format off
     : NameSuffix() // 1
-    , ID("2") // 2
+    , ID(2) // 2
     , Name() // 3
     , ParamString() // 4
     , DataType() // 5
@@ -54,7 +55,7 @@ KtdAutoCodeItem::~KtdAutoCodeItem() {
 
     // clang-format off
     // NameSuffix = ""; // 1
-    // ID = "2"; // 2
+    // ID = 2; // 2
     // Name = ""; // 3
     // ParamString = ""; // 4
     // DataType = ""; // 5
@@ -109,68 +110,52 @@ KtdAutoCodeItem& KtdAutoCodeItem::operator=(const KtdAutoCodeItem& iOriginal) {
 }
 //--------------------------------------------------------------------
 void KtdAutoCodeItem::dump() {
-    // std::cout << "{\"FontSize\":" << FontSize << " }" << std::endl;
+    qDebug() << "{" << NameSuffix << "," // 1
+             << ID << ","                // 2
+             << Name << ","              // 3
+             << ParamString << ","       // 4
+             << DataType << ","          // 5
+             << TCKind << ","            // 6
+             << DefaultValue << ","      // 7
+             << CATAttrInOut << ","      // 8
+             << IsList << ","            // 9
+             << IsOnTree << ","          // 10
+             << Component << ","         // 11
+             << ComponentCount << ","    // 12
+             << IsParamDlg << ","        // 13
+             << Unit << ","              // 14
+             << Author << ","            // 15
+             << CreateDate << ","        // 16
+             << Notes << "}";            // 17
 }
 //--------------------------------------------------------------------
 bool KtdAutoCodeItem::setValue(const QString& iString, int iID) {
 
     QString str = iString.trimmed();
 
+    // clang-format off
     switch (iID) {
-    case KevinCAAParamColID::NameSuffix:
-        NameSuffix = str;
-        break;
-    case KevinCAAParamColID::ID:
-        // TODO  ID = static_cast<int>(str);
-        break;
-    case KevinCAAParamColID::Name:
-        Name = str;
-        break;
-    case KevinCAAParamColID::ParamString:
-        ParamString = str;
-        break;
-    case KevinCAAParamColID::DataType:
-        DataType = str;
-        break;
-    case KevinCAAParamColID::TCKind:
-        TCKind = str;
-        break;
-    case KevinCAAParamColID::DefaultValue:
-        DefaultValue = str;
-        break;
-    case KevinCAAParamColID::CATAttrInOut:
-        CATAttrInOut = str;
-        break;
-    case KevinCAAParamColID::IsList:
-        // TODO  IsList = GetBooleanStringValue(str);
-        break;
-    case KevinCAAParamColID::IsOnTree:
-        // TODO IsOnTree = GetBooleanStringValue(str);
-        break;
-    case KevinCAAParamColID::Component:
-        Component = str;
-        break;
-    case KevinCAAParamColID::ComponentCount:
-        // TODO  ComponentCount = static_cast<int>(str);
-        break;
-    case KevinCAAParamColID::IsParamDlg:
-        // TODO  IsParamDlg = static_cast<int>(str); // GetBooleanStringValue(str);
-        break;
-    case KevinCAAParamColID::Unit:
-        Unit = str;
-        break;
-    case KevinCAAParamColID::Author:
-        Author = str;
-        break;
-    case KevinCAAParamColID::CreateDate:
-        CreateDate = str;
-        break;
-    case KevinCAAParamColID::Notes:
-        Notes = str;
-        break;
-    default:
-        return false;
+    case ColID::NameSuffix:     NameSuffix     = str;         break; // 1
+    case ColID::ID:             ID             = str.toInt(); break; // 2
+    case ColID::Name:           Name           = str;         break; // 3
+    case ColID::ParamString:    ParamString    = str;         break; // 4
+    case ColID::DataType:       DataType       = str;         break; // 5
+    case ColID::TCKind:         TCKind         = str;         break; // 6
+    case ColID::DefaultValue:   DefaultValue   = str;         break; // 7
+    case ColID::CATAttrInOut:   CATAttrInOut   = str;         break; // 8
+    case ColID::IsList:         IsList         = str.toInt(); break; // 9
+    case ColID::IsOnTree:       IsOnTree       = str.toInt(); break; // 10
+    case ColID::Component:      Component      = str;         break; // 11
+    case ColID::ComponentCount: ComponentCount = str.toInt(); break; // 12
+    case ColID::IsParamDlg:     IsParamDlg     = str.toInt(); break; // 13
+    case ColID::Unit:           Unit           = str;         break; // 14
+    case ColID::Author:         Author         = str;         break; // 15
+    case ColID::CreateDate:     CreateDate     = str;         break; // 16
+    case ColID::Notes:          Notes          = str;         break; // 17
+    default: return false;
     }
+
+    // clang-format on
 
     return true;
 }

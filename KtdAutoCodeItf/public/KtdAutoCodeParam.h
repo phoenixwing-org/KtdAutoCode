@@ -58,18 +58,12 @@ public:
      * @brief register Read
      *
      */
-    void registerRead();
-
-    /**
-     * @brief register Write
-     *
-     */
-    void registerWrite();
+    void readConfigOfApp();
 
     /**
      * @brief save the configurations into the file
      */
-    void saveToFile(KtinError* err = nullptr);
+    void saveConfigOfApp(KtinError* err = nullptr);
 
     /**
      * @brief set Debug Data

@@ -108,9 +108,11 @@ KtdAutoCodeParam& KtdAutoCodeParam::operator=(const KtdAutoCodeParam& iOriginal)
 }
 //--------------------------------------------------------------------
 void KtdAutoCodeParam::dump() {
-    std::cout << "NameMiddle:" << NameMiddle.toLocal8Bit().constData() // br
-              << "NamePrefix:" << NamePrefix.toLocal8Bit().constData() // br
-              << std::endl;
+    qDebug() << NamePrefix << NameMiddle << NameSpace << AppendFunction << SearchStr << ReplaceStr;
+    for (int i = 0; i < spModelMain->rowCount(); i++) {
+        std::unique_ptr<KtdAutoCodeItem>& item = spModelMain->getItemByRow(i);
+        if (item) item->dump();
+    }
 }
 //--------------------------------------------------------------------
 QString KtdAutoCodeParam::json() const {
@@ -119,7 +121,7 @@ QString KtdAutoCodeParam::json() const {
     return json0;
 }
 //--------------------------------------------------------------------
-void KtdAutoCodeParam::registerRead() {
+void KtdAutoCodeParam::readConfigOfApp() {
     KT_DEBUG_FUNCTION_NAME_QT();
     // TODO use file loader
     // TODO read from
@@ -179,14 +181,7 @@ void KtdAutoCodeParam::registerRead() {
     // TODO: directories
 }
 //--------------------------------------------------------------------
-void KtdAutoCodeParam::registerWrite() {
-    KT_DEBUG_FUNCTION_NAME_QT();
-    // TODO use file loader
-    // TODO write json to
-    // C:\Users\Administrator\AppData\Roaming\Kuntai\KtAutoCode\KtAutoCodeUserData.json
-}
-//--------------------------------------------------------------------
-void KtdAutoCodeParam::saveToFile(KtinError* err) {
+void KtdAutoCodeParam::saveConfigOfApp(KtinError* err) {
     QString configPath = QStandardPaths::writableLocation(QStandardPaths::ConfigLocation);
     QDir    dir(configPath);
     dir.cdUp();
@@ -238,7 +233,7 @@ void KtdAutoCodeParam::setDebugData() {
 
     // 设置路径
     CurrentFile = CurrentFolder + "\\" + KT_FILE_KtAutoCode_DATA;
-    CurrentFile = CurrentFolder + "\\" + "KtdAutoCodeItem.csv";
+    //  CurrentFile = CurrentFolder + "\\" + "KtdAutoCodeItem.csv";
 
     // 其他的
     NamePrefix     = "Kt";        // 3

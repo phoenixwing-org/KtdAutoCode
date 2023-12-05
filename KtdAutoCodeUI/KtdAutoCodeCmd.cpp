@@ -38,7 +38,7 @@ KtdAutoCodeCmd::KtdAutoCodeCmd(QObject* parent)
 }
 //------------------------------------------------
 KtdAutoCodeCmd::~KtdAutoCodeCmd() {
-    parameter->registerWrite(); // write param
+    // TODO if (parameter) parameter->registerWrite(); // write param
     //  delete
     KTDelete(dialog);
     parameter = nullptr;
@@ -134,8 +134,8 @@ int KtdAutoCodeCmd::onLoadModelFile(const QString& filePath) {
 
     parameter->CurrentFile = filePath;
     // fetch data from network and/or file
-   // KtinLoadDelegate::getInstance()->fetchDataJson(filePath, &error);
-    KtinLoadDelegate::getInstance()->fetchDataCsv(filePath, &error);
+    KtinLoadDelegate::getInstance()->fetchDataJson(filePath, &error);
+    // KtinLoadDelegate::getInstance()->fetchDataCsv(filePath, &error);
 
     if (error.error != KtinError::NoError) {
         emit errorDetected(error.errorString());
@@ -148,7 +148,7 @@ int KtdAutoCodeCmd::onLoadConfig() {
     if (!parameter) return KT_E_POINTER;
     KT_DEBUG_FUNCTION_NAME_QT();
 
-    parameter->registerRead();
+    parameter->readConfigOfApp();
     dialog->UpdateDialog();
     return 0;
 }

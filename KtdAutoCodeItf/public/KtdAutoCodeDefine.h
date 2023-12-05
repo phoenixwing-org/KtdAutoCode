@@ -55,4 +55,6 @@ enum ColID {
     Notes,
 };
 } // namespace KevinCAAParamColID
+
+#define KtdAutoCodeItemColCount 17
 #endif

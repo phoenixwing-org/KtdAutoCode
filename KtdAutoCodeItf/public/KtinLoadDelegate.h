@@ -65,6 +65,9 @@ public:
      */
     KtCode fetchDataJson(const QString& filePath, KtinError* error);
 
+    // @nodoc
+    static void initialMap();
+
     /**
      * @brief load the data from swap to the KtdAutoCodeItem model. Should be called after 'done' is
      * received
@@ -113,7 +116,7 @@ private:
     KtCode loadDataJson();
 
     // @nodoc
-    static std::unique_ptr<KtdAutoCodeItem> parseItemCsv(QStringList& listStr);
+    std::unique_ptr<KtdAutoCodeItem> parseCsvLine(QStringList& listStr);
 
     /**
      * @brief A simple factory function to parse a JSON object and return a new created
@@ -122,7 +125,7 @@ private:
      * @param QJsonObject
      * @return unique_ptr<KtdAutoCodeItem>
      */
-    static std::unique_ptr<KtdAutoCodeItem> parseItemJson(const QJsonObject& jsonObj);
+    static std::unique_ptr<KtdAutoCodeItem> parseJsonItem(const QJsonObject& jsonObj);
 
 private:
     static std::unique_ptr<KtinLoadDelegate> _instance;
@@ -130,5 +133,6 @@ private:
 
     std::vector<std::unique_ptr<KtdAutoCodeItem>> _itemsSwap{};
     KtdAutoCodeParam                              _paramSwap;
+    bool                                          _fileValid{false};
 };
 #endif

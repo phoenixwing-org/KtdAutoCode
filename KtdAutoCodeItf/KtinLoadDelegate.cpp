@@ -26,14 +26,20 @@
 
 // Kt inside
 #include "KtinInclude.h"
+#include "KtinLoadDelegate.h"
 
 using namespace std;
+using namespace KevinCAAParamColID; // 枚举的空间
 
 unique_ptr<KtinLoadDelegate> KtinLoadDelegate::_instance{nullptr};
+
+std::map<QString, int> kt_MapOfKtdAutoCodeItemKey;
+
 //------------------------------------------------
 KtinLoadDelegate::KtinLoadDelegate() {
     // Can be replaced with other possible implementation of KtinLoader in the future
     _loader = make_unique<KtinFileLoader>();
+    initialMap();
 
     connect(_loader.get(), SIGNAL(ready()), this, SLOT(onReady()));
     connect(_loader.get(), SIGNAL(error(QString)), this, SLOT(onError(QString)));
@@ -60,7 +66,7 @@ KtCode KtinLoadDelegate::emplace_back(KtdAutoCodeItem_upr& item) {
 }
 //------------------------------------------------
 KtCode KtinLoadDelegate::fetchDataCsv(const QString& filePath, KtinError* err) {
-    qDebug() << "KtinLoadDelegate::fetchDataCsv"<< filePath;
+    qDebug() << "KtinLoadDelegate::fetchDataCsv" << filePath;
     // start the loading
     _itemsSwap.clear();
 
@@ -75,8 +81,8 @@ KtCode KtinLoadDelegate::fetchDataCsv(const QString& filePath, KtinError* err) {
         line = file.readLine();
         if (line.isEmpty()) continue;
 
-        qDebug() <<   line;
-        auto item = parseItemCsv(line.split(','));
+        qDebug() << line;
+        auto item = parseCsvLine(line.split(','));
         emplace_back(item);
     }
 
@@ -89,6 +95,27 @@ KtCode KtinLoadDelegate::fetchDataJson(const QString& filePath, KtinError* err) 
     _itemsSwap.clear();
     _loader->asyncLoad(filePath);
     return 0;
+}
+//------------------------------------------------
+void KtinLoadDelegate::initialMap() {
+    // 批量设定map
+    kt_MapOfKtdAutoCodeItemKey[ "NameSuffix" ]     = ColID::NameSuffix;     // 1
+    kt_MapOfKtdAutoCodeItemKey[ "ID" ]             = ColID::ID;             // 2
+    kt_MapOfKtdAutoCodeItemKey[ "Name" ]           = ColID::Name;           // 3
+    kt_MapOfKtdAutoCodeItemKey[ "ParamString" ]    = ColID::ParamString;    // 4
+    kt_MapOfKtdAutoCodeItemKey[ "DataType" ]       = ColID::DataType;       // 5
+    kt_MapOfKtdAutoCodeItemKey[ "TCKind" ]         = ColID::TCKind;         // 6
+    kt_MapOfKtdAutoCodeItemKey[ "DefaultValue" ]   = ColID::DefaultValue;   // 7
+    kt_MapOfKtdAutoCodeItemKey[ "CATAttrInOut" ]   = ColID::CATAttrInOut;   // 8
+    kt_MapOfKtdAutoCodeItemKey[ "IsList" ]         = ColID::IsList;         // 9
+    kt_MapOfKtdAutoCodeItemKey[ "IsOnTree" ]       = ColID::IsOnTree;       // 10
+    kt_MapOfKtdAutoCodeItemKey[ "Component" ]      = ColID::Component;      // 11
+    kt_MapOfKtdAutoCodeItemKey[ "ComponentCount" ] = ColID::ComponentCount; // 12
+    kt_MapOfKtdAutoCodeItemKey[ "IsParamDlg" ]     = ColID::IsParamDlg;     // 13
+    kt_MapOfKtdAutoCodeItemKey[ "Unit" ]           = ColID::Unit;           // 14
+    kt_MapOfKtdAutoCodeItemKey[ "Author" ]         = ColID::Author;         // 15
+    kt_MapOfKtdAutoCodeItemKey[ "CreateDate" ]     = ColID::CreateDate;     // 16
+    kt_MapOfKtdAutoCodeItemKey[ "Notes" ]          = ColID::Notes;          // 17
 }
 //------------------------------------------------
 KtCode KtinLoadDelegate::loadDataJson() {
@@ -142,7 +169,7 @@ KtCode KtinLoadDelegate::loadDataJson() {
     QJsonArray itemArray = cfgs.toArray();
     for (int i = 0; i < itemArray.size(); i++) {
         if (itemArray.at(i).isObject()) {
-            auto item = KtinLoadDelegate::parseItemJson(itemArray[ i ].toObject());
+            auto item = KtinLoadDelegate::parseJsonItem(itemArray[ i ].toObject());
             emplace_back(item);
         }
         else {
@@ -171,78 +198,63 @@ void KtinLoadDelegate::onReady() {
     emit done();
 }
 //--------------------------------------------------------------------
-KtdAutoCodeItem_upr KtinLoadDelegate::parseItemCsv(QStringList& listStr) {
+KtdAutoCodeItem_upr KtinLoadDelegate::parseCsvLine(QStringList& listStr) {
     int recordCount = listStr.size();
     if (recordCount < 2) return nullptr;
-    if (recordCount >= 17) {
-
-        auto item            = std::make_unique<KtdAutoCodeItem>();
-        item->NameSuffix     = listStr[ 0 ].trimmed();
-        item->ID             = listStr[ 1 ].toInt();
-        item->Name           = listStr[ 2 ].trimmed();
-        item->ParamString    = listStr[ 3 ].trimmed();
-        item->DataType       = listStr[ 4 ].trimmed();
-        item->TCKind         = listStr[ 5 ].trimmed();
-        item->DefaultValue   = listStr[ 6 ].trimmed();
-        item->CATAttrInOut   = listStr[ 7 ].trimmed();
-        item->IsList         = listStr[ 8 ].toInt();
-        item->IsOnTree       = listStr[ 9 ].toInt();
-        item->Component      = listStr[ 10 ].trimmed();
-        item->ComponentCount = listStr[ 11 ].toInt();
-        item->IsParamDlg     = listStr[ 12 ].toInt();
-        item->Unit           = listStr[ 13 ].trimmed();
-        item->Author         = listStr[ 14 ].trimmed();
-        item->CreateDate     = listStr[ 15 ].trimmed();
-        item->Notes          = listStr[ 16 ].trimmed(); 
-         //item->_isValid = true;
-        return item;
+    QString title = listStr[ 0 ].trimmed();
+    if (listStr[ 0 ] == "NameSuffix") {
+        _fileValid = true;
+        return nullptr; // 第一行
     }
-    else if (recordCount >= 2) {
-        // $NamePrefix,Ktd,the prefix
-        // $NameMiddle,AutoCode,the middle name
-        // $NameSpace,Kt,$Name Space
-        KtdAutoCodeParam param;
-        QString          title = listStr[ 0 ].trimmed();
-        if (title == "$NamePrefix") {
-            param.NamePrefix = listStr[ 1 ].trimmed();
+    if (!_fileValid) return nullptr; // 文件不正确，没有文件头
+
+    // $NamePrefix,Ktd,the prefix
+    // $NameMiddle,AutoCode,the middle name
+    // $NameSpace,Kt,$Name Space
+    if (title == "$NamePrefix") {
+        _paramSwap.NamePrefix = listStr[ 1 ].trimmed();
+    }
+    else if (title == "$NameMiddle") {
+        _paramSwap.NameMiddle = listStr[ 1 ].trimmed();
+    }
+    else if (title == "$NameSpace") {
+        _paramSwap.NameSpace = listStr[ 1 ].trimmed();
+    }
+    else if (title == "$AppendFunction") {
+        _paramSwap.AppendFunction = listStr[ 1 ].trimmed();
+    }
+    else if (recordCount >= KtdAutoCodeItemColCount) {
+
+        auto item = std::make_unique<KtdAutoCodeItemExt>(); // 新建一个扩展类指针
+
+        // 循环加入
+        for (int i = 0; i < KtdAutoCodeItemColCount; i++) {
+            item->setValue(listStr[ i ], i);
         }
-        else if (title == "$NameMiddle") {
-            param.NameMiddle = listStr[ 1 ].trimmed();
-        }
-        else if (title == "$NameSpace") {
-            param.NameSpace = listStr[ 1 ].trimmed();
-        }
-        else if (title == "$AppendFunction") {
-            param.AppendFunction = listStr[ 1 ].trimmed();
-        }
+
+        return item;
     }
     return nullptr;
 }
 //------------------------------------------------
-KtdAutoCodeItem_upr KtinLoadDelegate::parseItemJson(const QJsonObject& jsonObj) {
-    // The KtdAutoCodeItemExt seems sufficient for all the possible launching up cases for now.
-    // In case new requirement comes, new class can be derived from KtdAutoCodeItem and instantiated
-    // here. The selection of the derived classes may based on the value of "type" from the JSON
-    // object.
-    auto item = make_unique<KtdAutoCodeItemExt>();
+KtdAutoCodeItem_upr KtinLoadDelegate::parseJsonItem(const QJsonObject& obj) {
+    // The KtdAutoCodeItemExt seems sufficient for all the possible Item up cases for now.
+    // In case new requirement comes, new class can be derived from KtdAutoCodeItem and
+    // instantiated here. The selection of the derived classes may based on the value of "type"
+    // from the JSON object.
 
-    QJsonValue jsonValue;
+    auto item = make_unique<KtdAutoCodeItemExt>(); // 新建一个扩展类指针
 
-    // --- mandatory attributes
-    item->ID             = jsonObj[ "ID" ].toString();
-    item->Name           = jsonObj[ "Name" ].toString();
-    item->NameSuffix     = jsonObj[ "NameSuffix" ].toString();
-    item->ParamString    = jsonObj[ "ParamString" ].toString();
-    item->DataType       = jsonObj[ "DataType" ].toString();
-    item->TCKind         = jsonObj[ "TCKind" ].toString();
-    item->DefaultValue   = jsonObj[ "DefaultValue" ].toString();
-    item->IsParamDlg     = jsonObj[ "IsParamDlg" ].toInt();
-    item->Unit           = jsonObj[ "Unit" ].toString();
-    item->Author         = jsonObj[ "Author" ].toString();
-    item->Component      = jsonObj[ "Component" ].toString();
-    item->ComponentCount = jsonObj[ "ComponentCount" ].toString().toInt();
-    item->CreateDate     = jsonObj[ "CreateDate" ].toString();
-    item->Notes          = jsonObj[ "Notes" ].toString();
+    std::map<QString, int>::iterator iter;
+
+    // 使用foreach循环遍历QJsonObject中的所有键值对
+    for (auto it = obj.begin(); it != obj.end(); ++it) {
+        // qDebug() << "Key: " << it.key() << ", Value: " << it.value();
+        iter = kt_MapOfKtdAutoCodeItemKey.find(it.key());
+        if (iter == kt_MapOfKtdAutoCodeItemKey.end()) continue;
+        item->setValue(it.value().toString(), iter->second); // 1
+    }
+    item->dump();
 
     return item;
 }

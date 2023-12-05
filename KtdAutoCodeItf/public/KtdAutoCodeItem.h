@@ -58,7 +58,7 @@ protected:
     /**
      * @brief Indicate if this instance is valid or not
      */
-    bool _isValid{true};
+    bool _isValid{false};
 
 public:
     // START KEVIN CAA WIZARD SECTION KtdAutoCodeItem PARAM DECLARATION
@@ -82,7 +82,7 @@ public:
      * @date 2023-12-02
      * @id 2
      */
-    QString ID;
+    int ID;
 
     /**
      * @brief Title Note

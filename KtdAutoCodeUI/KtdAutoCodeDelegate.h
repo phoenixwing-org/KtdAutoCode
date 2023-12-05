@@ -4,7 +4,7 @@
  * @author      Kuntai
  * @file        KtdAutoCodeDelegate.h
  * @version		V1.0
- * @brief		Delegate class for launching process
+ * @brief		Delegate class for Item process
  */
 
 #ifndef KtdAutoCodeDelegate_H
@@ -23,7 +23,7 @@ class KtdAutoCodeItem;
 struct KtinError;
 
 /**
- * @brief delegate class for launching process
+ * @brief delegate class for Item process
  */
 class KtdAutoCodeDelegate {
 public:
