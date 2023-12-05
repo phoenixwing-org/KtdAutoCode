@@ -44,12 +44,27 @@ class ExportedByKtdAutoCodeItf KtinLoadDelegate : public QObject {
 public:
     virtual ~KtinLoadDelegate();
 
+private:
+    // forbid instantiate directly
+    KtinLoadDelegate();
+
+    // disable copy
+    KtinLoadDelegate(const KtinLoadDelegate&)            = delete;
+    KtinLoadDelegate& operator=(KtinLoadDelegate const&) = delete;
+
 public:
     /**
      * @brief Singleton accessor
      * @return shared pointer
      */
     static std::unique_ptr<KtinLoadDelegate>& getInstance();
+
+    /**
+     * @brief fetch data from auto source, data will be stored in local swap
+     * @param filePath file to be loaded
+     * @param error
+     */
+    KtCode fetchData(const QString& filePath, KtinError* error);
 
     /**
      * @brief fetch data from csv source, data will be stored in local swap
@@ -67,6 +82,13 @@ public:
 
     // @nodoc
     static void initialMap();
+
+    /**
+     * @brief load the data from swap to the KtdAutoCodeParam.
+     * Should be called after 'done' is received
+     * @param KtdAutoCodeTableModel
+     */
+    void loadFromSwap(KtdAutoCodeParam_spr param);
 
     /**
      * @brief load the data from swap to the KtdAutoCodeItem model. Should be called after 'done' is
@@ -96,14 +118,6 @@ protected slots:
      * @brief handle the 'error' signal emitted by loader
      */
     void onError(const QString& errStr);
-
-private:
-    // forbid instantiate directly
-    KtinLoadDelegate();
-
-    // disable copy
-    KtinLoadDelegate(const KtinLoadDelegate&)            = delete;
-    KtinLoadDelegate& operator=(KtinLoadDelegate const&) = delete;
 
 private:
     // @nodoc

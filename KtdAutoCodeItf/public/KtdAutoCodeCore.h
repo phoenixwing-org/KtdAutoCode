@@ -19,6 +19,8 @@
 #include "KtdAutoCodeItem.h"
 #include "KtdAutoCodeParam.h"
 
+struct KtinError;
+
 /**
  * @brief Class KtdAutoCodeCore
  */
@@ -41,6 +43,19 @@ public:
      * @return error code
      */
     KtCode calculateColorTable();
+
+    /**
+     * @brief register Read
+     *
+     */
+    KtCode configOfAppRead();
+
+    /**
+     * @brief save the configurations into the file
+     */
+    KtCode configOfAppSave(KtinError* err = nullptr);
+
+    KtCode configOfClassSave(const QString& filePath, KtinError* err = nullptr);
 
     /**
      * @brief parse file  data

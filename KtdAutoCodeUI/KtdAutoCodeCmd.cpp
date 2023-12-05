@@ -38,7 +38,8 @@ KtdAutoCodeCmd::KtdAutoCodeCmd(QObject* parent)
 }
 //------------------------------------------------
 KtdAutoCodeCmd::~KtdAutoCodeCmd() {
-    // TODO if (parameter) parameter->registerWrite(); // write param
+    if (core) core->configOfAppSave(); // write config of app
+
     //  delete
     KTDelete(dialog);
     parameter = nullptr;
@@ -94,14 +95,16 @@ QString KtdAutoCodeCmd::getIID() const {
 }
 //------------------------------------------------
 int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
-    KT_DEBUG_FUNCTION_NAME_QT() << iid << "," << value;
     if (nullptr == dialog) return 123456;
 
     if (0 == iid.compare("cn.kt.doc.AutoCode.View.open")) {
-        onOpen();
+        return onOpen();
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.toolExpand.save")) {
+        return onSave();
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.View.refresh")) {
-        dialog->UpdateDialog();
+        return dialog->UpdateDialog();
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.PrimarySideBar")) {
         onShowPrimarySideBar();
@@ -124,6 +127,10 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     else if (0 == iid.compare("cn.kt.doc.AutoCode.closeChildPanel")) {
         if (dialog) dialog->closePrimarySideBar(); // close PrimarySideBar
     }
+    else {
+        KT_DEBUG_FUNCTION_NAME_QT() << "Error: No Action for " << iid;
+        return KT_E_INVALIDARG;
+    }
     return 0;
 }
 //------------------------------------------------
@@ -134,8 +141,7 @@ int KtdAutoCodeCmd::onLoadModelFile(const QString& filePath) {
 
     parameter->CurrentFile = filePath;
     // fetch data from network and/or file
-    KtinLoadDelegate::getInstance()->fetchDataJson(filePath, &error);
-    // KtinLoadDelegate::getInstance()->fetchDataCsv(filePath, &error);
+    KtinLoadDelegate::getInstance()->fetchData(filePath, &error);
 
     if (error.error != KtinError::NoError) {
         emit errorDetected(error.errorString());
@@ -145,10 +151,10 @@ int KtdAutoCodeCmd::onLoadModelFile(const QString& filePath) {
 }
 //--------------------------------------------------
 int KtdAutoCodeCmd::onLoadConfig() {
-    if (!parameter) return KT_E_POINTER;
+    if (!core) return KT_E_POINTER;
     KT_DEBUG_FUNCTION_NAME_QT();
 
-    parameter->readConfigOfApp();
+    core->configOfAppRead();
     dialog->UpdateDialog();
     return 0;
 }
@@ -164,8 +170,8 @@ int KtdAutoCodeCmd::onOpen() {
     if (!dir.exists()) dir.mkpath(folderPath);
 
     // get user select file path
-    QString filePath = QFileDialog::getOpenFileName(dialog, tr("Select Dialog"), folderPath,
-                                                    tr("Json Table Files (*.json);;All(*.*)"));
+    QString filePath = QFileDialog::getOpenFileName(
+        dialog, tr("Select Dialog"), folderPath, tr("Json Table Files (*.json *.csv);;All(*.*)"));
     if (!filePath.isEmpty()) {
         // do not update dialog
         code             = onLoadModelFile(filePath);
@@ -176,6 +182,12 @@ int KtdAutoCodeCmd::onOpen() {
 
     return code;
 }
+//---------------------------------------------------------------
+int KtdAutoCodeCmd::onSave() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    if (!core) return KT_E_POINTER;
+    return core->configOfClassSave(parameter->CurrentFile);
+}
 //--------------------------------------------------
 void KtdAutoCodeCmd::onShowPrimarySideBar() {
     dialog->togglePrimarySideBar();
@@ -184,6 +196,10 @@ void KtdAutoCodeCmd::onShowPrimarySideBar() {
 void KtdAutoCodeCmd::onUpdateModel() {
     KT_DEBUG_FUNCTION_NAME_QT();
     // load data in model
-    if (parameter) parameter->spModelMain->loadData(); // 转移数据
-    if (dialog) dialog->UpdateDialog();                // 界面更新、自动缩放
+    if (parameter) {
+        parameter->dump();
+        parameter->spModelMain->loadData();                       // model
+        KtinLoadDelegate::getInstance()->loadFromSwap(parameter); // 转移数据,非model
+    }
+    if (dialog) dialog->UpdateDialog(); // 界面更新、自动缩放
 }

@@ -55,17 +55,6 @@ public:
     QString json() const;
 
     /**
-     * @brief register Read
-     *
-     */
-    void readConfigOfApp();
-
-    /**
-     * @brief save the configurations into the file
-     */
-    void saveConfigOfApp(KtinError* err = nullptr);
-
-    /**
      * @brief set Debug Data
      */
     void setDebugData();

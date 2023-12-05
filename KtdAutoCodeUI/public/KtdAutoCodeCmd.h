@@ -83,11 +83,18 @@ public slots:
     int onLoadModelFile(const QString& filePath);
 
     /**
-     * @brief
+     * @brief open config file
      *
      * @return int error code
      */
     int onOpen();
+
+    /**
+     * @brief save class config
+     *
+     * @return int error code
+     */
+    int onSave();
 
     /**
      * @brief

@@ -11,6 +11,7 @@
 // Qt
 #include <QFile>
 #include <QFileDevice>
+#include <QFileInfo>
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QJsonParseError>
@@ -65,6 +66,20 @@ KtCode KtinLoadDelegate::emplace_back(KtdAutoCodeItem_upr& item) {
     return KT_E_FAIL;
 }
 //------------------------------------------------
+KtCode KtinLoadDelegate::fetchData(const QString& filePath, KtinError* error) {
+    // 获取文件后缀
+    QString fileExtension = QFileInfo(filePath).suffix().toLower();
+
+    qDebug() << "文件后缀: " << fileExtension;
+    if (fileExtension == "csv") {
+        return fetchDataCsv(filePath, error);
+    }
+    else if (fileExtension == "json") {
+        return fetchDataJson(filePath, error);
+    }
+    return KT_E_INVALIDARG;
+}
+//------------------------------------------------
 KtCode KtinLoadDelegate::fetchDataCsv(const QString& filePath, KtinError* err) {
     qDebug() << "KtinLoadDelegate::fetchDataCsv" << filePath;
     // start the loading
@@ -87,6 +102,8 @@ KtCode KtinLoadDelegate::fetchDataCsv(const QString& filePath, KtinError* err) {
     }
 
     file.close();
+
+    emit done();
     return 0;
 }
 //------------------------------------------------
@@ -188,6 +205,16 @@ void KtinLoadDelegate::loadModelFromSwap(KtdAutoCodeTableModel* model) {
     _itemsSwap.clear();
 }
 //------------------------------------------------
+void KtinLoadDelegate::loadFromSwap(KtdAutoCodeParam_spr param) {
+    if (!param) return;
+    // model单独加载
+
+    param->NamePrefix     = _paramSwap.NamePrefix;
+    param->NameMiddle     = _paramSwap.NameMiddle;
+    param->AppendFunction = _paramSwap.AppendFunction;
+    param->NamePrefix     = _paramSwap.NamePrefix;
+}
+//------------------------------------------------
 void KtinLoadDelegate::onError(const QString& errStr) {
     emit error(errStr);
 }
@@ -254,7 +281,6 @@ KtdAutoCodeItem_upr KtinLoadDelegate::parseJsonItem(const QJsonObject& obj) {
         if (iter == kt_MapOfKtdAutoCodeItemKey.end()) continue;
         item->setValue(it.value().toString(), iter->second); // 1
     }
-    item->dump();
 
     return item;
 }

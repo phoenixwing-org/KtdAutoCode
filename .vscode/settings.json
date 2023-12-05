@@ -110,7 +110,14 @@
         "thread": "cpp",
         "variant": "cpp",
         "qbytearray": "cpp",
-        "qprocessenvironment": "cpp"
+        "qprocessenvironment": "cpp",
+        "qjsonparseerror": "cpp",
+        "qjsonvalue": "cpp",
+        "qdatastream": "cpp",
+        "qstandardpaths": "cpp",
+        "qjsonobject": "cpp",
+        "qjsonarray": "cpp",
+        "qjsondocument": "cpp"
     },
     "editor.formatOnSave": true,
     "cSpell.words": [

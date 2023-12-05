@@ -114,6 +114,7 @@
             "text": "Auto Code Main Toolbar",
             "actions": [
                 "cn.kt.doc.AutoCode.View.open",
+                "cn.kt.doc.AutoCode.toolExpand.save",
                 "cn.kt.doc.AutoCode.View.refresh"
             ]
         },
@@ -133,7 +134,6 @@
             "text": "Auto Code toolExpand Toolbar",
             "actions": [
                 "cn.kt.doc.AutoCode.toolExpand.close",
-                "cn.kt.doc.AutoCode.View.open",
                 "cn.kt.doc.AutoCode.toolExpand.copy",
                 "cn.kt.doc.AutoCode.toolExpand.intersection",
                 "cn.kt.doc.AutoCode.toolExpand.clip"
@@ -146,7 +146,6 @@
                 "cn.kt.doc.AutoCode.toolExpand.revoke",
                 "cn.kt.doc.AutoCode.toolExpand.reduce",
                 "cn.kt.doc.AutoCode.toolExpand.amplify",
-                "cn.kt.doc.AutoCode.toolExpand.save",
                 "cn.kt.doc.AutoCode.View.refresh"
             ]
         },

@@ -16,10 +16,6 @@
 #include "KtdAutoCodeDefine.h"
 
 // micro define
-#define KT_APPNAME_KtAutoCode "KtdAutoCode"
-#define KT_FILE_KtAutoCode_CONFIG "KtdAutoCode.config.json"
-
-// micro define
 #define KT_FILE_PLUGIN_KtdAutoCode "KtdAutoCode.plugin.json"
 #define KT_FILE_TOOLBAR_KtdAutoCode "KtdAutoCode.toolbar.json"
 #define KT_IID_TOOLBAR_KtdAutoCode_main "cn.kt.module.KtdAutoCode.main"

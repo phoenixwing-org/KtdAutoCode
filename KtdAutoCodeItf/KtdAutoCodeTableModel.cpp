@@ -73,7 +73,6 @@ QVariant KtdAutoCodeTableModel::data(const QModelIndex& index, int role) const {
 }
 //--------------------------------------------------------------------
 unique_ptr<KtdAutoCodeItem>& KtdAutoCodeTableModel::getItemByRow(const int row) {
-    qDebug() << __FUNCTION__ << "Row selected to launch: " << row;
     if (row < 0 || row >= _itemList.size()) throw invalid_argument("Invalid row selected");
     return _itemList.at(row);
 }
