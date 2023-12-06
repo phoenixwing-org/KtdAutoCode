@@ -78,11 +78,26 @@ void KtdAtcPropertyPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
     KT_DEBUG_FUNCTION_NAME_QT();
 
     if (isConnect) {
-        connect(ui->comboBoxAppendFunction, SIGNAL(currentIndexChanged(int)), this,
+        connect(ui->comboBoxRecentFolders, SIGNAL(currentIndexChanged(int)), this,
+                SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
+        connect(ui->lineEditNamePrefix, SIGNAL(textChanged(const QString&)), this,
+                SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
+        connect(ui->lineEditNameMiddle, SIGNAL(textChanged(const QString&)), this,
+                SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
+        connect(ui->lineEditNameSpace, SIGNAL(textChanged(const QString&)), this,
+                SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
+        connect(ui->lineEditSearchStr, SIGNAL(textChanged(const QString&)), this,
+                SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
+        connect(ui->lineEditReplaceStr, SIGNAL(textChanged(const QString&)), this,
                 SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
     }
     else {
         disconnect(ui->comboBoxAppendFunction, 0, 0, 0); // disconnect all
+        disconnect(ui->lineEditNamePrefix, 0, 0, 0);     // disconnect all
+        disconnect(ui->lineEditNameMiddle, 0, 0, 0);     // disconnect all
+        disconnect(ui->lineEditNameSpace, 0, 0, 0);      // disconnect all
+        disconnect(ui->lineEditSearchStr, 0, 0, 0);      // disconnect all
+        disconnect(ui->lineEditReplaceStr, 0, 0, 0);     // disconnect all
     }
 }
 //----------------------------------------

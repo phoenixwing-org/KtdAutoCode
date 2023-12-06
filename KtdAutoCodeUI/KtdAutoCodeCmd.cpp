@@ -84,7 +84,8 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
     onLoadConfig(); // 界面OK， load config
 
     // TODO 临时调试加载
-    parameter->setDebugData();               // 设置临时数据
+    parameter->setDebugData(); // 设置临时数据
+
     onLoadModelFile(parameter->CurrentFile); // 加载临时数据
 
     return _build;
@@ -154,7 +155,8 @@ int KtdAutoCodeCmd::onLoadConfig() {
     if (!core) return KT_E_POINTER;
     KT_DEBUG_FUNCTION_NAME_QT();
 
-    core->configOfAppRead();
+    core->configOfAppRead(); // 读取APP 用户配置
+    parameter->dump(false);  // 不打印列表
     dialog->UpdateDialog();
     return 0;
 }

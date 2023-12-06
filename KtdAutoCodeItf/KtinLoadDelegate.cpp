@@ -162,19 +162,21 @@ KtCode KtinLoadDelegate::loadDataJson() {
         return KT_E_FAIL;
     }
 
-    QJsonObject rootObj = doc.object();
-    if (rootObj.isEmpty()) {
+    QJsonObject jsRoot = doc.object();
+    if (jsRoot.isEmpty()) {
         qDebug() << __FUNCTION__ << " Empty json root object";
         return 0;
     }
 
+    // 读取根到配置
+    _paramSwap.AppendFunction = jsRoot[ "AppendFunction" ].toString();
+    _paramSwap.NameMiddle     = jsRoot[ "NameMiddle" ].toString();
+    _paramSwap.NamePrefix     = jsRoot[ "NamePrefix" ].toString();
+    _paramSwap.NameSpace      = jsRoot[ "NameSpace" ].toString();
+
     // load KtdAutoCodeItems
-    QJsonValue cfgs = rootObj[ "configurations" ];
-    if (cfgs.isUndefined()) {
-        KT_ERROR(&err, KtinError::InvalidFileFormat, "\"configurations\" not found")
-        emit error(err.errorString());
-        return KT_E_FAIL;
-    }
+    QJsonValue cfgs = jsRoot[ "configurations" ];
+    if (cfgs.isUndefined()) return 0;
 
     if (!cfgs.isArray()) {
         KT_ERROR(&err, KtinError::InvalidFileFormat,
@@ -183,15 +185,16 @@ KtCode KtinLoadDelegate::loadDataJson() {
         return KT_E_FAIL;
     }
 
+    // 读取类到成员配置表
     QJsonArray itemArray = cfgs.toArray();
     for (int i = 0; i < itemArray.size(); i++) {
         if (itemArray.at(i).isObject()) {
+            // 解析json列表
             auto item = KtinLoadDelegate::parseJsonItem(itemArray[ i ].toObject());
-            emplace_back(item);
+            emplace_back(item); // append
         }
         else {
-            qDebug() << __FUNCTION__ << "Entry " << i
-                     << " in \"configurations\" is not JSON object";
+            qDebug() << __FUNCTION__ << i << " in \"configurations\" is not JSON object";
         }
     }
 

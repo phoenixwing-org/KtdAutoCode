@@ -46,7 +46,7 @@ public:
      * @brief cout class members for debug
      * @return void
      */
-    void dump();
+    void dump(bool printList = true);
 
     /**
      * @brief create json class

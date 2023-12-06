@@ -107,9 +107,13 @@ KtdAutoCodeParam& KtdAutoCodeParam::operator=(const KtdAutoCodeParam& iOriginal)
     return *this;
 }
 //--------------------------------------------------------------------
-void KtdAutoCodeParam::dump() {
-    qDebug() << NamePrefix << NameMiddle << NameSpace << AppendFunction << SearchStr << ReplaceStr;
-    for (int i = 0; i < spModelMain->rowCount(); i++) {
+void KtdAutoCodeParam::dump(bool printList) {
+    qDebug() << "{" << NamePrefix << "," << NameMiddle << "," << NameSpace << "," << AppendFunction
+             << "," << SearchStr << "," << ReplaceStr << "," << CurrentFolder << "," << CurrentFile
+             << "}";
+
+    // print list
+    for (int i = 0; i < printList && spModelMain->rowCount(); i++) {
         std::unique_ptr<KtdAutoCodeItem>& item = spModelMain->getItemByRow(i);
         if (item) item->dump();
     }
@@ -133,6 +137,9 @@ void KtdAutoCodeParam::setDebugData() {
 
     // 设置路径
     CurrentFile = CurrentFolder + "\\" + KT_FILE_KtAutoCode_DATA;
+
+#if 0
+    // 需要时放开
     //  CurrentFile = CurrentFolder + "\\" + "KtdAutoCodeItem.csv";
 
     // 其他的
@@ -142,4 +149,5 @@ void KtdAutoCodeParam::setDebugData() {
     AppendFunction = "append";    // 6
     SearchStr      = "AutoCode";  // 8
     ReplaceStr     = "SmartCode"; // 9
+#endif
 }

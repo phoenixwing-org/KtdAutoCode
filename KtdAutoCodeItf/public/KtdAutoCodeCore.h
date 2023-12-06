@@ -51,17 +51,15 @@ public:
     KtCode configOfAppRead();
 
     /**
-     * @brief save the configurations into the file
+     * @brief save the app configurations into the file
      */
     KtCode configOfAppSave(KtinError* err = nullptr);
 
-    KtCode configOfClassSave(const QString& filePath, KtinError* err = nullptr);
-
     /**
-     * @brief parse file  data
+     * @brief save the class configurations into the file
      * @return error code
      */
-    KtCode parseFileToData();
+    KtCode configOfClassSave(const QString& filePath, KtinError* err = nullptr);
 
     /**
      * @brief pretreat

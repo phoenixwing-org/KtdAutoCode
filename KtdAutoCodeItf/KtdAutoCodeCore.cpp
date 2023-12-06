@@ -57,10 +57,7 @@ KtCode KtdAutoCodeCore::calculateColorTable() {
 //--------------------------------------------------------------------
 KtCode KtdAutoCodeCore::configOfAppRead() {
     if (!parameter) return KT_E_INVALIDARG;
-    KT_DEBUG_FUNCTION_NAME_QT();
-    // TODO use file loader
-    // TODO read from
-    // C:\Users\xxx\AppData\Roaming\Kuntai\KtAutoCode\KtAutoCodeUserData.json
+    // 默认位置 C:\Users\xxx\AppData\Roaming\Kuntai\KtAutoCode\KtAutoCodeUserData.json
 
     QString configPath = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
     QDir    dir(configPath);
@@ -69,7 +66,7 @@ KtCode KtdAutoCodeCore::configOfAppRead() {
     QString fileName = dir.path() + "/" + KT_FILE_KtAutoCode_CONFIG;
     QFile   file(fileName);
 
-    qDebug() << __FUNCTION__ << "To load config from file " << fileName;
+    KT_DEBUG_FUNCTION_NAME_QT() << "To load config from file " << fileName;
 
     if (!file.exists()) {
         qDebug() << __FUNCTION__ << fileName << " does not exist";
@@ -109,11 +106,21 @@ KtCode KtdAutoCodeCore::configOfAppRead() {
     }
 
     // load data into member variables
-    parameter->CurrentFolder = doc.object()[ "operateDirectory" ].toString();
-    parameter->SearchStr     = doc.object()[ "stringSearch" ].toString();
-    parameter->ReplaceStr    = doc.object()[ "stringReplace" ].toString();
+    QJsonObject jsRoot       = doc.object();
+    parameter->CurrentFolder = jsRoot[ "operateDirectory" ].toString();
+    parameter->SearchStr     = jsRoot[ "stringSearch" ].toString();
+    parameter->ReplaceStr    = jsRoot[ "stringReplace" ].toString();
 
-    // TODO: directories
+    // directories
+    if (jsRoot[ "directories" ].isArray()) {
+        QJsonArray jsonArray = jsRoot[ "directories" ].toArray();
+
+        // 使用范围for循环遍历QJsonArray
+        for (const auto& element : jsonArray) {
+            parameter->RecentFolders.append(element.toString());
+        }
+    }
+    qDebug() << " directories" << parameter->RecentFolders;
 
     return 0;
 }
@@ -158,7 +165,8 @@ KtCode KtdAutoCodeCore::configOfAppSave(KtinError* err) {
                        {"stringReplace", parameter->ReplaceStr}};
 
     // QJsonObject jsObj;
-    // jsObj.insert("directories", parameter->RecentFolders); // 1
+    QJsonArray jsonArray = QJsonArray::fromStringList(parameter->RecentFolders);
+    jsRoot.insert("directories", jsonArray);
 
     QJsonDocument doc(jsRoot); // doc
     QByteArray    data = doc.toJson(QJsonDocument::Indented);
@@ -176,6 +184,7 @@ KtCode KtdAutoCodeCore::configOfAppSave(KtinError* err) {
 KtCode KtdAutoCodeCore::configOfClassSave(const QString& filePath, KtinError* err) {
     if (!parameter) return KT_E_INVALIDARG;
     qDebug() << __FUNCTION__ << " write to " << filePath;
+    parameter->dump(false);
 
     // 获取配置文件路径
     QFileInfo fileInfo(filePath);
@@ -249,30 +258,6 @@ KtCode KtdAutoCodeCore::configOfClassSave(const QString& filePath, KtinError* er
     fileToWrite.flush();
     fileToWrite.close();
     return 0;
-}
-//-------------------------------------------------
-KtCode KtdAutoCodeCore::parseFileToData() {
-    if (!parameter) return KT_E_POINTER;
-
-    KT_DEBUG_FUNCTION_NAME_QT();
-    QFileInfo file(parameter->CurrentFile);
-    if (!file.exists()) {
-        qDebug() << "file is not exist:" << parameter->CurrentFile;
-        return KT_E_FILE_EXISTS;
-    }
-
-    QString suffix = file.suffix().toLower(); // suffix
-    qDebug() << "suffix :" << suffix;
-    if (suffix != "json") {
-        qDebug() << "suffix  is not json";
-        return KT_E_FILE_PARSE;
-    }
-
-    // read json
-    KtCode code = 0; // update property
-    qDebug() << __FUNCTION__ << "TODO Read json";
-
-    return code;
 }
 //------------------------------------------------
 KtCode KtdAutoCodeCore::pretreat() {
