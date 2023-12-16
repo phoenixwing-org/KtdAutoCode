@@ -20,9 +20,7 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
 
 # main variable
-# core
 set(KT_ROOT_CORE $ENV{KT_ROOT}/kt/core)
-# viewer
 set(KT_ROOT_VIEWER $ENV{KT_ROOT}/kt/viewer)
 
 # set default for CMAKE_BUILD_TYPE

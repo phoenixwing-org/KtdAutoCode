@@ -15,7 +15,7 @@ echo export KtdAutoCodeItf\public\*.h
 copy "KtdAutoCodeItf\public\*.h" "!includeDir!" /y
 
 echo export config\*.json to debug
-copy "config\*.json" "!rootDir!\config" /y
+copy "config\*.json" "!rootDir!/config" /y
 
 echo export image\*.svg
-copy "image\*.*" "!rootDir!\image" /y 
+copy "image\*.*" "!rootDir!/image" /y 
