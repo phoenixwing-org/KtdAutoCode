@@ -4,8 +4,10 @@
             "name": "Windows",
             "includePath": [
                 "${workspaceFolder}/**",
-                "${QT5_DIR}/include/**",
-                "${KT_INCLUDES}/**"
+                "${KT_ROOT}/kt/core/include/**",
+                "${KT_ROOT}/kt/viewer/include/**",
+                "${QT5_DIR}/include/QtWidgets/**",
+                "${QT5_DIR}/include/QtCore/**"
             ],
             "defines": [],
             "cStandard": "gnu11",

@@ -22,8 +22,8 @@ find_package(Qt5 COMPONENTS Widgets Core REQUIRED)
 #添加头文件
 include_directories (./public 
   ../KtdAutoCodeItf/public
-  ${KT_INCLUDES}/include
-  ${KT_INCLUDES}/viewer
+  ${KT_ROOT_CORE}/include
+  ${KT_ROOT_VIEWER}/include
 )
 
 # 将项目中的源文件添加到列表中
@@ -69,9 +69,10 @@ target_compile_definitions(${PROJECT_NAME}
   PRIVATE $<$<OR:$<CONFIG:Debug>
 )
 
-target_link_directories(${PROJECT_NAME} PUBLIC 
-  ${KT_ROOT_LIB}
-) 
+target_link_directories(${PROJECT_NAME} PUBLIC
+  ${KT_ROOT_CORE}/lib
+  ${KT_ROOT_VIEWER}/lib
+)
 
 target_link_libraries(${PROJECT_NAME} PRIVATE 
   Qt5::Core Qt5::Widgets
