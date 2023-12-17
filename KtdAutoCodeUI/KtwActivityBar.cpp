@@ -64,16 +64,9 @@ KtCode KtwActivityBar::build(const char* iid) {
     layoutH->setContentsMargins(0, 0, 0, 0);  // margin
     KtwToolButton* hide_button = new KtwToolButton(this);
     hide_button->setIID("cn.kt.doc.AutoCode.PrimarySideBar"); // iid
-    QSize size1 = QSize(24, 24);
-    QIcon icon1;
-    // read icon file
-    QDir pluginsDir(qApp->applicationDirPath()); // pluginsDir: "../build-xxx-debug/debug"
-    pluginsDir.cd("image");                      // to config folder
-    QString filePath;                            // KtdToolbarFile
-    filePath = pluginsDir.absoluteFilePath("ktd-receiver-toolbar-hide.svg");
-    pluginsDir.cdUp(); // back to app
-    qDebug() << filePath;
-    icon1.addFile(filePath, size1);
+                                                              // read icon file
+
+    QIcon icon1; // icon
     hide_button->setIcon(icon1);
     hide_button->setStyleSheet(
         "QToolButton:hover{background:qlineargradient(spread:pad,x1:0,y1:0,radius:0.5,"
