@@ -14,6 +14,7 @@
 #include "KtdAutoCodeCmd.h"
 #include "KtdAutoCodeUI.h"
 #include "KtdAutoCodeView.h"
+#include "KtwBasePanel.h"
 
 // KtdAutoCode
 #include "../KtdAutoCodeItf/public/KtdAutoCodeCore.h"
@@ -125,7 +126,7 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     else if (0 == iid.compare("cn.kt.doc.AutoCode.OutputPanel")) {
         if (dialog) dialog->toggleOutputPanel("cn.kt.doc.AutoCode.OutputPanel"); // toggle
     }
-    else if (0 == iid.compare("cn.kt.doc.AutoCode.closeChildPanel")) {
+    else if (0 == iid.compare(KT_IID_ACTION_KtwBasePanel_close)) {
         if (dialog) dialog->closePrimarySideBar(); // close PrimarySideBar
     }
     else {
@@ -164,12 +165,14 @@ int KtdAutoCodeCmd::onLoadConfig() {
 int KtdAutoCodeCmd::onOpen() {
     KT_DEBUG_FUNCTION_NAME_QT();
 
-    QString folderPath;
-    int     code = 0;
+    QString folderPath = parameter->CurrentFolder;
+    int     code       = 0;
 
     //    check path
-    QDir dir(folderPath);
-    if (!dir.exists()) dir.mkpath(folderPath);
+    //  if (!folderPath.isEmpty()) {
+    //      QDir dir(folderPath);
+    //      if (!dir.exists()) folderPath = "";
+    //  }
 
     // get user select file path
     QString filePath = QFileDialog::getOpenFileName(

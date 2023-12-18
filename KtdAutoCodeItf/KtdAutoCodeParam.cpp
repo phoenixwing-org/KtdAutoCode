@@ -23,6 +23,7 @@
 // Kt
 #include "KtdAutoCodeParam.h"
 #include "KtdAutoCodeTableModel.h"
+#include "KtdFileItem.h"
 
 // Kt inside
 #include "KtinInclude.h"
@@ -126,17 +127,8 @@ QString KtdAutoCodeParam::json() const {
 }
 //--------------------------------------------------------------------
 void KtdAutoCodeParam::setDebugData() {
-    // TODO 自定义路径
-    CurrentFolder = QProcessEnvironment::systemEnvironment().value("KT_ROOT");
-    if (CurrentFolder.length() == 0) {
-        CurrentFolder = "E:\\KtRoot\\data\\AutoCode";
-    }
-    else {
-        CurrentFolder.append("\\data\\AutoCode");
-    }
-
-    // 设置路径
-    CurrentFile = CurrentFolder + "\\" + KT_FILE_KtAutoCode_DATA;
+    // 自定义路径
+    CurrentFolder = Ktd::getDirRoot() + "data/AutoCode/" + KT_FILE_KtAutoCode_DATA;
 
 #if 0
     // 需要时放开
