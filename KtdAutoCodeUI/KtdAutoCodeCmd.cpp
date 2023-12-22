@@ -191,6 +191,9 @@ int KtdAutoCodeCmd::onOpen() {
 int KtdAutoCodeCmd::onSave() {
     KT_DEBUG_FUNCTION_NAME_QT();
     if (!core) return KT_E_POINTER;
+
+    core->calculate(); // 仅供测试CLI调用VB
+
     return core->configOfClassSave(parameter->CurrentFile);
 }
 //--------------------------------------------------
