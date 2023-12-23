@@ -78,17 +78,11 @@ void KtdAtcPropertyPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
     KT_DEBUG_FUNCTION_NAME_QT();
 
     if (isConnect) {
-        connect(ui->comboBoxRecentFolders, SIGNAL(currentIndexChanged(int)), this,
-                SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
         connect(ui->lineEditNamePrefix, SIGNAL(textChanged(const QString&)), this,
                 SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
         connect(ui->lineEditNameMiddle, SIGNAL(textChanged(const QString&)), this,
                 SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
         connect(ui->lineEditNameSpace, SIGNAL(textChanged(const QString&)), this,
-                SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
-        connect(ui->lineEditSearchStr, SIGNAL(textChanged(const QString&)), this,
-                SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
-        connect(ui->lineEditReplaceStr, SIGNAL(textChanged(const QString&)), this,
                 SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
     }
     else {
@@ -96,8 +90,6 @@ void KtdAtcPropertyPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
         disconnect(ui->lineEditNamePrefix, 0, 0, 0);     // disconnect all
         disconnect(ui->lineEditNameMiddle, 0, 0, 0);     // disconnect all
         disconnect(ui->lineEditNameSpace, 0, 0, 0);      // disconnect all
-        disconnect(ui->lineEditSearchStr, 0, 0, 0);      // disconnect all
-        disconnect(ui->lineEditReplaceStr, 0, 0, 0);     // disconnect all
     }
 }
 //----------------------------------------
@@ -135,12 +127,6 @@ int KtdAtcPropertyPanel::UpdateDialog() {
     ui->comboBoxAppendFunction->setEditText(parameter->AppendFunction);
 
     // 7, suffixList, ,NO ACTION, ,0
-
-    // 8, SearchStr, 
-    ui->lineEditSearchStr->setText( parameter->SearchStr);
-
-    // 9, ReplaceStr, 
-    ui->lineEditReplaceStr->setText( parameter->ReplaceStr);
 
     // 10, IsSingleSuffix, ,NO ACTION, CheckButton,0
 
@@ -190,12 +176,6 @@ int KtdAtcPropertyPanel::UpdateInfos() {
     parameter->AppendFunction = ui->comboBoxAppendFunction->currentText();
 
     // 7, suffixList, ,NO ACTION, ,0
-
-    // 8, SearchStr, 
-    parameter->SearchStr = ui->lineEditSearchStr->text();
-
-    // 9, ReplaceStr, 
-    parameter->ReplaceStr = ui->lineEditReplaceStr->text();
 
     // 10, IsSingleSuffix, ,NO ACTION, CheckButton,0
 

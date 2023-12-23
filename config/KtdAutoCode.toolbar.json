@@ -165,7 +165,35 @@
                 "cn.kt.doc.AutoCode.View.showSeries",
                 "cn.kt.doc.AutoCode.View.showColorBar"
             ]
+        },        
+        {
+            "iid": "cn.kt.module.KtdAutoCode.tableMenu",
+            "text": "Auto Code Table Menu",
+            "actions": [
+                "cn.kt.doc.AutoCode.table.autoUpdateID",
+                "cn.kt.doc.AutoCode.table.addRow",
+                "cn.kt.doc.AutoCode.table.deltRow",
+                "cn.kt.doc.AutoCode.table.copyRow",
+                "cn.kt.doc.AutoCode.table.pasteRow",
+                "cn.kt.doc.AutoCode.table.moveDwn",
+                "cn.kt.doc.AutoCode.table.moveUp",
+                "cn.kt.doc.AutoCode.table.updateCode",
+                "cn.kt.doc.AutoCode.table.saveFile"
+            ]
+        },
+        {
+            "iid": "cn.kt.module.KtdAutoCode.outputMenu",
+            "text": "Auto Code Output Menu",
+            "actions": [
+                "cn.kt.doc.AutoCode.output.cutAll",
+                "cn.kt.doc.AutoCode.output.copyAll",
+                "cn.kt.doc.AutoCode.output.copy",
+                "cn.kt.doc.AutoCode.output.clear",
+                "cn.kt.doc.AutoCode.output.firstClear",
+                "cn.kt.doc.AutoCode.output.modifyInFile",
+                "cn.kt.doc.AutoCode.output.outputToText"
+            ]
         }
     ],
-    "note": "This is actions for receiver document"
+    "note": "These actions for auto code"
 }

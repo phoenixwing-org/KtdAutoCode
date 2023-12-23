@@ -33,23 +33,13 @@
     <widget class="QWidget" name="widgetCenter" native="true">
      <layout class="QFormLayout" name="formLayout">
       <item row="0" column="0">
-       <widget class="QLabel" name="labelRecentFolders">
-        <property name="text">
-         <string>Folder</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="1">
-       <widget class="QComboBox" name="comboBoxRecentFolders"/>
-      </item>
-      <item row="1" column="0">
        <widget class="QLabel" name="labelNamePrefix">
         <property name="text">
          <string>Prefix</string>
         </property>
        </widget>
       </item>
-      <item row="1" column="1">
+      <item row="0" column="1">
        <widget class="QLineEdit" name="lineEditNamePrefix">
         <property name="toolTip">
          <string>this is a line edit</string>
@@ -59,14 +49,14 @@
         </property>
        </widget>
       </item>
-      <item row="2" column="0">
+      <item row="1" column="0">
        <widget class="QLabel" name="labelNameMiddle">
         <property name="text">
          <string>Middle</string>
         </property>
        </widget>
       </item>
-      <item row="2" column="1">
+      <item row="1" column="1">
        <widget class="QLineEdit" name="lineEditNameMiddle">
         <property name="toolTip">
          <string>this is a line edit</string>
@@ -76,14 +66,14 @@
         </property>
        </widget>
       </item>
-      <item row="3" column="0">
+      <item row="2" column="0">
        <widget class="QLabel" name="labelNameSpace">
         <property name="text">
          <string>Name Space</string>
         </property>
        </widget>
       </item>
-      <item row="3" column="1">
+      <item row="2" column="1">
        <widget class="QLineEdit" name="lineEditNameSpace">
         <property name="toolTip">
          <string>this is a line edit</string>
@@ -93,48 +83,14 @@
         </property>
        </widget>
       </item>
-      <item row="4" column="0">
-       <widget class="QLabel" name="labelSearchStr">
-        <property name="text">
-         <string>Search</string>
-        </property>
-       </widget>
-      </item>
-      <item row="4" column="1">
-       <widget class="QLineEdit" name="lineEditSearchStr">
-        <property name="toolTip">
-         <string>this is a line edit</string>
-        </property>
-        <property name="readOnly">
-         <bool>false</bool>
-        </property>
-       </widget>
-      </item>
-      <item row="5" column="0">
-       <widget class="QCheckBox" name="checkBoxReplaceStr">
-        <property name="text">
-         <string>Replace</string>
-        </property>
-       </widget>
-      </item>
-      <item row="5" column="1">
-       <widget class="QLineEdit" name="lineEditReplaceStr">
-        <property name="toolTip">
-         <string>this is a line edit</string>
-        </property>
-        <property name="readOnly">
-         <bool>false</bool>
-        </property>
-       </widget>
-      </item>
-      <item row="6" column="0">
+      <item row="3" column="0">
        <widget class="QLabel" name="labelDataUnit">
         <property name="text">
          <string>Append</string>
         </property>
        </widget>
       </item>
-      <item row="6" column="1">
+      <item row="3" column="1">
        <widget class="QComboBox" name="comboBoxAppendFunction">
         <item>
          <property name="text">
@@ -153,7 +109,7 @@
         </item>
        </widget>
       </item>
-      <item row="7" column="1">
+      <item row="4" column="1">
        <spacer name="verticalSpacer">
         <property name="orientation">
          <enum>Qt::Vertical</enum>
