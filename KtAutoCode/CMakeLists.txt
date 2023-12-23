@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.5)
-project(KtdAutoCode LANGUAGES CXX)
+project(KtAutoCode LANGUAGES CXX)
 message(">>============START KtdAutoCodeUI/" ${PROJECT_NAME} " ===================" )
 
 # 设置C++
