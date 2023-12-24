@@ -2,7 +2,7 @@
  * @copyright   Shanghai Kuntai Software Technology Co., Ltd. 2022
  * @license     LGPL 3.0
  * @author      Kuntai
- * @file        KtdAtcActionExtendPanel.cpp
+ * @file        KtdAtcConfigFilesPanel.cpp
  */
 
 // Qt
@@ -11,7 +11,7 @@
 #include <QVBoxLayout>
 
 // Kt
-#include "KtdAtcActionExtendPanel.h"
+#include "KtdAtcConfigFilesPanel.h"
 #include "KtwActionToolbar.h"
 #include "ui_KtdAtcConfigFilesFrame.h"
 
@@ -19,7 +19,7 @@
 #include "KtinInclude.h"
 
 //--------------------------------------------------------
-KtdAtcActionExtendPanel::KtdAtcActionExtendPanel(QWidget* parent)
+KtdAtcConfigFilesPanel::KtdAtcConfigFilesPanel(QWidget* parent)
     : KtwBasePanel(parent)
     , _layout(nullptr)
     , _labelTitle(nullptr)
@@ -29,7 +29,7 @@ KtdAtcActionExtendPanel::KtdAtcActionExtendPanel(QWidget* parent)
     , parameter(nullptr) {
 }
 //--------------------------------------------------------
-KtdAtcActionExtendPanel::~KtdAtcActionExtendPanel() {
+KtdAtcConfigFilesPanel::~KtdAtcConfigFilesPanel() {
     _layout     = nullptr;
     _labelTitle = nullptr;
 
@@ -40,7 +40,7 @@ KtdAtcActionExtendPanel::~KtdAtcActionExtendPanel() {
     KTDelete(ui);
 }
 //--------------------------------------------------------
-KtCode KtdAtcActionExtendPanel::build() {
+KtCode KtdAtcConfigFilesPanel::build() {
     if (_windowLayout) return 0; // only create once
 
     KtwBasePanel::setTitle(tr("Config Files"));
@@ -96,11 +96,11 @@ KtCode KtdAtcActionExtendPanel::build() {
     return 0;
 }
 //----------------------------------------
-void KtdAtcActionExtendPanel::initialComboCurtFolder() {
+void KtdAtcConfigFilesPanel::initialComboCurtFolder() {
     // TODO delete
 }
 //----------------------------------------
-void KtdAtcActionExtendPanel::onValueChanged() {
+void KtdAtcConfigFilesPanel::onValueChanged() {
     if (nullptr == parameter) return; // check
     this->UpdateInfos();              // get values
     this->UpdateDialog();             // refresh dialog
@@ -109,11 +109,11 @@ void KtdAtcActionExtendPanel::onValueChanged() {
     qDebug() << parameter->json(); // for debug values
 }
 //----------------------------------------
-void KtdAtcActionExtendPanel::showMessage(const QString& msg) {
+void KtdAtcConfigFilesPanel::showMessage(const QString& msg) {
     qDebug() << msg;
 }
 //-----------------------------------------------
-void KtdAtcActionExtendPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
+void KtdAtcConfigFilesPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
     KT_DEBUG_FUNCTION_NAME_QT();
 
     if (isConnect) {
@@ -125,11 +125,11 @@ void KtdAtcActionExtendPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
     }
 }
 //----------------------------------------
-void KtdAtcActionExtendPanel::setParameter(KtdAutoCodeParam_spr& smart) {
+void KtdAtcConfigFilesPanel::setParameter(KtdAutoCodeParam_spr& smart) {
     parameter = smart;
 }
 //----------------------------------------
-int KtdAtcActionExtendPanel::UpdateDialog() {
+int KtdAtcConfigFilesPanel::UpdateDialog() {
     if (nullptr == parameter) return 0;
     KT_DEBUG_FUNCTION_NAME_QT();
 
@@ -172,7 +172,7 @@ int KtdAtcActionExtendPanel::UpdateDialog() {
     return 0;
 }
 //----------------------------------------
-int KtdAtcActionExtendPanel::UpdateInfos() {
+int KtdAtcConfigFilesPanel::UpdateInfos() {
     if (nullptr == parameter) return 0;
 
     // ===========================================
@@ -192,7 +192,7 @@ int KtdAtcActionExtendPanel::UpdateInfos() {
     return 0;
 }
 //----------------------------------------
-void KtdAtcActionExtendPanel::UpdateSensitivity() {
+void KtdAtcConfigFilesPanel::UpdateSensitivity() {
     // TODO: Place your sensitivity and visibility code here.
     ui->fileListView->setVisible(parameter->fileList.size() > 0 ? true : false);
 }

@@ -20,7 +20,7 @@
 #include "KtdAutoCodeDefine.h"
 
 class QVBoxLayout;
-class KtdAtcActionExtendPanel;
+class KtdAtcConfigFilesPanel;
 class KtdAtcControlPanel;
 class KtdAtcPropertyPanel;
 
@@ -153,7 +153,7 @@ private:
 public:
     KtdAtcPropertyPanel*     _panelProperty;     // Panel Property
     KtdAtcControlPanel*      _panelControl;      // Panel Control
-    KtdAtcActionExtendPanel* _panelActionExtend; // Panel tool check
+    KtdAtcConfigFilesPanel* _panelActionExtend; // Panel tool check
 
 protected:
     QVBoxLayout* _mainExpandVLayout; // layout for primary side bar

@@ -2,12 +2,12 @@
  * @copyright   Shanghai Kuntai Software Technology Co., Ltd. 2022
  * @license     LGPL 3.0
  * @author      Kuntai
- * @file        KtdAtcActionExtendPanel.h
+ * @file        KtdAtcConfigFilesPanel.h
  * @version		V1.0
  * @brief		Ktd Panel Action Extend
  */
-#ifndef KtdAtcActionExtendPanel_H
-#define KtdAtcActionExtendPanel_H
+#ifndef KtdAtcConfigFilesPanel_H
+#define KtdAtcConfigFilesPanel_H
 
 // Ktw
 #include "KtCode.h"
@@ -29,7 +29,7 @@ class QLabel;
 /**
  * @brief Ktd Panel Action Extend
  */
-class KtdAtcActionExtendPanel : public KtwBasePanel {
+class KtdAtcConfigFilesPanel : public KtwBasePanel {
     Q_OBJECT;
 
 public:
@@ -39,8 +39,8 @@ public:
      * @param parent parent Widget
      * @param view parent view
      */
-    explicit KtdAtcActionExtendPanel(QWidget* parent);
-    virtual ~KtdAtcActionExtendPanel(); // @nodoc
+    explicit KtdAtcConfigFilesPanel(QWidget* parent);
+    virtual ~KtdAtcConfigFilesPanel(); // @nodoc
 
 signals:
     /**

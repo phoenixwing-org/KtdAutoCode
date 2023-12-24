@@ -11,7 +11,7 @@
 #include <QVBoxLayout>
 
 // Kt
-#include "KtdAtcActionExtendPanel.h"
+#include "KtdAtcConfigFilesPanel.h"
 #include "KtdAtcControlPanel.h"
 #include "KtdAtcPrimarySideBar.h"
 #include "KtdAtcPropertyPanel.h"
@@ -66,7 +66,7 @@ KtCode KtdAtcPrimarySideBar::countVisibleFrames() {
 //-------------------------------------------------------
 void KtdAtcPrimarySideBar::initActionExtendLayout(QWidget* parent, QBoxLayout* parentLayout) {
     if (_panelActionExtend) return;                           // only create once
-    _panelActionExtend = new KtdAtcActionExtendPanel(parent); // new one
+    _panelActionExtend = new KtdAtcConfigFilesPanel(parent); // new one
     _panelActionExtend->build();                              // build
 
     connect(_panelActionExtend, SIGNAL(sendAction(QString, QString)), // br

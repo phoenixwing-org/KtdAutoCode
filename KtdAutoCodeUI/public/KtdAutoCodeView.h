@@ -21,7 +21,7 @@
 #include "KtdBaseView.h"
 
 // Ktd
-#include "KtdAtcActionExtendPanel.h"
+#include "KtdAtcConfigFilesPanel.h"
 #include "KtdAutoCodeDefine.h"
 #include "KtdAutoCodeUI.h"
 
@@ -32,7 +32,7 @@ class KtdAutoCodeParam;
 class KtwOutputPanel;
 class KtdAtcControlPanel;
 class KtdAtcTablePanel;
-class KtdAtcActionExtendPanel;
+class KtdAtcConfigFilesPanel;
 class KtdAtcPropertyPanel;
 class KtdAtcPrimarySideBar;
 
@@ -235,6 +235,6 @@ private:
     KtdAtcTablePanel*        _panelTable{nullptr};        // Panel table
     KtdAtcPropertyPanel*     _panelProperty{nullptr};     // Panel Property
     KtdAtcControlPanel*      _panelControl{nullptr};      // Panel Control
-    KtdAtcActionExtendPanel* _panelActionExtend{nullptr}; // Panel tool check
+    KtdAtcConfigFilesPanel* _panelActionExtend{nullptr}; // Panel tool check
 };
 #endif

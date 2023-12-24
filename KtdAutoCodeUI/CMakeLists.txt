@@ -47,8 +47,8 @@ KtdAtcControlPanel.h
 KtdAtcControlPanel.cpp
 KtwOutputPanel.h
 KtwOutputPanel.cpp
-KtdAtcActionExtendPanel.h
-KtdAtcActionExtendPanel.cpp
+KtdAtcConfigFilesPanel.h
+KtdAtcConfigFilesPanel.cpp
 KtdAtcTablePanel.h
 KtdAtcTablePanel.cpp
 KtdAtcPropertyPanel.h
