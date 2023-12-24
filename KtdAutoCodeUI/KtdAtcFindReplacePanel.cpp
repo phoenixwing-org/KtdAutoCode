@@ -2,7 +2,7 @@
  * @copyright   Shanghai Kuntai Software Technology Co., Ltd. 2022
  * @license     LGPL 3.0
  * @author      Kuntai
- * @file        KtdAtcControlPanel.cpp
+ * @file        KtdAtcFindReplacePanel.cpp
  */
 
 // Qt
@@ -12,7 +12,7 @@
 
 // Ktd
 #include "KtdActionParam.h"
-#include "KtdAtcControlPanel.h"
+#include "KtdAtcFindReplacePanel.h"
 // ktw
 #include "KtwActionToolbar.h"
 #include "KtwToolButton.h"
@@ -23,7 +23,7 @@
 #include "KtinInclude.h"
 
 //--------------------------------------------------------
-KtdAtcControlPanel::KtdAtcControlPanel(QWidget* parent)
+KtdAtcFindReplacePanel::KtdAtcFindReplacePanel(QWidget* parent)
     : KtwBasePanel(parent)
     , _layout(nullptr)
     , _labelTitle(nullptr)
@@ -32,7 +32,7 @@ KtdAtcControlPanel::KtdAtcControlPanel(QWidget* parent)
     , parameter(nullptr) {
 }
 //--------------------------------------------------------
-KtdAtcControlPanel::~KtdAtcControlPanel() {
+KtdAtcFindReplacePanel::~KtdAtcFindReplacePanel() {
     _layout     = nullptr;
     _labelTitle = nullptr;
 
@@ -43,7 +43,7 @@ KtdAtcControlPanel::~KtdAtcControlPanel() {
     KTDelete(ui);
 }
 //--------------------------------------------------------
-KtCode KtdAtcControlPanel::build() {
+KtCode KtdAtcFindReplacePanel::build() {
     if (_windowLayout) return 0; // only create once
 
     KtwBasePanel::setTitle(tr("Search & Replace"));
@@ -68,7 +68,7 @@ KtCode KtdAtcControlPanel::build() {
     return 0;
 }
 //--------------------------------------------------------
-// KtCode KtdAtcControlPanel::build() {
+// KtCode KtdAtcFindReplacePanel::build() {
 //     if (_windowLayout) return 0; // only create once
 
 //     KtwBasePanel::setTitle(tr("Search & Replace"));
@@ -154,7 +154,7 @@ KtCode KtdAtcControlPanel::build() {
 //     return 0;
 // }
 //----------------------------------------
-void KtdAtcControlPanel::onValueChanged() {
+void KtdAtcFindReplacePanel::onValueChanged() {
     if (nullptr == parameter) return; // check
     this->UpdateInfos();              // get values
     this->UpdateDialog();             // refresh dialog
@@ -163,11 +163,11 @@ void KtdAtcControlPanel::onValueChanged() {
     qDebug() << parameter->json(); // for debug values
 }
 //----------------------------------------
-void KtdAtcControlPanel::showMessage(const QString& msg) {
+void KtdAtcFindReplacePanel::showMessage(const QString& msg) {
     qDebug() << msg;
 }
 //-----------------------------------------------
-void KtdAtcControlPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
+void KtdAtcFindReplacePanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
     KT_DEBUG_FUNCTION_NAME_QT();
 
     if (isConnect) {
@@ -194,11 +194,11 @@ void KtdAtcControlPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
     }
 }
 //----------------------------------------
-void KtdAtcControlPanel::setParameter(KtdAutoCodeParam_spr& smart) {
+void KtdAtcFindReplacePanel::setParameter(KtdAutoCodeParam_spr& smart) {
     parameter = smart;
 }
 //----------------------------------------
-int KtdAtcControlPanel::UpdateDialog() {
+int KtdAtcFindReplacePanel::UpdateDialog() {
     if (nullptr == parameter) return 0;
     KT_DEBUG_FUNCTION_NAME_QT();
     SetAcceptOnNotifyOfValueChange(false); // disconnect
@@ -234,7 +234,7 @@ int KtdAtcControlPanel::UpdateDialog() {
     return 0;
 }
 //----------------------------------------
-int KtdAtcControlPanel::UpdateInfos() {
+int KtdAtcFindReplacePanel::UpdateInfos() {
     if (nullptr == parameter) return 0;
 
     //===========================================
@@ -275,6 +275,6 @@ int KtdAtcControlPanel::UpdateInfos() {
     return 0;
 }
 //----------------------------------------
-void KtdAtcControlPanel::UpdateSensitivity() {
+void KtdAtcFindReplacePanel::UpdateSensitivity() {
     // TODO: Place your sensitivity and visibility code here.
 }

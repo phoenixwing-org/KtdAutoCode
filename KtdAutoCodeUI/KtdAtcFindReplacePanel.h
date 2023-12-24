@@ -2,12 +2,12 @@
  * @copyright   Shanghai Kuntai Software Technology Co., Ltd. 2022
  * @license     LGPL 3.0
  * @author      Kuntai
- * @file        KtdAtcControlPanel.h
+ * @file        KtdAtcFindReplacePanel.h
  * @version		V1.0
  * @brief		Ktd Panel Control
  */
-#ifndef KtdAtcControlPanel_H
-#define KtdAtcControlPanel_H
+#ifndef KtdAtcFindReplacePanel_H
+#define KtdAtcFindReplacePanel_H
 
 // Ktw
 #include "KtCode.h"
@@ -28,7 +28,7 @@ class QLabel;
 /**
  * @brief Ktd Panel Control for Auto Code
  */
-class KtdAtcControlPanel : public KtwBasePanel {
+class KtdAtcFindReplacePanel : public KtwBasePanel {
     Q_OBJECT;
 
 public:
@@ -38,8 +38,8 @@ public:
      * @param parent parent Widget
      * @param view parent view
      */
-    explicit KtdAtcControlPanel(QWidget* parent);
-    virtual ~KtdAtcControlPanel(); // @nodoc
+    explicit KtdAtcFindReplacePanel(QWidget* parent);
+    virtual ~KtdAtcFindReplacePanel(); // @nodoc
 
 signals:
     /**

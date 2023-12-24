@@ -21,7 +21,7 @@
 
 class QVBoxLayout;
 class KtdAtcConfigFilesPanel;
-class KtdAtcControlPanel;
+class KtdAtcFindReplacePanel;
 class KtdAtcPropertyPanel;
 
 /**
@@ -152,7 +152,7 @@ private:
 
 public:
     KtdAtcPropertyPanel*     _panelProperty;     // Panel Property
-    KtdAtcControlPanel*      _panelControl;      // Panel Control
+    KtdAtcFindReplacePanel*      _findReplaceControl;      // Panel Control
     KtdAtcConfigFilesPanel* _panelActionExtend; // Panel tool check
 
 protected:

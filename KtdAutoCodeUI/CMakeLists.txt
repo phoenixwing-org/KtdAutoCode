@@ -43,8 +43,8 @@ KtdAutoCodePlugin.h
 KtdAutoCodePlugin.cpp 
 KtwActivityBar.h
 KtwActivityBar.cpp 
-KtdAtcControlPanel.h
-KtdAtcControlPanel.cpp
+KtdAtcFindReplacePanel.h
+KtdAtcFindReplacePanel.cpp
 KtwOutputPanel.h
 KtwOutputPanel.cpp
 KtdAtcConfigFilesPanel.h

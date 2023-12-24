@@ -30,7 +30,7 @@ class QResizeEvent;
 class KtwActivityBar;
 class KtdAutoCodeParam;
 class KtwOutputPanel;
-class KtdAtcControlPanel;
+class KtdAtcFindReplacePanel;
 class KtdAtcTablePanel;
 class KtdAtcConfigFilesPanel;
 class KtdAtcPropertyPanel;
@@ -234,7 +234,7 @@ private:
     KtwOutputPanel*          _panelOutput{nullptr};       // Panel law check
     KtdAtcTablePanel*        _panelTable{nullptr};        // Panel table
     KtdAtcPropertyPanel*     _panelProperty{nullptr};     // Panel Property
-    KtdAtcControlPanel*      _panelControl{nullptr};      // Panel Control
+    KtdAtcFindReplacePanel*      _findReplaceControl{nullptr};      // Panel Control
     KtdAtcConfigFilesPanel* _panelActionExtend{nullptr}; // Panel tool check
 };
 #endif
