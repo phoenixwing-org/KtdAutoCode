@@ -14,7 +14,7 @@
 #include "KtdAtcConfigFilesPanel.h"
 #include "KtdAtcFindReplacePanel.h"
 #include "KtdAtcPrimarySideBar.h"
-#include "KtdAtcPropertyPanel.h"
+#include "KtdAtcCodePropertyPanel.h"
 #include "KtwActionToolbar.h"
 
 // inside
@@ -88,7 +88,7 @@ void KtdAtcPrimarySideBar::initControlLayout(QWidget* parent, QBoxLayout* parent
 //-------------------------------------------------------
 void KtdAtcPrimarySideBar::initPropertyLayout(QWidget* parent, QBoxLayout* parentLayout) {
     if (_panelProperty) return;                       // only create once
-    _panelProperty = new KtdAtcPropertyPanel(parent); // new one
+    _panelProperty = new KtdAtcCodePropertyPanel(parent); // new one
 
     _panelProperty->build();                 // build
     parentLayout->addWidget(_panelProperty); // add to parent layout

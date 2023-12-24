@@ -33,7 +33,7 @@ class KtwOutputPanel;
 class KtdAtcFindReplacePanel;
 class KtdAtcTablePanel;
 class KtdAtcConfigFilesPanel;
-class KtdAtcPropertyPanel;
+class KtdAtcCodePropertyPanel;
 class KtdAtcPrimarySideBar;
 
 /**
@@ -233,7 +233,7 @@ private:
     KtdAtcPrimarySideBar*    _primarySideBar{nullptr};    // main expand frame
     KtwOutputPanel*          _panelOutput{nullptr};       // Panel law check
     KtdAtcTablePanel*        _panelTable{nullptr};        // Panel table
-    KtdAtcPropertyPanel*     _panelProperty{nullptr};     // Panel Property
+    KtdAtcCodePropertyPanel*     _panelProperty{nullptr};     // Panel Property
     KtdAtcFindReplacePanel*      _findReplaceControl{nullptr};      // Panel Control
     KtdAtcConfigFilesPanel* _panelActionExtend{nullptr}; // Panel tool check
 };

@@ -2,12 +2,12 @@
  * @copyright   Shanghai Kuntai Software Technology Co., Ltd. 2022
  * @license     LGPL 3.0
  * @author      Kuntai
- * @file        KtdAtcPropertyPanel.h
+ * @file        KtdAtcCodePropertyPanel.h
  * @version		V1.0
  * @brief		Ktd Panel Property
  */
-#ifndef KtdAtcPropertyPanel_H
-#define KtdAtcPropertyPanel_H
+#ifndef KtdAtcCodePropertyPanel_H
+#define KtdAtcCodePropertyPanel_H
 
 // Ktw
 #include "KtCode.h"
@@ -19,7 +19,7 @@
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
-class KtdAtcPropertyFrame;
+class KtdAtcCodePropertyFrame;
 }
 QT_END_NAMESPACE
 
@@ -29,7 +29,7 @@ class QLabel;
 /**
  * @brief Ktd Panel Property
  */
-class KtdAtcPropertyPanel : public KtwBasePanel {
+class KtdAtcCodePropertyPanel : public KtwBasePanel {
     Q_OBJECT;
     friend class KtdAutoCodeView;
 
@@ -40,8 +40,8 @@ public:
      * @param parent parent Widget
      * @param view parent view
      */
-    explicit KtdAtcPropertyPanel(QWidget* parent);
-    virtual ~KtdAtcPropertyPanel(); // @nodoc
+    explicit KtdAtcCodePropertyPanel(QWidget* parent);
+    virtual ~KtdAtcCodePropertyPanel(); // @nodoc
 
 signals:
     /**
@@ -105,7 +105,7 @@ public slots:
 
 private:
     KtdAutoCodeParam_spr     parameter;   // Param
-    Ui::KtdAtcPropertyFrame* ui;          // inside ui
+    Ui::KtdAtcCodePropertyFrame* ui;          // inside ui
     QString                  _title1;     // panel title string
     QVBoxLayout*             _layout;     // layout for window
     QLabel*                  _labelTitle; // title for panel

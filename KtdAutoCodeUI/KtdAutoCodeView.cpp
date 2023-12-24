@@ -23,7 +23,7 @@
 
 // Ktd
 #include "KtdAtcPrimarySideBar.h"
-#include "KtdAtcPropertyPanel.h"
+#include "KtdAtcCodePropertyPanel.h"
 #include "KtdAtcTablePanel.h"
 #include "KtdAutoCodeView.h"
 #include "KtwActionToolbar.h"

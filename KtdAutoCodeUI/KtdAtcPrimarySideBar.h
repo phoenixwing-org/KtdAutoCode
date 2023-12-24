@@ -22,7 +22,7 @@
 class QVBoxLayout;
 class KtdAtcConfigFilesPanel;
 class KtdAtcFindReplacePanel;
-class KtdAtcPropertyPanel;
+class KtdAtcCodePropertyPanel;
 
 /**
  * @brief Ktd Panel Action Extend
@@ -151,7 +151,7 @@ private:
     void initPropertyLayout(QWidget* parent, QBoxLayout* layout);
 
 public:
-    KtdAtcPropertyPanel*     _panelProperty;     // Panel Property
+    KtdAtcCodePropertyPanel*     _panelProperty;     // Panel Property
     KtdAtcFindReplacePanel*      _findReplaceControl;      // Panel Control
     KtdAtcConfigFilesPanel* _panelActionExtend; // Panel tool check
 

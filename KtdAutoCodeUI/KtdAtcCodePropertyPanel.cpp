@@ -2,30 +2,30 @@
  * @copyright   Shanghai Kuntai Software Technology Co., Ltd. 2022
  * @license     LGPL 3.0
  * @author      Kuntai
- * @file        KtdAtcPropertyPanel.cpp
+ * @file        KtdAtcCodePropertyPanel.cpp
  */
 
 // Qt
 
 // Kt
-#include "KtdAtcPropertyPanel.h"
+#include "KtdAtcCodePropertyPanel.h"
 #include "KtdActionParam.h"
-#include "ui_KtdAtcPropertyFrame.h"
+#include "ui_KtdAtcCodePropertyFrame.h"
 
 // inside
 #include "KtinInclude.h"
 
 //--------------------------------------------------------
-KtdAtcPropertyPanel::KtdAtcPropertyPanel(QWidget* parent)
+KtdAtcCodePropertyPanel::KtdAtcCodePropertyPanel(QWidget* parent)
     : KtwBasePanel(parent)
     , _layout(nullptr)
     , _labelTitle(nullptr)
     , _title1()
-    , ui(new Ui::KtdAtcPropertyFrame)
+    , ui(new Ui::KtdAtcCodePropertyFrame)
     , parameter(nullptr) {
 }
 //--------------------------------------------------------
-KtdAtcPropertyPanel::~KtdAtcPropertyPanel() {
+KtdAtcCodePropertyPanel::~KtdAtcCodePropertyPanel() {
     // not release, let Qt to release
     _layout     = nullptr;
     _labelTitle = nullptr;
@@ -37,7 +37,7 @@ KtdAtcPropertyPanel::~KtdAtcPropertyPanel() {
     KTDelete(ui);
 }
 //--------------------------------------------------------
-KtCode KtdAtcPropertyPanel::build() {
+KtCode KtdAtcCodePropertyPanel::build() {
     if (_windowLayout) return 0; // only create once
 
     KtwBasePanel::setTitle(tr("Code Property"));
@@ -57,11 +57,11 @@ KtCode KtdAtcPropertyPanel::build() {
     return 0;
 }
 //----------------------------------------
-void KtdAtcPropertyPanel::initialComboImgColorCount() {
+void KtdAtcCodePropertyPanel::initialComboImgColorCount() {
     // TODO delete
 }
 //----------------------------------------
-void KtdAtcPropertyPanel::onValueChanged() {
+void KtdAtcCodePropertyPanel::onValueChanged() {
     if (nullptr == parameter) return; // check
     this->UpdateInfos();              // get values
     this->UpdateDialog();             // refresh dialog
@@ -70,11 +70,11 @@ void KtdAtcPropertyPanel::onValueChanged() {
     qDebug() << parameter->json(); // for debug values
 }
 //----------------------------------------
-void KtdAtcPropertyPanel::showMessage(const QString& msg) {
+void KtdAtcCodePropertyPanel::showMessage(const QString& msg) {
     qDebug() << msg;
 }
 //-----------------------------------------------
-void KtdAtcPropertyPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
+void KtdAtcCodePropertyPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
     KT_DEBUG_FUNCTION_NAME_QT();
 
     if (isConnect) {
@@ -93,11 +93,11 @@ void KtdAtcPropertyPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
     }
 }
 //----------------------------------------
-void KtdAtcPropertyPanel::setParameter(KtdAutoCodeParam_spr& smart) {
+void KtdAtcCodePropertyPanel::setParameter(KtdAutoCodeParam_spr& smart) {
     parameter = smart;
 }
 //----------------------------------------
-int KtdAtcPropertyPanel::UpdateDialog() {
+int KtdAtcCodePropertyPanel::UpdateDialog() {
     if (nullptr == parameter) return 0;
     KT_DEBUG_FUNCTION_NAME_QT();
     SetAcceptOnNotifyOfValueChange(false); // disconnect
@@ -160,7 +160,7 @@ int KtdAtcPropertyPanel::UpdateDialog() {
     return 0;
 }
 //----------------------------------------
-int KtdAtcPropertyPanel::UpdateInfos() {
+int KtdAtcCodePropertyPanel::UpdateInfos() {
     if (nullptr == parameter) return 0;
 
     //===========================================
@@ -219,6 +219,6 @@ int KtdAtcPropertyPanel::UpdateInfos() {
     return 0;
 }
 //----------------------------------------
-void KtdAtcPropertyPanel::UpdateSensitivity() {
+void KtdAtcCodePropertyPanel::UpdateSensitivity() {
     // TODO: Place your sensitivity and visibility code here.
 }

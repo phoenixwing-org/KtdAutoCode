@@ -51,8 +51,8 @@ KtdAtcConfigFilesPanel.h
 KtdAtcConfigFilesPanel.cpp
 KtdAtcTablePanel.h
 KtdAtcTablePanel.cpp
-KtdAtcPropertyPanel.h
-KtdAtcPropertyPanel.cpp
+KtdAtcCodePropertyPanel.h
+KtdAtcCodePropertyPanel.cpp
 KtdAtcPrimarySideBar.h
 KtdAtcPrimarySideBar.cpp
 
