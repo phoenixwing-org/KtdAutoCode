@@ -33,7 +33,7 @@ KtCode KtwOutputPanel::build() {
     KtwBasePanel::setMinimumHeight(150);
     KtwBasePanel::setBaseSize(600, 300);
     KtwBasePanel::setIcon("cn.kt.doc.AutoCode.OutputPanel.svg"); // icon
-    KtCode code = KtwBasePanel::build();                   // build
+    KtCode code = KtwBasePanel::build();                         // build
 
     // 主框架
     QFrame* center = new QFrame(this);

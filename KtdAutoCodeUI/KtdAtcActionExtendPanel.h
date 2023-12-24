@@ -17,7 +17,6 @@
 #include "KtdAutoCodeDefine.h"
 #include "KtdAutoCodeParam.h"
 
-
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class KtdAtcConfigFilesFrame;
@@ -42,7 +41,6 @@ public:
      */
     explicit KtdAtcActionExtendPanel(QWidget* parent);
     virtual ~KtdAtcActionExtendPanel(); // @nodoc
-
 
 signals:
     /**
@@ -105,11 +103,11 @@ public slots:
     void onValueChanged();
 
 private:
-    KtdAutoCodeParam_spr     parameter;   // Param
+    KtdAutoCodeParam_spr        parameter;   // Param
     Ui::KtdAtcConfigFilesFrame* ui;          // inside ui
-    QLabel*      _labelTitle; // title for panel
-    QVBoxLayout* _layout;     // layout for window
-    QString      _title1;     // panel title string
+    QLabel*                     _labelTitle; // title for panel
+    QVBoxLayout*                _layout;     // layout for window
+    QString                     _title1;     // panel title string
 };
 
 #endif

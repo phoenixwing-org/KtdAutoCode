@@ -6,9 +6,9 @@
  */
 
 // Qt
-#include <QVBoxLayout>
 #include <QListView>
 #include <QStandardItem>
+#include <QVBoxLayout>
 
 // Kt
 #include "KtdAtcActionExtendPanel.h"
@@ -26,7 +26,7 @@ KtdAtcActionExtendPanel::KtdAtcActionExtendPanel(QWidget* parent)
     , _title1()
     // , _mainLayout(nullptr)
     , ui(new Ui::KtdAtcConfigFilesFrame)
-    , parameter(nullptr){
+    , parameter(nullptr) {
 }
 //--------------------------------------------------------
 KtdAtcActionExtendPanel::~KtdAtcActionExtendPanel() {
@@ -55,7 +55,7 @@ KtCode KtdAtcActionExtendPanel::build() {
     ui->setupUi(center);                 // initial ui
 
     ui->fileListView->setVisible(false);
-    ui->fileListView->setContentsMargins(10,10,10,10);
+    ui->fileListView->setContentsMargins(10, 10, 10, 10);
     UpdateDialog(); // Update dialog
 
     // // 主框架 代码创建
@@ -65,7 +65,7 @@ KtCode KtdAtcActionExtendPanel::build() {
     // center->setStyleSheet("background-color:#00BAAD;border:none");
 
     // _mainLayout = new QVerticalLayout(center);
-    // mainLayout->setSpacing(0);  
+    // mainLayout->setSpacing(0);
     // mainLayout->setContentsMargins(0, 0, 0, 0);
 
     // //folderLayout
@@ -79,18 +79,18 @@ KtCode KtdAtcActionExtendPanel::build() {
     // QLabel* folderLabel = new QLabel(folderLayout);
     // folderLabel->setStyleSheet("border:none;background-color:#00BAAD;");
     // folderLabel->setText("folder");
-    // folderLabel->setMinimumHeight(30);  
+    // folderLabel->setMinimumHeight(30);
     // folderLabel->setAlignment(Qt::AlignCenter);
     // folderLayout->addWidget(folderLabel);
 
     // QLineEdit folderEdit = new QLineEdit(folderLayout);
     // folEdit->setPlaceholderText("请输入文件夹路径");
     // folderEdit->setStyleSheet("border:none;background-color:#00BAAD;");
-    // folderEdit->setMinimumHeight(30); 
+    // folderEdit->setMinimumHeight(30);
     // folderEdit->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     // folderEdit->setAlignment(Qt::AlignCenter);
     // folderLayout->addWidget(folderEdit);
-    // folderLayout->setSpacing(0);    
+    // folderLayout->setSpacing(0);
     // folderLayout->setContentsMargins(0, 0, 0, 0);
 
     return 0;
@@ -147,28 +147,25 @@ int KtdAtcActionExtendPanel::UpdateDialog() {
     //=User code here:==========================================
     // update  param  to ui
 
-    //update recent folder
+    // update recent folder
     ui->comboBoxRecentFolders->clear();
-    for (QString item:parameter->RecentFolders)
-    {
-       ui->comboBoxRecentFolders->addItem(item);
+    for (QString item : parameter->RecentFolders) {
+        ui->comboBoxRecentFolders->addItem(item);
     }
 
-    const QStringList&  fileList = parameter->fileList;
+    const QStringList& fileList = parameter->fileList;
     if (fileList.isEmpty()) return 0;
 
-    //创建一个QStandardItemModel实例 
-    QStandardItemModel model(0, 1);//row,column, 
+    // 创建一个QStandardItemModel实例
+    QStandardItemModel model(0, 1); // row,column,
     ui->fileListView->setModel(&model);
     ui->fileListView->setWindowTitle("File List");
-    //prepare model
-    for (const QString filePath:fileList)
-    {
-        QString fileName = filePath.right(filePath.length() - filePath.lastIndexOf("/") - 1); 
+    // prepare model
+    for (const QString filePath : fileList) {
+        QString fileName = filePath.right(filePath.length() - filePath.lastIndexOf("/") - 1);
         model.appendRow(new QStandardItem(fileName));
     }
-    ui->fileListView->show();//刷新列表parameter
-
+    ui->fileListView->show(); // 刷新列表parameter
 
     UpdateSensitivity();
 
@@ -189,7 +186,7 @@ int KtdAtcActionExtendPanel::UpdateInfos() {
     // clang-format on
     // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE INFORS
 
-    // update ui to param  
+    // update ui to param
     // parameter->SearchStr = ui->lineEditSearchStr->text();
 
     return 0;
@@ -197,6 +194,5 @@ int KtdAtcActionExtendPanel::UpdateInfos() {
 //----------------------------------------
 void KtdAtcActionExtendPanel::UpdateSensitivity() {
     // TODO: Place your sensitivity and visibility code here.
-     ui->fileListView->setVisible(parameter->fileList.size() > 0?true:false);
+    ui->fileListView->setVisible(parameter->fileList.size() > 0 ? true : false);
 }
-

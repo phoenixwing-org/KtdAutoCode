@@ -18,6 +18,14 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
+if(WIN32)
+#源字符集指的是cpp文件中字符串的编码方式
+add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/source-charset:utf-8>")
+
+#执行字符集指的是exe文件中字符串的编码方式
+add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/execution-charset:gbk>")
+ 
+endif()
 
 # main variable
 set(KT_ROOT_CORE $ENV{KT_ROOT}/kt/core)

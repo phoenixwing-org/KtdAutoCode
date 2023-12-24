@@ -11,9 +11,9 @@
 #define KtdAutoCodeFactory_H
 
 // Kt
-#include "KtdBaseFactory.h"
 #include "KtdAutoCodeUI.h"
 #include "KtdAutoCodeView.h"
+#include "KtdBaseFactory.h"
 
 /**
  * @brief Class KtdAutoCodeFactory

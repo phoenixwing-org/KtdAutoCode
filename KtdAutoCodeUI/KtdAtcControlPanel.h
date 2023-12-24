@@ -62,7 +62,6 @@ public:
      */
     virtual KtCode build() override;
 
-
     /**
      * @brief Set Accept On Notify Of Value Change
      * @param[in] isConnect is Connect or not
@@ -97,12 +96,12 @@ public slots:
     /** @brief Update parameter and send out value changed signal */
     void onValueChanged();
 
-protected:    
-    KtdAutoCodeParam_spr     parameter;   // Param
+protected:
+    KtdAutoCodeParam_spr          parameter;   // Param
     Ui::KtdAtcSearchReplaceFrame* ui;          // inside ui
-    QLabel*      _labelTitle; // title for panel
-    QVBoxLayout* _layout;     // layout for window
-    QString      _title1;     // panel title string
+    QLabel*                       _labelTitle; // title for panel
+    QVBoxLayout*                  _layout;     // layout for window
+    QString                       _title1;     // panel title string
 };
 
 #endif

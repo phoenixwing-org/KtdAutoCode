@@ -8,10 +8,9 @@
 #include <QCoreApplication>
 #include <QDebug>
 #include <QDir>
-#include <QFileDialog>
 #include <QFile>
+#include <QFileDialog>
 #include <QFileInfo>
-
 
 // Kt
 #include "KtdAutoCodeCmd.h"
@@ -180,57 +179,57 @@ int KtdAutoCodeCmd::onLoadConfig() {
     return 0;
 }
 //------------------------------------------------------------------
-QList<QString> KtdAutoCodeCmd::getFileList(const QString& folder_path, const QStringList& file_extensions) {
-  QList<QString> file_list;
-  QDir dir(folder_path);
-  if (!dir.exists()) {
-      return file_list;
-  }
+QList<QString> KtdAutoCodeCmd::getFileList(const QString&     folder_path,
+                                           const QStringList& file_extensions) {
+    QList<QString> file_list;
+    QDir           dir(folder_path);
+    if (!dir.exists()) {
+        return file_list;
+    }
 
-  for (const QString& extension : file_extensions) {
-    //当前目录的文件列表
-    QStringList file_name_list = dir.entryList(QStringList{extension}, QDir::Files, QDir::Name);
-    if (file_name_list.size() > 0) {       
-        for (const QString& fileName : file_name_list) {
-            file_list += dir.path() + QDir::separator() +fileName;
+    for (const QString& extension : file_extensions) {
+        // 当前目录的文件列表
+        QStringList file_name_list = dir.entryList(QStringList{extension}, QDir::Files, QDir::Name);
+        if (file_name_list.size() > 0) {
+            for (const QString& fileName : file_name_list) {
+                file_list += dir.path() + QDir::separator() + fileName;
+            }
         }
-
-      } 
- 
-  }
-  return file_list;
+    }
+    return file_list;
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onOpen() {
     KT_DEBUG_FUNCTION_NAME_QT();
 
+    // user current folder
     QString folderPath = parameter->CurrentFolder;
     int     code       = 0;
 
     //    check path
-    //  if (!folderPath.isEmpty()) {
-    //      QDir dir(folderPath);
-    //      if (!dir.exists()) folderPath = "";
-    //  }
+    if (!folderPath.isEmpty()) {
+        folderPath = QDir::homePath();
+    }
 
     // get user select file path
-    QString folderPath = QFileDialog::getExistingDirectory(
-        dialog, tr("Open Folder"), QDir::homePath(), QFileDialog::ShowDirsOnly | QFileDialog::DontResolveSymlinks); 
+    folderPath = QFileDialog::getExistingDirectory(dialog, tr("Open Folder"), folderPath,
+                                                   QFileDialog::ShowDirsOnly |
+                                                       QFileDialog::DontResolveSymlinks);
 
-    QStringList fileExtensions = {"*.csv", "*.json"};
-    QList<QString> fileList = getFileList(folderPath, fileExtensions);
-    
-    //更新到UI的文件列表中
+    QStringList    fileExtensions = {"*.csv", "*.json"};
+    QList<QString> fileList       = getFileList(folderPath, fileExtensions);
+
+    // 更新到UI的文件列表中
     if (!fileList.isEmpty()) {
         parameter->fileList = fileList;
-        QString folderPath = fileList[0].left(fileList[0].lastIndexOf("/")); 
+        QString folderPath  = fileList[ 0 ].left(fileList[ 0 ].lastIndexOf("/"));
         parameter->RecentFolders.append(folderPath);
         dialog->UpdateDialog();
-        
-        //默认加载第一个
-        code  = onLoadModelFile(fileList[0]);
+
+        // 默认加载第一个
+        code = onLoadModelFile(fileList[ 0 ]);
     }
-    //for test
+    // for test
     for (const QString& fileName : fileList) {
         qDebug() << "文件: " << fileName;
     }

@@ -21,9 +21,9 @@
 #include "KtdBaseView.h"
 
 // Ktd
+#include "KtdAtcActionExtendPanel.h"
 #include "KtdAutoCodeDefine.h"
 #include "KtdAutoCodeUI.h"
-#include "KtdAtcActionExtendPanel.h"
 
 class QWidget;
 class QResizeEvent;
@@ -142,8 +142,8 @@ public:
 
     /**
      * @brief update Config File Panel
-     * 
-     * @return KtCode 
+     *
+     * @return KtCode
      */
     KtCode updateConfigFilePanel();
 

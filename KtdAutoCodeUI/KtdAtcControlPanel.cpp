@@ -7,13 +7,13 @@
 
 // Qt
 #include <QLabel>
-#include <QVBoxLayout>
 #include <QPushButton>
+#include <QVBoxLayout>
 
 // Ktd
 #include "KtdActionParam.h"
 #include "KtdAtcControlPanel.h"
-//ktw
+// ktw
 #include "KtwActionToolbar.h"
 #include "KtwToolButton.h"
 
@@ -29,14 +29,14 @@ KtdAtcControlPanel::KtdAtcControlPanel(QWidget* parent)
     , _labelTitle(nullptr)
     , _title1()
     , ui(new Ui::KtdAtcSearchReplaceFrame)
-    , parameter(nullptr)  {
+    , parameter(nullptr) {
 }
 //--------------------------------------------------------
 KtdAtcControlPanel::~KtdAtcControlPanel() {
     _layout     = nullptr;
     _labelTitle = nullptr;
 
-        // not use
+    // not use
     parameter = nullptr; // not use
 
     // release
@@ -52,9 +52,9 @@ KtCode KtdAtcControlPanel::build() {
     KtwBasePanel::setIcon("ktd-receiver-toolbar-control.svg"); // icon
     KtCode code = KtwBasePanel::build();                       // build
 
-    //add apply button
-    // QPushButton* btn = new QPushButton(tr("Apply"));
-    // btn->setFixedSize(80, 45);
+    // add apply button
+    //  QPushButton* btn = new QPushButton(tr("Apply"));
+    //  btn->setFixedSize(80, 45);
 
     // add layout
     // KtwBasePanel::addWidget(btn,0);
@@ -171,26 +171,26 @@ void KtdAtcControlPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
     KT_DEBUG_FUNCTION_NAME_QT();
 
     if (isConnect) {
-    //     connect(ui->comboBoxRecentFolders, SIGNAL(currentIndexChanged(int)), this,
-    //             SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
-    //     connect(ui->lineEditNamePrefix, SIGNAL(textChanged(const QString&)), this,
-    //             SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
-    //     connect(ui->lineEditNameMiddle, SIGNAL(textChanged(const QString&)), this,
-    //             SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
-    //     connect(ui->lineEditNameSpace, SIGNAL(textChanged(const QString&)), this,
-    //             SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
-    //     connect(ui->lineEditSearchStr, SIGNAL(textChanged(const QString&)), this,
-    //             SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
-    //     connect(ui->lineEditReplaceStr, SIGNAL(textChanged(const QString&)), this,
-    //             SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
+        //     connect(ui->comboBoxRecentFolders, SIGNAL(currentIndexChanged(int)), this,
+        //             SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
+        //     connect(ui->lineEditNamePrefix, SIGNAL(textChanged(const QString&)), this,
+        //             SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
+        //     connect(ui->lineEditNameMiddle, SIGNAL(textChanged(const QString&)), this,
+        //             SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
+        //     connect(ui->lineEditNameSpace, SIGNAL(textChanged(const QString&)), this,
+        //             SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
+        //     connect(ui->lineEditSearchStr, SIGNAL(textChanged(const QString&)), this,
+        //             SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
+        //     connect(ui->lineEditReplaceStr, SIGNAL(textChanged(const QString&)), this,
+        //             SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
     }
     else {
-    //     disconnect(ui->comboBoxAppendFunction, 0, 0, 0); // disconnect all
-    //     disconnect(ui->lineEditNamePrefix, 0, 0, 0);     // disconnect all
-    //     disconnect(ui->lineEditNameMiddle, 0, 0, 0);     // disconnect all
-    //     disconnect(ui->lineEditNameSpace, 0, 0, 0);      // disconnect all
-    //     disconnect(ui->lineEditSearchStr, 0, 0, 0);      // disconnect all
-    //     disconnect(ui->lineEditReplaceStr, 0, 0, 0);     // disconnect all
+        //     disconnect(ui->comboBoxAppendFunction, 0, 0, 0); // disconnect all
+        //     disconnect(ui->lineEditNamePrefix, 0, 0, 0);     // disconnect all
+        //     disconnect(ui->lineEditNameMiddle, 0, 0, 0);     // disconnect all
+        //     disconnect(ui->lineEditNameSpace, 0, 0, 0);      // disconnect all
+        //     disconnect(ui->lineEditSearchStr, 0, 0, 0);      // disconnect all
+        //     disconnect(ui->lineEditReplaceStr, 0, 0, 0);     // disconnect all
     }
 }
 //----------------------------------------
@@ -214,21 +214,21 @@ int KtdAtcControlPanel::UpdateDialog() {
     // // clang-format on
     // // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE DIALOG
 
-    // 8, SearchStr, 
-    ui->lineEditSearchStr->setText( parameter->SearchStr);
+    // 8, SearchStr,
+    ui->lineEditSearchStr->setText(parameter->SearchStr);
 
-    // 9, ReplaceStr, 
-    ui->lineEditReplaceStr->setText( parameter->ReplaceStr);
+    // 9, ReplaceStr,
+    ui->lineEditReplaceStr->setText(parameter->ReplaceStr);
 
-    // 11, ControlReplace, 
-    ui->checkBoxControlReplace0->setChecked( parameter->ControlReplace & (1<<0));
-    ui->checkBoxControlReplace1->setChecked( parameter->ControlReplace & (1<<1));
-    ui->checkBoxControlReplace2->setChecked( parameter->ControlReplace & (1<<2));
-    ui->checkBoxControlReplace3->setChecked( parameter->ControlReplace & (1<<3));
+    // 11, ControlReplace,
+    ui->checkBoxControlReplace0->setChecked(parameter->ControlReplace & (1 << 0));
+    ui->checkBoxControlReplace1->setChecked(parameter->ControlReplace & (1 << 1));
+    ui->checkBoxControlReplace2->setChecked(parameter->ControlReplace & (1 << 2));
+    ui->checkBoxControlReplace3->setChecked(parameter->ControlReplace & (1 << 3));
 
     SetAcceptOnNotifyOfValueChange(true); // connect
-    
-    //=User code here:==========================================    
+
+    //=User code here:==========================================
     UpdateSensitivity();
 
     return 0;
@@ -249,20 +249,28 @@ int KtdAtcControlPanel::UpdateInfos() {
     // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE INFORS
 
     //=User code here:==========================================
-    // 8, SearchStr, 
+    // 8, SearchStr,
     parameter->SearchStr = ui->lineEditSearchStr->text();
 
-    // 9, ReplaceStr, 
+    // 9, ReplaceStr,
     parameter->ReplaceStr = ui->lineEditReplaceStr->text();
 
     // 10, IsSingleSuffix, ,NO ACTION, QCheckBox,0
 
-    // 11, ControlReplace, 
-    parameter->ControlReplace=0;
-    if (ui->checkBoxControlReplace0->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<0); }
-    if (ui->checkBoxControlReplace1->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<1); }
-    if (ui->checkBoxControlReplace2->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<2); }
-    if (ui->checkBoxControlReplace3->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<3); }
+    // 11, ControlReplace,
+    parameter->ControlReplace = 0;
+    if (ui->checkBoxControlReplace0->isChecked()) {
+        parameter->ControlReplace = parameter->ControlReplace | (1 << 0);
+    }
+    if (ui->checkBoxControlReplace1->isChecked()) {
+        parameter->ControlReplace = parameter->ControlReplace | (1 << 1);
+    }
+    if (ui->checkBoxControlReplace2->isChecked()) {
+        parameter->ControlReplace = parameter->ControlReplace | (1 << 2);
+    }
+    if (ui->checkBoxControlReplace3->isChecked()) {
+        parameter->ControlReplace = parameter->ControlReplace | (1 << 3);
+    }
 
     return 0;
 }

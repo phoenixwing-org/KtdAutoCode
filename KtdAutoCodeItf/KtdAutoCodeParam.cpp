@@ -48,8 +48,8 @@ KtdAutoCodeParam::KtdAutoCodeParam(QObject* parent)
     , RecentFolders() // 100
     , fileList() // 101
 
-// clang-format on
-// END KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM CONSTRUCTOR
+    // clang-format on
+    // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM CONSTRUCTOR
     , QObject(parent) {
     // url for debug
     spModelMain = std::make_shared<KtdAutoCodeTableModel>();
