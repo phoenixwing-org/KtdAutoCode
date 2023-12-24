@@ -17,7 +17,7 @@
 #include "KtwActionToolbar.h"
 #include "KtwToolButton.h"
 
-#include "ui_KtdAtcSearchReplaceFrame.h"
+#include "ui_KtdAtcFindReplaceFrame.h"
 
 // inside
 #include "KtinInclude.h"
@@ -28,7 +28,7 @@ KtdAtcFindReplacePanel::KtdAtcFindReplacePanel(QWidget* parent)
     , _layout(nullptr)
     , _labelTitle(nullptr)
     , _title1()
-    , ui(new Ui::KtdAtcSearchReplaceFrame)
+    , ui(new Ui::KtdAtcFindReplaceFrame)
     , parameter(nullptr) {
 }
 //--------------------------------------------------------

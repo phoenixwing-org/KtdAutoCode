@@ -18,7 +18,7 @@
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
-class KtdAtcSearchReplaceFrame;
+class KtdAtcFindReplaceFrame;
 }
 QT_END_NAMESPACE
 
@@ -98,7 +98,7 @@ public slots:
 
 protected:
     KtdAutoCodeParam_spr          parameter;   // Param
-    Ui::KtdAtcSearchReplaceFrame* ui;          // inside ui
+    Ui::KtdAtcFindReplaceFrame* ui;          // inside ui
     QLabel*                       _labelTitle; // title for panel
     QVBoxLayout*                  _layout;     // layout for window
     QString                       _title1;     // panel title string
