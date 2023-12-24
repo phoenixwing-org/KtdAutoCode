@@ -153,7 +153,7 @@ private:
 public:
     KtdAtcCodePropertyPanel*     _panelProperty;     // Panel Property
     KtdAtcFindReplacePanel*      _findReplaceControl;      // Panel Control
-    KtdAtcConfigFilesPanel* _panelActionExtend; // Panel tool check
+    KtdAtcConfigFilesPanel* _panelConfigFiles; // Panel tool check
 
 protected:
     QVBoxLayout* _mainExpandVLayout; // layout for primary side bar

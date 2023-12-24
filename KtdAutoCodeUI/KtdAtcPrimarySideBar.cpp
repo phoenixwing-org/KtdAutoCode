@@ -24,14 +24,14 @@
 KtdAtcPrimarySideBar::KtdAtcPrimarySideBar(QWidget* parent)
     : QFrame(parent)
     , _mainExpandVLayout(nullptr)
-    , _panelActionExtend(nullptr)
+    , _panelConfigFiles(nullptr)
     , _findReplaceControl(nullptr)
     , _panelProperty(nullptr) {
 }
 //--------------------------------------------------------
 KtdAtcPrimarySideBar::~KtdAtcPrimarySideBar() {
     _mainExpandVLayout = nullptr;
-    _panelActionExtend = nullptr;
+    _panelConfigFiles = nullptr;
     _findReplaceControl      = nullptr;
     _panelProperty     = nullptr;
 }
@@ -65,14 +65,14 @@ KtCode KtdAtcPrimarySideBar::countVisibleFrames() {
 }
 //-------------------------------------------------------
 void KtdAtcPrimarySideBar::initActionExtendLayout(QWidget* parent, QBoxLayout* parentLayout) {
-    if (_panelActionExtend) return;                           // only create once
-    _panelActionExtend = new KtdAtcConfigFilesPanel(parent); // new one
-    _panelActionExtend->build();                              // build
+    if (_panelConfigFiles) return;                           // only create once
+    _panelConfigFiles = new KtdAtcConfigFilesPanel(parent); // new one
+    _panelConfigFiles->build();                              // build
 
-    connect(_panelActionExtend, SIGNAL(sendAction(QString, QString)), // br
+    connect(_panelConfigFiles, SIGNAL(sendAction(QString, QString)), // br
             this, SIGNAL(sendAction(QString, QString)));
 
-    parentLayout->addWidget(_panelActionExtend); // add to parent layout
+    parentLayout->addWidget(_panelConfigFiles); // add to parent layout
 }
 //-------------------------------------------------------
 void KtdAtcPrimarySideBar::initControlLayout(QWidget* parent, QBoxLayout* parentLayout) {
@@ -99,11 +99,11 @@ void KtdAtcPrimarySideBar::initPropertyLayout(QWidget* parent, QBoxLayout* paren
 }
 //-----------------------------------------------------------------
 bool KtdAtcPrimarySideBar::isPanelActionExtendIsVisible() const {
-    return _panelActionExtend->isVisible();
+    return _panelConfigFiles->isVisible();
 }
 //-----------------------------------------------------------------
 bool KtdAtcPrimarySideBar::isPanelActionExtendNull() const {
-    return _panelActionExtend == nullptr;
+    return _panelConfigFiles == nullptr;
 }
 //-----------------------------------------------------------------
 bool KtdAtcPrimarySideBar::isPanelControlIsVisible() const {
@@ -127,7 +127,7 @@ void KtdAtcPrimarySideBar::onPanelPropertyChanged() {
 }
 //-----------------------------------------------------------------
 KtCode KtdAtcPrimarySideBar::showPanelActionExtend() {
-    _panelActionExtend->show();
+    _panelConfigFiles->show();
     return 0;
 }
 //-----------------------------------------------------------------

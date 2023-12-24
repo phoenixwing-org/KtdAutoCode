@@ -118,7 +118,7 @@ int KtdAutoCodeView::build() {
         // 获得Panel的指针：
         _panelProperty     = _primarySideBar->_panelProperty;     // Panel Property
         _findReplaceControl      = _primarySideBar->_findReplaceControl;      // Panel Control
-        _panelActionExtend = _primarySideBar->_panelActionExtend; // Panel Action
+        _panelConfigFiles = _primarySideBar->_panelConfigFiles; // Panel Action
 
         // TODO: 倒过来，view里面创建panel 传递给sideBar
 
@@ -347,8 +347,8 @@ KtCode KtdAutoCodeView::updateTablePanel() {
 //-----------------------------------------------------------------
 KtCode KtdAutoCodeView::updateConfigFilePanel() {
     KT_DEBUG_FUNCTION_NAME_QT();
-    _panelActionExtend->setParameter(parameter);
-    KtCode code = _panelActionExtend->UpdateDialog();
+    _panelConfigFiles->setParameter(parameter);
+    KtCode code = _panelConfigFiles->UpdateDialog();
     return code;
 }
 //-----------------------------------------------------------------
