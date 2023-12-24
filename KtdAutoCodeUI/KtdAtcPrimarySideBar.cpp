@@ -26,14 +26,14 @@ KtdAtcPrimarySideBar::KtdAtcPrimarySideBar(QWidget* parent)
     , _mainExpandVLayout(nullptr)
     , _panelConfigFiles(nullptr)
     , _panelFindReplace(nullptr)
-    , _panelProperty(nullptr) {
+    , _panelCodeProperty(nullptr) {
 }
 //--------------------------------------------------------
 KtdAtcPrimarySideBar::~KtdAtcPrimarySideBar() {
     _mainExpandVLayout = nullptr;
     _panelConfigFiles = nullptr;
     _panelFindReplace      = nullptr;
-    _panelProperty     = nullptr;
+    _panelCodeProperty     = nullptr;
 }
 //--------------------------------------------------------
 KtCode KtdAtcPrimarySideBar::build() {
@@ -87,14 +87,14 @@ void KtdAtcPrimarySideBar::initControlLayout(QWidget* parent, QBoxLayout* parent
 }
 //-------------------------------------------------------
 void KtdAtcPrimarySideBar::initPropertyLayout(QWidget* parent, QBoxLayout* parentLayout) {
-    if (_panelProperty) return;                       // only create once
-    _panelProperty = new KtdAtcCodePropertyPanel(parent); // new one
+    if (_panelCodeProperty) return;                       // only create once
+    _panelCodeProperty = new KtdAtcCodePropertyPanel(parent); // new one
 
-    _panelProperty->build();                 // build
-    parentLayout->addWidget(_panelProperty); // add to parent layout
+    _panelCodeProperty->build();                 // build
+    parentLayout->addWidget(_panelCodeProperty); // add to parent layout
 
     // connect change
-    connect(_panelProperty, SIGNAL(valueChanged()), this, SLOT(onPanelPropertyChanged()),
+    connect(_panelCodeProperty, SIGNAL(valueChanged()), this, SLOT(onPanelPropertyChanged()),
             Qt::UniqueConnection); // connect unique
 }
 //-----------------------------------------------------------------
@@ -115,11 +115,11 @@ bool KtdAtcPrimarySideBar::isPanelControlNull() const {
 }
 //-----------------------------------------------------------------
 bool KtdAtcPrimarySideBar::isPanelPropertyIsVisible() const {
-    return _panelProperty->isVisible();
+    return _panelCodeProperty->isVisible();
 }
 //-----------------------------------------------------------------
 bool KtdAtcPrimarySideBar::isPanelPropertyNull() const {
-    return _panelProperty == nullptr;
+    return _panelCodeProperty == nullptr;
 }
 //-----------------------------------------------------------------
 void KtdAtcPrimarySideBar::onPanelPropertyChanged() {
@@ -137,11 +137,11 @@ KtCode KtdAtcPrimarySideBar::showPanelControl() {
 }
 //-----------------------------------------------------------------
 KtCode KtdAtcPrimarySideBar::showPanelProperty() {
-    _panelProperty->show();
+    _panelCodeProperty->show();
     return 0;
 }
 //-----------------------------------------------------------------
 KtCode KtdAtcPrimarySideBar::updatePropertyPanel() {
-    _panelProperty->UpdateDialog();
+    _panelCodeProperty->UpdateDialog();
     return 0;
 }

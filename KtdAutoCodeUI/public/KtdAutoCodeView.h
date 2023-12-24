@@ -233,7 +233,7 @@ private:
     KtdAtcPrimarySideBar*    _primarySideBar{nullptr};    // main expand frame
     KtwOutputPanel*          _panelOutput{nullptr};       // Panel law check
     KtdAtcTablePanel*        _panelTable{nullptr};        // Panel table
-    KtdAtcCodePropertyPanel*     _panelProperty{nullptr};     // Panel Property
+    KtdAtcCodePropertyPanel*     _panelCodeProperty{nullptr};     // Panel Property
     KtdAtcFindReplacePanel*      _panelFindReplace{nullptr};      // Panel Control
     KtdAtcConfigFilesPanel* _panelConfigFiles{nullptr}; // Panel tool check
 };

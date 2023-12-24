@@ -151,7 +151,7 @@ private:
     void initPropertyLayout(QWidget* parent, QBoxLayout* layout);
 
 public:
-    KtdAtcCodePropertyPanel*     _panelProperty;     // Panel Property
+    KtdAtcCodePropertyPanel*     _panelCodeProperty;     // Panel Property
     KtdAtcFindReplacePanel*      _panelFindReplace;      // Panel Control
     KtdAtcConfigFilesPanel* _panelConfigFiles; // Panel tool check
 

@@ -116,14 +116,14 @@ int KtdAutoCodeView::build() {
         _primarySideBar->build();
 
         // 获得Panel的指针：
-        _panelProperty     = _primarySideBar->_panelProperty;     // Panel Property
+        _panelCodeProperty     = _primarySideBar->_panelCodeProperty;     // Panel Property
         _panelFindReplace      = _primarySideBar->_panelFindReplace;      // Panel Control
         _panelConfigFiles = _primarySideBar->_panelConfigFiles; // Panel Action
 
         // TODO: 倒过来，view里面创建panel 传递给sideBar
 
         // 传递指针
-        _panelProperty->setParameter(parameter);
+        _panelCodeProperty->setParameter(parameter);
 
         connect(_primarySideBar, SIGNAL(sendAction(QString, QString)), // br
                 this, SIGNAL(sendAction(QString, QString)));
@@ -330,7 +330,7 @@ int KtdAutoCodeView::UpdateDialog() {
         _primarySideBar->updatePropertyPanel(); // update property area
     }
 
-    if (_panelProperty) _panelProperty->UpdateDialog();
+    if (_panelCodeProperty) _panelCodeProperty->UpdateDialog();
 
     this->updateTablePanel();      // update image area
     this->updateConfigFilePanel(); // update  Config File panel
