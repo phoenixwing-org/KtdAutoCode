@@ -25,14 +25,14 @@ KtdAtcPrimarySideBar::KtdAtcPrimarySideBar(QWidget* parent)
     : QFrame(parent)
     , _mainExpandVLayout(nullptr)
     , _panelConfigFiles(nullptr)
-    , _findReplaceControl(nullptr)
+    , _panelFindReplace(nullptr)
     , _panelProperty(nullptr) {
 }
 //--------------------------------------------------------
 KtdAtcPrimarySideBar::~KtdAtcPrimarySideBar() {
     _mainExpandVLayout = nullptr;
     _panelConfigFiles = nullptr;
-    _findReplaceControl      = nullptr;
+    _panelFindReplace      = nullptr;
     _panelProperty     = nullptr;
 }
 //--------------------------------------------------------
@@ -76,14 +76,14 @@ void KtdAtcPrimarySideBar::initActionExtendLayout(QWidget* parent, QBoxLayout* p
 }
 //-------------------------------------------------------
 void KtdAtcPrimarySideBar::initControlLayout(QWidget* parent, QBoxLayout* parentLayout) {
-    if (_findReplaceControl) return;                      // only create once
-    _findReplaceControl = new KtdAtcFindReplacePanel(parent); // new one
-    _findReplaceControl->build();                         // build
+    if (_panelFindReplace) return;                      // only create once
+    _panelFindReplace = new KtdAtcFindReplacePanel(parent); // new one
+    _panelFindReplace->build();                         // build
 
-    connect(_findReplaceControl, SIGNAL(sendAction(QString, QString)), // br
+    connect(_panelFindReplace, SIGNAL(sendAction(QString, QString)), // br
             this, SIGNAL(sendAction(QString, QString)));
 
-    parentLayout->addWidget(_findReplaceControl); // add to parent layout
+    parentLayout->addWidget(_panelFindReplace); // add to parent layout
 }
 //-------------------------------------------------------
 void KtdAtcPrimarySideBar::initPropertyLayout(QWidget* parent, QBoxLayout* parentLayout) {
@@ -107,11 +107,11 @@ bool KtdAtcPrimarySideBar::isPanelActionExtendNull() const {
 }
 //-----------------------------------------------------------------
 bool KtdAtcPrimarySideBar::isPanelControlIsVisible() const {
-    return _findReplaceControl->isVisible();
+    return _panelFindReplace->isVisible();
 }
 //-----------------------------------------------------------------
 bool KtdAtcPrimarySideBar::isPanelControlNull() const {
-    return _findReplaceControl == nullptr;
+    return _panelFindReplace == nullptr;
 }
 //-----------------------------------------------------------------
 bool KtdAtcPrimarySideBar::isPanelPropertyIsVisible() const {
@@ -132,7 +132,7 @@ KtCode KtdAtcPrimarySideBar::showPanelActionExtend() {
 }
 //-----------------------------------------------------------------
 KtCode KtdAtcPrimarySideBar::showPanelControl() {
-    _findReplaceControl->show();
+    _panelFindReplace->show();
     return 0;
 }
 //-----------------------------------------------------------------

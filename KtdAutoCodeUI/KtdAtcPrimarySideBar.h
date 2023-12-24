@@ -152,7 +152,7 @@ private:
 
 public:
     KtdAtcCodePropertyPanel*     _panelProperty;     // Panel Property
-    KtdAtcFindReplacePanel*      _findReplaceControl;      // Panel Control
+    KtdAtcFindReplacePanel*      _panelFindReplace;      // Panel Control
     KtdAtcConfigFilesPanel* _panelConfigFiles; // Panel tool check
 
 protected:

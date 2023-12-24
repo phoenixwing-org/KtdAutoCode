@@ -234,7 +234,7 @@ private:
     KtwOutputPanel*          _panelOutput{nullptr};       // Panel law check
     KtdAtcTablePanel*        _panelTable{nullptr};        // Panel table
     KtdAtcCodePropertyPanel*     _panelProperty{nullptr};     // Panel Property
-    KtdAtcFindReplacePanel*      _findReplaceControl{nullptr};      // Panel Control
+    KtdAtcFindReplacePanel*      _panelFindReplace{nullptr};      // Panel Control
     KtdAtcConfigFilesPanel* _panelConfigFiles{nullptr}; // Panel tool check
 };
 #endif

@@ -117,7 +117,7 @@ int KtdAutoCodeView::build() {
 
         // 获得Panel的指针：
         _panelProperty     = _primarySideBar->_panelProperty;     // Panel Property
-        _findReplaceControl      = _primarySideBar->_findReplaceControl;      // Panel Control
+        _panelFindReplace      = _primarySideBar->_panelFindReplace;      // Panel Control
         _panelConfigFiles = _primarySideBar->_panelConfigFiles; // Panel Action
 
         // TODO: 倒过来，view里面创建panel 传递给sideBar
