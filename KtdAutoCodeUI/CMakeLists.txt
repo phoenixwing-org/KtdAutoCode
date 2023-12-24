@@ -80,6 +80,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
   KtdBase
   KtdAutoCodeItf
   KtwWidgets
+  KtdLicense
 )
 
 message("<<============END KtdAutoCodeUI/" ${PROJECT_NAME} " ===================" )

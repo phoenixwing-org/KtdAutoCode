@@ -17,6 +17,8 @@
 #include "KtdAutoCodeCmd.h"
 #include "KtdAutoCodeUI.h"
 #include "KtdAutoCodeView.h"
+#include "KtdLicense.h"
+#include "KtwBasePanel.h"
 
 // KtdAutoCode
 #include "../KtdAutoCodeItf/public/KtdAutoCodeCore.h"
@@ -65,6 +67,20 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
         _build = dialog->build();
 
         dialog->show();
+    }
+
+    // 许可控制
+    {
+        KtdLicense license;
+        QString    licErr;
+        // 检查License
+        if (!license.isFeatureLicensed("KAC", licErr)    // 自动代码许可
+            || !license.isFeatureLicensed("KML", licErr) // 机器许可
+        ) {
+            qDebug() << __FUNCTION__ << licErr;
+            dialog->setEnabled(false);                              // 将QWidget设置为不可用
+            QMessageBox::critical(dialog, "License Error", licErr); // 弹出错误信息
+        }
     }
 
     // pass action
@@ -128,7 +144,7 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     else if (0 == iid.compare("cn.kt.doc.AutoCode.OutputPanel")) {
         if (dialog) dialog->toggleOutputPanel("cn.kt.doc.AutoCode.OutputPanel"); // toggle
     }
-    else if (0 == iid.compare("cn.kt.doc.AutoCode.closeChildPanel")) {
+    else if (0 == iid.compare(KT_IID_ACTION_KtwBasePanel_close)) {
         if (dialog) dialog->closePrimarySideBar(); // close PrimarySideBar
     }
     else {
@@ -187,7 +203,15 @@ QList<QString> KtdAutoCodeCmd::getFileList(const QString& folder_path, const QSt
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onOpen() {
     KT_DEBUG_FUNCTION_NAME_QT();
-    int     code = 0;
+
+    QString folderPath = parameter->CurrentFolder;
+    int     code       = 0;
+
+    //    check path
+    //  if (!folderPath.isEmpty()) {
+    //      QDir dir(folderPath);
+    //      if (!dir.exists()) folderPath = "";
+    //  }
 
     // get user select file path
     QString folderPath = QFileDialog::getExistingDirectory(
@@ -218,6 +242,9 @@ int KtdAutoCodeCmd::onOpen() {
 int KtdAutoCodeCmd::onSave() {
     KT_DEBUG_FUNCTION_NAME_QT();
     if (!core) return KT_E_POINTER;
+
+    core->calculate(); // 仅供测试CLI调用VB
+
     return core->configOfClassSave(parameter->CurrentFile);
 }
 //--------------------------------------------------

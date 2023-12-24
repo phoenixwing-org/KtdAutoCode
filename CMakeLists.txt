@@ -53,6 +53,6 @@ add_subdirectory (KtdAutoCodeItf)
 add_subdirectory (KtdAutoCodeUI) 
 
 # exe 
-add_subdirectory (KtdAutoCodeEntry)  
+add_subdirectory (KtAutoCode)  
 
 message("<<============END " ${PROJECT_NAME} " ===================" )

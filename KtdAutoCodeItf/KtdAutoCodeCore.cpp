@@ -26,6 +26,9 @@
 #include "public/KtdAutoCodeTableModel.h"
 #include "public/KtinError.h"
 
+// cli header
+#include "KtAutoCodeItf.h"
+
 // Kt inside
 #include "KtdAutoCodeCore.h"
 #include "KtinInclude.h"
@@ -43,10 +46,24 @@ KtdAutoCodeCore::~KtdAutoCodeCore() {
 //------------------------------------------------
 KtCode KtdAutoCodeCore::calculate() {
     KT_DEBUG_FUNCTION_NAME_QT();
-    if (_pretreat > 0) {
-        return _pretreat;
-    }
-    return 1003; // unfinished
+    // if (_pretreat > 0) {
+    //     return _pretreat;
+    // }
+
+    int length  = 0;
+    int control = 1 << 0 | 1 << 1 | 1 << 2 | 1 << 3;
+    // fun 1
+    int count = kt_auto_code_replace(parameter->SearchStr.toLocal8Bit().constData(),
+                                     parameter->ReplaceStr.toLocal8Bit().constData(), control,
+                                     parameter->CurrentFolder.toLocal8Bit().constData());
+    qDebug() << "cli call: kt_auto_code_replace(...), count=" << count;
+
+    // fun 2
+    length = kt_auto_code_append(parameter->SearchStr.toLocal8Bit().constData(),
+                                 parameter->ReplaceStr.toLocal8Bit().constData());
+    qDebug() << "cli call: kt_auto_code_append(...), return length=" << QString::number(length);
+
+    return 0; // unfinished
 }
 //-------------------------------------------------
 KtCode KtdAutoCodeCore::calculateColorTable() {
