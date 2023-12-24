@@ -10,6 +10,9 @@
 #ifndef KtdAutoCodeCmd_H
 #define KtdAutoCodeCmd_H
 
+// Qt
+#include <QList>
+
 // Kt
 #include "KtdAutoCodeDefine.h"
 #include "KtdAutoCodeUI.h"
@@ -108,6 +111,9 @@ public slots:
      * @return void
      */
     void onUpdateModel();
+
+private:
+    QList<QString> getFileList(const QString& folder_path, const QStringList& file_extensions);
 
 private:
     KtdAutoCodeCore_spr  core;      // core inside

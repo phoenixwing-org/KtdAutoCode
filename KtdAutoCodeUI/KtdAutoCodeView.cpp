@@ -331,10 +331,9 @@ int KtdAutoCodeView::UpdateDialog() {
     }
 
     if (_panelProperty) _panelProperty->UpdateDialog();
-    // if (_panelControl) _panelControl->UpdateDialog(); 没有这个函数
 
     this->updateTablePanel(); // update image area
-
+    this->updateConfigFilePanel();//update  Config File panel
     this->UpdateSensitivity(); // update sensitivity
     return 0;
 }
@@ -343,6 +342,13 @@ KtCode KtdAutoCodeView::updateTablePanel() {
     KT_DEBUG_FUNCTION_NAME_QT();
     KtCode code = _panelTable->UpdateDialog();
 
+    return code;
+}
+//-----------------------------------------------------------------
+KtCode KtdAutoCodeView::updateConfigFilePanel() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    _panelActionExtend->setParameter(parameter);
+    KtCode code = _panelActionExtend->UpdateDialog();
     return code;
 }
 //-----------------------------------------------------------------

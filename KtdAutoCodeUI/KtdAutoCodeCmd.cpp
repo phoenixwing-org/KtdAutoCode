@@ -9,6 +9,9 @@
 #include <QDebug>
 #include <QDir>
 #include <QFileDialog>
+#include <QFile>
+#include <QFileInfo>
+
 
 // Kt
 #include "KtdAutoCodeCmd.h"
@@ -160,28 +163,55 @@ int KtdAutoCodeCmd::onLoadConfig() {
     dialog->UpdateDialog();
     return 0;
 }
+//------------------------------------------------------------------
+QList<QString> KtdAutoCodeCmd::getFileList(const QString& folder_path, const QStringList& file_extensions) {
+  QList<QString> file_list;
+  QDir dir(folder_path);
+  if (!dir.exists()) {
+      return file_list;
+  }
+
+  for (const QString& extension : file_extensions) {
+    //当前目录的文件列表
+    QStringList file_name_list = dir.entryList(QStringList{extension}, QDir::Files, QDir::Name);
+    if (file_name_list.size() > 0) {       
+        for (const QString& fileName : file_name_list) {
+            file_list += dir.path() + QDir::separator() +fileName;
+        }
+
+      } 
+ 
+  }
+  return file_list;
+}
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onOpen() {
     KT_DEBUG_FUNCTION_NAME_QT();
-
-    QString folderPath;
     int     code = 0;
 
-    //    check path
-    QDir dir(folderPath);
-    if (!dir.exists()) dir.mkpath(folderPath);
-
     // get user select file path
-    QString filePath = QFileDialog::getOpenFileName(
-        dialog, tr("Select Dialog"), folderPath, tr("Json Table Files (*.json *.csv);;All(*.*)"));
-    if (!filePath.isEmpty()) {
-        // do not update dialog
-        code             = onLoadModelFile(filePath);
-        QString fileName = filePath.right(filePath.length() - filePath.lastIndexOf("/") - 1);
-        emit    sendUpdateFooter(fileName);
-    }
-    qDebug() << "KtdAutoCodeCmd::onOpen" << filePath;
+    QString folderPath = QFileDialog::getExistingDirectory(
+        dialog, tr("Open Folder"), QDir::homePath(), QFileDialog::ShowDirsOnly | QFileDialog::DontResolveSymlinks); 
 
+    QStringList fileExtensions = {"*.csv", "*.json"};
+    QList<QString> fileList = getFileList(folderPath, fileExtensions);
+    
+    //更新到UI的文件列表中
+    if (!fileList.isEmpty()) {
+        parameter->fileList = fileList;
+        QString folderPath = fileList[0].left(fileList[0].lastIndexOf("/")); 
+        parameter->RecentFolders.append(folderPath);
+        dialog->UpdateDialog();
+        
+        //默认加载第一个
+        code  = onLoadModelFile(fileList[0]);
+    }
+    //for test
+    for (const QString& fileName : fileList) {
+        qDebug() << "文件: " << fileName;
+    }
+
+    qDebug() << "KtdAutoCodeCmd::onOpen" << folderPath;
     return code;
 }
 //---------------------------------------------------------------

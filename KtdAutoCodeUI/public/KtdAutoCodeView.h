@@ -23,6 +23,7 @@
 // Ktd
 #include "KtdAutoCodeDefine.h"
 #include "KtdAutoCodeUI.h"
+#include "KtdAtcActionExtendPanel.h"
 
 class QWidget;
 class QResizeEvent;
@@ -138,6 +139,13 @@ public:
      * @return KtCode
      */
     KtCode updateTablePanel();
+
+    /**
+     * @brief update Config File Panel
+     * 
+     * @return KtCode 
+     */
+    KtCode updateConfigFilePanel();
 
     /** @brief Update Params From Dialog */
     virtual int UpdateInfos() override;

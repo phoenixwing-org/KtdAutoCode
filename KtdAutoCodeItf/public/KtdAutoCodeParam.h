@@ -65,7 +65,7 @@ public:
     // clang-format off
 
     // @app Kt Auto Code
-    // @version 3.3.3, (2023)
+    // @version 3.4.0, (2024)
 
     /**
      * @brief Current Folder
@@ -148,10 +148,18 @@ public:
     int IsSingleSuffix;
 
     /**
+     * @brief Control Replace
+     * @author Jane
+     * @date 2023-12-24
+     * @id 11
+     */
+    int ControlReplace;
+
+    /**
      * @brief Main Table Model
      * @author Kuntai
      * @date 2023-12-02
-     * @id 11
+     * @id 12
      */
     KtdAutoCodeTableModel_spr spModelMain;
 

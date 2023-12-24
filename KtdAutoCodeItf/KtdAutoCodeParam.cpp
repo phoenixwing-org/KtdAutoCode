@@ -35,19 +35,20 @@ KtdAutoCodeParam::KtdAutoCodeParam(QObject* parent)
     : CurrentFolder() // 1
     , CurrentFile() // 2
     , NamePrefix("Kt") // 3
-    , NameMiddle("AutoCode") // 4
+    , NameMiddle() // 4
     , NameSpace("Kt") // 5
     , AppendFunction("append") // 6
     , suffixList() // 7
     , SearchStr("AutoCode") // 8
-    , ReplaceStr("SmartCode") // 9
+    , ReplaceStr() // 9
     , IsSingleSuffix(1) // 10
-    , spModelMain(nullptr) // 11
+    , ControlReplace(1<<2) // 11
+    , spModelMain(nullptr) // 12
     , RecentFolders() // 100
     , fileList() // 101
 
-    // clang-format on
-    // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM CONSTRUCTOR
+// clang-format on
+// END KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM CONSTRUCTOR
     , QObject(parent) {
     // url for debug
     spModelMain = std::make_shared<KtdAutoCodeTableModel>();
@@ -62,14 +63,15 @@ KtdAutoCodeParam::~KtdAutoCodeParam() {
     // CurrentFolder = ""; // 1
     // CurrentFile = ""; // 2
     // NamePrefix = "Kt"; // 3
-    // NameMiddle = "AutoCode"; // 4
+    // NameMiddle = ""; // 4
     // NameSpace = "Kt"; // 5
     // AppendFunction = "append"; // 6
     // suffixList = ""; // 7
     // SearchStr = "AutoCode"; // 8
-    // ReplaceStr = "SmartCode"; // 9
+    // ReplaceStr = ""; // 9
     // IsSingleSuffix = 1; // 10
-    // spModelMain = nullptr; // 11
+    // ControlReplace = 1<<2; // 11
+    // spModelMain = nullptr; // 12
     // RecentFolders = ""; // 100
     // fileList = ""; // 101
 
@@ -97,7 +99,8 @@ KtdAutoCodeParam& KtdAutoCodeParam::operator=(const KtdAutoCodeParam& iOriginal)
     SearchStr = iOriginal.SearchStr; // 8
     ReplaceStr = iOriginal.ReplaceStr; // 9
     IsSingleSuffix = iOriginal.IsSingleSuffix; // 10
-    spModelMain = iOriginal.spModelMain; // 11
+    ControlReplace = iOriginal.ControlReplace; // 11
+    spModelMain = iOriginal.spModelMain; // 12
     RecentFolders = iOriginal.RecentFolders; // 100
     fileList = iOriginal.fileList; // 101
 

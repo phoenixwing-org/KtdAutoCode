@@ -203,27 +203,32 @@ int KtdAtcControlPanel::UpdateDialog() {
     KT_DEBUG_FUNCTION_NAME_QT();
     SetAcceptOnNotifyOfValueChange(false); // disconnect
 
-    //===========================================
-    // Kt Auto Code: Param Update QT Dialog
-    //===========================================
+    // //===========================================
+    // // Kt Auto Code: Param Update QT Dialog
+    // //===========================================
 
-    // START KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE DIALOG
+    // // START KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE DIALOG
 
-    // clang-format off
+    // // clang-format off
 
-    //  SearchStr, 
+    // // clang-format on
+    // // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE DIALOG
+
+    // 8, SearchStr, 
     ui->lineEditSearchStr->setText( parameter->SearchStr);
 
-    //  ReplaceStr, 
+    // 9, ReplaceStr, 
     ui->lineEditReplaceStr->setText( parameter->ReplaceStr);
 
-    // clang-format on
-    // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE DIALOG
+    // 11, ControlReplace, 
+    ui->checkBoxControlReplace0->setChecked( parameter->ControlReplace & (1<<0));
+    ui->checkBoxControlReplace1->setChecked( parameter->ControlReplace & (1<<1));
+    ui->checkBoxControlReplace2->setChecked( parameter->ControlReplace & (1<<2));
+    ui->checkBoxControlReplace3->setChecked( parameter->ControlReplace & (1<<3));
 
     SetAcceptOnNotifyOfValueChange(true); // connect
-
-    //=User code here:==========================================
-
+    
+    //=User code here:==========================================    
     UpdateSensitivity();
 
     return 0;
@@ -240,16 +245,24 @@ int KtdAtcControlPanel::UpdateInfos() {
 
     // clang-format off
 
-    // 8, SearchStr, 
-    // parameter->SearchStr = ui->lineEditSearchStr->text();
-
-    // // 9, ReplaceStr, 
-    // parameter->ReplaceStr = ui->lineEditReplaceStr->text();
-
     // clang-format on
     // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE INFORS
 
     //=User code here:==========================================
+    // 8, SearchStr, 
+    parameter->SearchStr = ui->lineEditSearchStr->text();
+
+    // 9, ReplaceStr, 
+    parameter->ReplaceStr = ui->lineEditReplaceStr->text();
+
+    // 10, IsSingleSuffix, ,NO ACTION, QCheckBox,0
+
+    // 11, ControlReplace, 
+    parameter->ControlReplace=0;
+    if (ui->checkBoxControlReplace0->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<0); }
+    if (ui->checkBoxControlReplace1->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<1); }
+    if (ui->checkBoxControlReplace2->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<2); }
+    if (ui->checkBoxControlReplace3->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<3); }
 
     return 0;
 }

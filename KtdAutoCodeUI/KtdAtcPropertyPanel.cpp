@@ -128,9 +128,21 @@ int KtdAtcPropertyPanel::UpdateDialog() {
 
     // 7, suffixList, ,NO ACTION, ,0
 
-    // 10, IsSingleSuffix, ,NO ACTION, CheckButton,0
+    // 8, SearchStr, 
+    // ui->lineEditSearchStr->setText( parameter->SearchStr);
 
-    // 11, spModelMain, ,NO ACTION, ,0
+    // // 9, ReplaceStr, 
+    // ui->lineEditReplaceStr->setText( parameter->ReplaceStr);
+
+    // 10, IsSingleSuffix, ,NO ACTION, QCheckBox,0
+
+    // 11, ControlReplace, 
+    // ui->checkBoxControlReplace0->setChecked( parameter->ControlReplace & (1<<0));
+    // ui->checkBoxControlReplace1->setChecked( parameter->ControlReplace & (1<<1));
+    // ui->checkBoxControlReplace2->setChecked( parameter->ControlReplace & (1<<2));
+    // ui->checkBoxControlReplace3->setChecked( parameter->ControlReplace & (1<<3));
+
+    // 12, spModelMain, ,NO ACTION, ,0
 
     // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
@@ -177,9 +189,23 @@ int KtdAtcPropertyPanel::UpdateInfos() {
 
     // 7, suffixList, ,NO ACTION, ,0
 
-    // 10, IsSingleSuffix, ,NO ACTION, CheckButton,0
+    // 8, SearchStr, 
+    // parameter->SearchStr = ui->lineEditSearchStr->text();
 
-    // 11, spModelMain, ,NO ACTION, ,0
+    // // 9, ReplaceStr, 
+    // parameter->ReplaceStr = ui->lineEditReplaceStr->text();
+
+    // 10, IsSingleSuffix, ,NO ACTION, QCheckBox,0
+
+    // 11, ControlReplace, 
+    // parameter->ControlReplace=0;
+    // if (ui->checkBoxControlReplace0->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<0); }
+    // if (ui->checkBoxControlReplace1->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<1); }
+    // if (ui->checkBoxControlReplace2->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<2); }
+    // if (ui->checkBoxControlReplace3->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<3); }
+
+
+    // 12, spModelMain, ,NO ACTION, ,0
 
     // 100, RecentFolders, ,NO ACTION, QComboBox,0
 

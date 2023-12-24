@@ -7,6 +7,8 @@
 
 // Qt
 #include <QVBoxLayout>
+#include <QListView>
+#include <QStandardItem>
 
 // Kt
 #include "KtdAtcActionExtendPanel.h"
@@ -22,6 +24,7 @@ KtdAtcActionExtendPanel::KtdAtcActionExtendPanel(QWidget* parent)
     , _layout(nullptr)
     , _labelTitle(nullptr)
     , _title1()
+    // , _mainLayout(nullptr)
     , ui(new Ui::KtdAtcConfigFilesFrame)
     , parameter(nullptr){
 }
@@ -46,60 +49,49 @@ KtCode KtdAtcActionExtendPanel::build() {
     KtwBasePanel::setIcon("ktd-receiver-toolbar-tool.svg"); // icon
     KtCode code = KtwBasePanel::build();                    // build
 
-    //     add a center widget as the father of ui
+    // add a center widget as the father of ui
     QWidget* center = new QWidget(this); // initial center
     KtwBasePanel::addWidget(center, 1);  // add to layout
     ui->setupUi(center);                 // initial ui
 
-    // initialComboCurtFolder(); // initial count
-
+    ui->fileListView->setVisible(false);
+    ui->fileListView->setContentsMargins(10,10,10,10);
     UpdateDialog(); // Update dialog
 
-    // // 主框架
+    // // 主框架 代码创建
     // QFrame* center = new QFrame(this);
     // KtwBasePanel::addWidget(center, 1); // add to layout
     // center->setMinimumHeight(90);       // TOOL_EXPAND_HEIGHT
     // center->setStyleSheet("background-color:#00BAAD;border:none");
 
-    // // 按钮
-    // {
-    //     // 主垂直布局
-    //     QVBoxLayout* toolButtonLayout = new QVBoxLayout(center);
-    //     toolButtonLayout->setSpacing(0);
-    //     toolButtonLayout->setContentsMargins(0, 0, 0, 0);
+    // _mainLayout = new QVerticalLayout(center);
+    // mainLayout->setSpacing(0);  
+    // mainLayout->setContentsMargins(0, 0, 0, 0);
 
-    //     // 第一行按钮
-    //     QString s1  = KT_IID_TOOLBAR_KtdAutoCode_ToolExpand1;
-    //     char*   iid = KT_IID_TOOLBAR_KtdAutoCode_ToolExpand1;
-    //     if (s1.length() < 5) return 123456; // check iid
-    //     QFrame* toolButtonFrame1 = new QFrame(this);
-    //     toolButtonFrame1->setFixedHeight(30);
-    //     // toolbar
-    //     KtwActionToolbar* toolbar1 = new KtwActionToolbar(toolButtonFrame1);
-    //     // build toolbar by iid
-    //     toolbar1->build(iid, KtwActionToolbar::HorizontalIcon);
-    //     toolButtonLayout->addWidget(toolButtonFrame1);
-    //     // pass action signal
-    //     connect(toolbar1, SIGNAL(sendAction(QString, QString)), // br
-    //             this, SIGNAL(sendAction(QString, QString)));
+    // //folderLayout
+    // QHBoxLayout* folderLayout = new QHBoxLayout(mainLayout);
+    // folderLayout->setSpacing(0);
+    // folderLayout->setContentsMargins(0, 0, 0, 0);
+    // folderLayout->setAlignment(Qt::AlignLeft);
+    // folderLayout->setContentsMargins(0, 0, 0, 0);
 
-    //     // 第二行按钮
-    //     s1  = KT_IID_TOOLBAR_KtdAutoCode_ToolExpand2;
-    //     iid = KT_IID_TOOLBAR_KtdAutoCode_ToolExpand2;
-    //     if (s1.length() < 5) return 123457;
-    //     QFrame* toolButtonFrame2 = new QFrame(this);
-    //     toolButtonFrame2->setFixedHeight(30);
-    //     // toolbar
-    //     KtwActionToolbar* toolbar2 = new KtwActionToolbar(toolButtonFrame2);
-    //     // build toolbar by iid
-    //     toolbar2->build(iid, KtwActionToolbar::HorizontalIcon);
-    //     toolButtonLayout->addWidget(toolButtonFrame2);
-    //     // pass action signal
-    //     connect(toolbar2, SIGNAL(sendAction(QString, QString)), // br
-    //             this, SIGNAL(sendAction(QString, QString)));
+    // // 文件夹选择
+    // QLabel* folderLabel = new QLabel(folderLayout);
+    // folderLabel->setStyleSheet("border:none;background-color:#00BAAD;");
+    // folderLabel->setText("folder");
+    // folderLabel->setMinimumHeight(30);  
+    // folderLabel->setAlignment(Qt::AlignCenter);
+    // folderLayout->addWidget(folderLabel);
 
-    //     toolButtonLayout->addStretch(1);
-    // }
+    // QLineEdit folderEdit = new QLineEdit(folderLayout);
+    // folEdit->setPlaceholderText("请输入文件夹路径");
+    // folderEdit->setStyleSheet("border:none;background-color:#00BAAD;");
+    // folderEdit->setMinimumHeight(30); 
+    // folderEdit->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    // folderEdit->setAlignment(Qt::AlignCenter);
+    // folderLayout->addWidget(folderEdit);
+    // folderLayout->setSpacing(0);    
+    // folderLayout->setContentsMargins(0, 0, 0, 0);
 
     return 0;
 }
@@ -140,11 +132,44 @@ void KtdAtcActionExtendPanel::setParameter(KtdAutoCodeParam_spr& smart) {
 int KtdAtcActionExtendPanel::UpdateDialog() {
     if (nullptr == parameter) return 0;
     KT_DEBUG_FUNCTION_NAME_QT();
-    // SetAcceptOnNotifyOfValueChange(false); // disconnect
-    //set text
-    // SetAcceptOnNotifyOfValueChange(true); // connect
+
+    // //===========================================
+    // // Kt Auto Code: Param Update QT Dialog
+    // //===========================================
+
+    // // START KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE DIALOG
+
+    // // clang-format off
+
+    // // clang-format on
+    // // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE DIALOG
 
     //=User code here:==========================================
+    // update  param  to ui
+
+    //update recent folder
+    ui->comboBoxRecentFolders->clear();
+    for (QString item:parameter->RecentFolders)
+    {
+       ui->comboBoxRecentFolders->addItem(item);
+    }
+
+    const QStringList&  fileList = parameter->fileList;
+    if (fileList.isEmpty()) return 0;
+
+    //创建一个QStandardItemModel实例 
+    QStandardItemModel model(0, 1);//row,column, 
+    ui->fileListView->setModel(&model);
+    ui->fileListView->setWindowTitle("File List");
+    //prepare model
+    for (const QString filePath:fileList)
+    {
+        QString fileName = filePath.right(filePath.length() - filePath.lastIndexOf("/") - 1); 
+        model.appendRow(new QStandardItem(fileName));
+    }
+    ui->fileListView->show();//刷新列表parameter
+
+
     UpdateSensitivity();
 
     return 0;
@@ -153,10 +178,25 @@ int KtdAtcActionExtendPanel::UpdateDialog() {
 int KtdAtcActionExtendPanel::UpdateInfos() {
     if (nullptr == parameter) return 0;
 
+    // ===========================================
+    // Kt Auto Code: Param Update QT param
+    // ===========================================
+
+    // START KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE INFORS
+
+    // clang-format off
+
+    // clang-format on
+    // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE INFORS
+
+    // update ui to param  
+    // parameter->SearchStr = ui->lineEditSearchStr->text();
+
     return 0;
 }
 //----------------------------------------
 void KtdAtcActionExtendPanel::UpdateSensitivity() {
     // TODO: Place your sensitivity and visibility code here.
+     ui->fileListView->setVisible(parameter->fileList.size() > 0?true:false);
 }
 
