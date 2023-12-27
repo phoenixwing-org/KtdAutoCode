@@ -71,8 +71,8 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
     // 检查License
     {
         KtString licErr;
-        if (!Kt::isFeatureLicensed("KAC", licErr)    // 自动代码许可
-            || !Kt::isFeatureLicensed("KML", licErr) // 机器许可
+        if (Kt::featureLicensed("KAC", licErr)    // 自动代码许可
+            || Kt::featureLicensed("KML", licErr) // 机器许可
         ) {
             qDebug() << __FUNCTION__ << licErr.str();
             dialog->setEnabled(false); // 将QWidget设置为不可用
