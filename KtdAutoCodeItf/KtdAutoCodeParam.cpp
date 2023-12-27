@@ -117,7 +117,7 @@ void KtdAutoCodeParam::dump(bool printList) {
              << "}";
 
     // print list
-    for (int i = 0; i < printList && spModelMain->rowCount(); i++) {
+    for (int i = 0; printList && i < spModelMain->rowCount(); i++) {
         std::unique_ptr<KtdAutoCodeItem>& item = spModelMain->getItemByRow(i);
         if (item) item->dump();
     }
