@@ -13,10 +13,10 @@
 #include <QFileInfo>
 
 // Kt
+#include "KtLicense.h"
 #include "KtdAutoCodeCmd.h"
 #include "KtdAutoCodeUI.h"
 #include "KtdAutoCodeView.h"
-#include "KtdLicense.h"
 #include "KtwBasePanel.h"
 
 // KtdAutoCode
@@ -68,17 +68,15 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
         dialog->show();
     }
 
-    // 许可控制
+    // 检查License
     {
-        KtdLicense license;
-        QString    licErr;
-        // 检查License
-        if (!license.isFeatureLicensed("KAC", licErr)    // 自动代码许可
-            || !license.isFeatureLicensed("KML", licErr) // 机器许可
+        KtString licErr;
+        if (!Kt::isFeatureLicensed("KAC", licErr)    // 自动代码许可
+            || !Kt::isFeatureLicensed("KML", licErr) // 机器许可
         ) {
-            qDebug() << __FUNCTION__ << licErr;
-            dialog->setEnabled(false);                              // 将QWidget设置为不可用
-            QMessageBox::critical(dialog, "License Error", licErr); // 弹出错误信息
+            qDebug() << __FUNCTION__ << licErr.str();
+            dialog->setEnabled(false); // 将QWidget设置为不可用
+            QMessageBox::critical(dialog, "License Error", licErr.str()); // 弹出错误信息
         }
     }
 
