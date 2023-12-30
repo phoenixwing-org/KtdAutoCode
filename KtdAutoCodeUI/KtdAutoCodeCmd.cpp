@@ -68,16 +68,12 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
         dialog->show();
     }
 
-    // 检查License
-    {
-        KtString licErr;
-        if (Kt::featureLicensed("KAC", licErr)    // 自动代码许可
-            || Kt::featureLicensed("KML", licErr) // 机器许可
-        ) {
-            qDebug() << __FUNCTION__ << licErr.str();
-            dialog->setEnabled(false); // 将QWidget设置为不可用
-            QMessageBox::critical(dialog, "License Error", licErr.str()); // 弹出错误信息
-        }
+    // 检查 KAC 自动代码许可
+    KtCode code = Kt::License::authorized(141258792, 160133544);
+    if (code != 0) {
+        dialog->setEnabled(false); // 将QWidget设置为不可用
+        QMessageBox::critical(dialog, "License Error",
+                              Kt::License::message(code).str()); // 弹出错误信息
     }
 
     // pass action
