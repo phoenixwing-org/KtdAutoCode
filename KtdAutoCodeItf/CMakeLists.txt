@@ -51,7 +51,7 @@ add_library(${PROJECT_NAME} SHARED
 
 # set definitions
 target_compile_definitions(${PROJECT_NAME}
-  PRIVATE $<$<OR:$<CONFIG:Debug>
+  PRIVATE $<$<CONFIG:Release>:-DNDEBUG>
 )
 
 target_link_directories(${PROJECT_NAME} PUBLIC
