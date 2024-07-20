@@ -31,6 +31,7 @@ endif()
 set(KT_ROOT_CORE $ENV{KT_ROOT}/kt/core)
 set(KT_ROOT_VIEWER $ENV{KT_ROOT}/kt/viewer)
 set(KT_ROOT_LICNESE $ENV{KT_ROOT}/kt/license)
+set(KT_3rdParty $ENV{KT_ROOT}/3rdParty)
 
 # set default for CMAKE_BUILD_TYPE
 if (NOT CMAKE_BUILD_TYPE)

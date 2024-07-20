@@ -40,11 +40,11 @@ KtdAtcCodePropertyPanel::~KtdAtcCodePropertyPanel() {
 KtCode KtdAtcCodePropertyPanel::build() {
     if (_windowLayout) return 0; // only create once
 
-    KtwBasePanel::setTitle(tr("Code Property"));
+    KtwBasePanel::setTitle(tr("PROPERTY"));
     KtwBasePanel::setMinimumHeight(150);
     KtwBasePanel::setBaseSize(600, 300);
-    KtwBasePanel::setIcon("ktd-receiver-toolbar-property.svg"); // icon
-    KtCode code = KtwBasePanel::build();                        // build
+    // KtwBasePanel::setIcon("ktd-receiver-toolbar-property.svg"); // icon
+    KtCode code = KtwBasePanel::build(); // build
 
     // add a center widget as the father of ui
     QWidget* center = new QWidget(this); // initial center

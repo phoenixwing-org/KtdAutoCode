@@ -3,49 +3,59 @@
     "version": "V1.0",
     "actions": [
         {
-            "iid": "cn.kt.doc.AutoCode.View.open",
+            "iid": "cn.kt.doc.AutoCode.View.Open",
             "text": "Open",
-            "iconPath": "ktd-image-menu-open-folder.svg"
+            "iconPath": "cn.kt.doc.AutoCode.View.Open.svg"
         },
         {
-            "iid": "cn.kt.doc.AutoCode.View.zoomIn",
-            "text": "ZoomIn",
-            "iconPath": "ktd-image-menu-zoom-in.svg"
+            "iid": "cn.kt.doc.AutoCode.View.Save",
+            "text": "Save",
+            "iconPath": "cn.kt.doc.AutoCode.View.Save.svg"
         },
         {
-            "iid": "cn.kt.doc.AutoCode.View.zoomOut",
-            "text": "ZoomOut",
-            "iconPath": "ktd-image-menu-zoom-out.svg"
+            "iid": "cn.kt.doc.AutoCode.View.Refresh",
+            "text": "Refresh",
+            "iconPath": "cn.kt.doc.AutoCode.View.Refresh.svg"
         },
         {
-            "iid": "cn.kt.doc.AutoCode.ActionExtendPanel",
+            "iid": "cn.kt.doc.AutoCode.View.Search",
+            "text": "Search",
+            "iconPath": "cn.kt.doc.AutoCode.View.Search.svg"
+        },
+        {
+            "iid": "cn.kt.doc.AutoCode.View.Replace",
+            "text": "Replace",
+            "iconPath": "cn.kt.doc.AutoCode.View.Replace.svg"
+        },
+        {
+            "iid": "cn.kt.doc.AutoCode.Panel.Project",
             "text": "Tool",
-            "iconPath": "ktd-receiver-toolbar-tool.svg"
+            "iconPath": "cn.kt.doc.AutoCode.Panel.Project.svg"
         },
         {
-            "iid": "cn.kt.doc.AutoCode.control.panel",
-            "text": "Cont.",
-            "iconPath": "ktd-receiver-toolbar-control.svg"
+            "iid": "cn.kt.doc.AutoCode.Panel.Search",
+            "tooltip": "Search and Replace.",
+            "iconPath": "cn.kt.doc.AutoCode.Panel.Search.svg"
         },
         {
-            "iid": "cn.kt.doc.AutoCode.TablePanel",
-            "text": "Table",
-            "iconPath": "ktd-receiver-toolbar-image.svg"
+            "iid": "cn.kt.doc.AutoCode.Panel.Table",
+            "tooltip": "Table",
+            "iconPath": "cn.kt.doc.AutoCode.Panel.Table.svg"
         },
         {
-            "iid": "cn.kt.doc.AutoCode.PropertyPanel",
-            "text": "Props",
-            "iconPath": "ktd-receiver-toolbar-property.svg"
+            "iid": "cn.kt.doc.AutoCode.Panel.Property",
+            "tooltip": "Property",
+            "iconPath": "cn.kt.doc.AutoCode.Panel.Property.svg"
         },
         {
-            "iid": "cn.kt.doc.AutoCode.OutputPanel",
-            "text": "Output",
-            "iconPath": "cn.kt.doc.AutoCode.OutputPanel.svg"
+            "iid": "cn.kt.doc.AutoCode.Panel.Output",
+            "tooltip": "Output",
+            "iconPath": "cn.kt.doc.AutoCode.Panel.Output.svg"
         },
         {
-            "iid": "cn.kt.doc.AutoCode.toolExpand.close",
+            "iid": "cn.kt.doc.AutoCode.toolExpand.Close",
             "text": "",
-            "iconPath": "cn.kt.doc.AutoCode.toolExpand.close.svg"
+            "iconPath": "cn.kt.doc.AutoCode.toolExpand.Close.svg"
         },
         {
             "iid": "cn.kt.doc.AutoCode.toolExpand.copy",
@@ -56,56 +66,6 @@
             "iid": "cn.kt.doc.AutoCode.toolExpand.intersection",
             "text": "",
             "iconPath": "ktd-receiver-tool-expand-intersection.svg"
-        },
-        {
-            "iid": "cn.kt.doc.AutoCode.toolExpand.clip",
-            "text": "",
-            "iconPath": "ktd-receiver-tool-expand-clip.svg"
-        },
-        {
-            "iid": "cn.kt.doc.AutoCode.toolExpand.revoke",
-            "text": "",
-            "iconPath": "ktd-receiver-tool-expand-revoke.svg"
-        },
-        {
-            "iid": "cn.kt.doc.AutoCode.toolExpand.reduce",
-            "text": "",
-            "iconPath": "ktd-receiver-tool-expand-reduce.svg"
-        },
-        {
-            "iid": "cn.kt.doc.AutoCode.toolExpand.amplify",
-            "text": "",
-            "iconPath": "ktd-receiver-tool-expand-amplify.svg"
-        },
-        {
-            "iid": "cn.kt.doc.AutoCode.toolExpand.save",
-            "text": "Save",
-            "iconPath": "ktd-receiver-tool-expand-save.svg"
-        },
-        {
-            "iid": "cn.kt.doc.AutoCode.View.refresh",
-            "text": "Refresh",
-            "iconPath": "ktd-receiver-tool-expand-re.svg"
-        },
-        {
-            "iid": "cn.kt.doc.AutoCode.View.showGrid",
-            "text": "Grid"
-        },
-        {
-            "iid": "cn.kt.doc.AutoCode.View.showImage",
-            "text": "Table"
-        },
-        {
-            "iid": "cn.kt.doc.AutoCode.View.showRuler",
-            "text": "Ruler"
-        },
-        {
-            "iid": "cn.kt.doc.AutoCode.View.showSeries",
-            "text": "Series"
-        },
-        {
-            "iid": "cn.kt.doc.AutoCode.View.showColorBar",
-            "text": "Color Bar"
         }
     ],
     "toolbars": [
@@ -113,27 +73,29 @@
             "iid": "cn.kt.module.KtdAutoCode.main",
             "text": "Auto Code Main Toolbar",
             "actions": [
-                "cn.kt.doc.AutoCode.View.open",
-                "cn.kt.doc.AutoCode.toolExpand.save",
-                "cn.kt.doc.AutoCode.View.refresh"
+                "cn.kt.doc.AutoCode.View.Open",
+                "cn.kt.doc.AutoCode.View.Save",
+                "cn.kt.doc.AutoCode.View.Refresh",
+                "cn.kt.doc.AutoCode.View.Search",
+                "cn.kt.doc.AutoCode.View.Replace"
             ]
         },
         {
             "iid": "cn.kt.module.KtdAutoCode.left",
             "text": "Auto Code Active Toolbar",
             "actions": [
-                "cn.kt.doc.AutoCode.ActionExtendPanel",
-                "cn.kt.doc.AutoCode.control.panel",
-                "cn.kt.doc.AutoCode.PropertyPanel",
-                "cn.kt.doc.AutoCode.TablePanel",
-                "cn.kt.doc.AutoCode.OutputPanel"
+                "cn.kt.doc.AutoCode.Panel.Project",
+                "cn.kt.doc.AutoCode.Panel.Search",
+                "cn.kt.doc.AutoCode.Panel.Property",
+                "cn.kt.doc.AutoCode.Panel.Table",
+                "cn.kt.doc.AutoCode.Panel.Output"
             ]
         },
         {
             "iid": "cn.kt.module.KtdAutoCode.toolExpand1",
             "text": "Auto Code toolExpand Toolbar",
             "actions": [
-                "cn.kt.doc.AutoCode.toolExpand.close",
+                "cn.kt.doc.AutoCode.toolExpand.Close",
                 "cn.kt.doc.AutoCode.toolExpand.copy",
                 "cn.kt.doc.AutoCode.toolExpand.intersection",
                 "cn.kt.doc.AutoCode.toolExpand.clip"
@@ -146,7 +108,7 @@
                 "cn.kt.doc.AutoCode.toolExpand.revoke",
                 "cn.kt.doc.AutoCode.toolExpand.reduce",
                 "cn.kt.doc.AutoCode.toolExpand.amplify",
-                "cn.kt.doc.AutoCode.View.refresh"
+                "cn.kt.doc.AutoCode.View.Refresh"
             ]
         },
         {
@@ -165,17 +127,17 @@
                 "cn.kt.doc.AutoCode.View.showSeries",
                 "cn.kt.doc.AutoCode.View.showColorBar"
             ]
-        },        
+        },
         {
             "iid": "cn.kt.module.KtdAutoCode.tableMenu",
             "text": "Auto Code Table Menu",
             "actions": [
                 "cn.kt.doc.AutoCode.table.autoUpdateID",
                 "cn.kt.doc.AutoCode.table.addRow",
-                "cn.kt.doc.AutoCode.table.deltRow",
+                "cn.kt.doc.AutoCode.table.deleteRow",
                 "cn.kt.doc.AutoCode.table.copyRow",
                 "cn.kt.doc.AutoCode.table.pasteRow",
-                "cn.kt.doc.AutoCode.table.moveDwn",
+                "cn.kt.doc.AutoCode.table.moveDown",
                 "cn.kt.doc.AutoCode.table.moveUp",
                 "cn.kt.doc.AutoCode.table.updateCode",
                 "cn.kt.doc.AutoCode.table.saveFile"

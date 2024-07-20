@@ -43,11 +43,11 @@ KtdAtcConfigFilesPanel::~KtdAtcConfigFilesPanel() {
 KtCode KtdAtcConfigFilesPanel::build() {
     if (_windowLayout) return 0; // only create once
 
-    KtwBasePanel::setTitle(tr("Config Files"));
+    KtwBasePanel::setTitle(tr("PROJECT"));
     KtwBasePanel::setMinimumHeight(TOOL_EXPAND_HEIGHT);
     KtwBasePanel::setBaseSize(TOOL_EXPAND_WIDTH, TOOL_EXPAND_HEIGHT);
-    KtwBasePanel::setIcon("ktd-receiver-toolbar-tool.svg"); // icon
-    KtCode code = KtwBasePanel::build();                    // build
+    // KtwBasePanel::setIcon("cn.kt.doc.AutoCode.Panel.Project.svg"); // icon
+    KtCode code = KtwBasePanel::build(); // build
 
     // add a center widget as the father of ui
     QWidget* center = new QWidget(this); // initial center

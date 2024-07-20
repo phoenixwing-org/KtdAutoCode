@@ -22,8 +22,8 @@
 #include "ListKtString.h"
 
 // Ktd
-#include "KtdAtcPrimarySideBar.h"
 #include "KtdAtcCodePropertyPanel.h"
+#include "KtdAtcPrimarySideBar.h"
 #include "KtdAtcTablePanel.h"
 #include "KtdAutoCodeView.h"
 #include "KtwActionToolbar.h"
@@ -116,9 +116,9 @@ int KtdAutoCodeView::build() {
         _primarySideBar->build();
 
         // 获得Panel的指针：
-        _panelCodeProperty     = _primarySideBar->_panelCodeProperty;     // Panel Property
-        _panelFindReplace      = _primarySideBar->_panelFindReplace;      // Panel Control
-        _panelConfigFiles = _primarySideBar->_panelConfigFiles; // Panel Action
+        _panelCodeProperty = _primarySideBar->_panelCodeProperty; // Panel Property
+        _panelFindReplace  = _primarySideBar->_panelFindReplace;  // Panel Control
+        _panelConfigFiles  = _primarySideBar->_panelConfigFiles;  // Panel Action
 
         // TODO: 倒过来，view里面创建panel 传递给sideBar
 
@@ -241,7 +241,7 @@ void KtdAutoCodeView::toggleActionExtendPanel(QString iid) {
     if (_primarySideBar->isPanelActionExtendNull()) return; // check
 
     // sub panel is visible, then hide main panel
-    // QString iid = "cn.kt.doc.AutoCode.ActionExtendPanel";
+    // QString iid = "cn.kt.doc.AutoCode.Panel.Project";
     if (_primarySideBar->isPanelActionExtendIsVisible()) {
         _primarySideBar->hide();
         emit sendPrimarySideBarHide(true, iid);

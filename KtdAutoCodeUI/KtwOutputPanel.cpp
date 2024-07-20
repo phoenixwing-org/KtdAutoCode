@@ -29,11 +29,11 @@ KtwOutputPanel::~KtwOutputPanel() {
 KtCode KtwOutputPanel::build() {
     if (_windowLayout) return 0; // only create once
 
-    KtwBasePanel::setTitle(tr("Output "));
+    KtwBasePanel::setTitle(tr("OUTPUT"));
     KtwBasePanel::setMinimumHeight(150);
     KtwBasePanel::setBaseSize(600, 300);
-    KtwBasePanel::setIcon("cn.kt.doc.AutoCode.OutputPanel.svg"); // icon
-    KtCode code = KtwBasePanel::build();                         // build
+    // KtwBasePanel::setIcon("cn.kt.doc.AutoCode.Panel.Output.svg"); // icon
+    KtCode code = KtwBasePanel::build(); // build
 
     // 主框架
     QFrame* center = new QFrame(this);

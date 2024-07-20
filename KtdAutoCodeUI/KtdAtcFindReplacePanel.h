@@ -97,11 +97,8 @@ public slots:
     void onValueChanged();
 
 protected:
-    KtdAutoCodeParam_spr          parameter;   // Param
-    Ui::KtdAtcFindReplaceFrame* ui;          // inside ui
-    QLabel*                       _labelTitle; // title for panel
-    QVBoxLayout*                  _layout;     // layout for window
-    QString                       _title1;     // panel title string
+    KtdAutoCodeParam_spr        parameter; // Param
+    Ui::KtdAtcFindReplaceFrame* ui;        // inside ui
 };
 
 #endif

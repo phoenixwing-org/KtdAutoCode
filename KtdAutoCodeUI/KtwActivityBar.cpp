@@ -42,6 +42,7 @@ KtCode KtwActivityBar::build(const char* iid) {
 
     // toolbar build
     KtwActionToolbar* toolbar = new KtwActionToolbar(this);
+    toolbar->_toolButtonStyle = Qt::ToolButtonIconOnly;
     toolbar->build(iid, KtwActionToolbar::Vertical,
                    KtwActionToolbar::CheckExclusive); // build toolbar by iid
 
@@ -67,6 +68,7 @@ KtCode KtwActivityBar::build(const char* iid) {
                                                               // read icon file
 
     QIcon icon1; // icon
+    icon1.addFile(Ktd::getPathImage("cn.kt.doc.AutoCode.Panel.Close.svg"), QSize(24, 24));
     hide_button->setIcon(icon1);
     hide_button->setStyleSheet(
         "QToolButton:hover{background:qlineargradient(spread:pad,x1:0,y1:0,radius:0.5,"

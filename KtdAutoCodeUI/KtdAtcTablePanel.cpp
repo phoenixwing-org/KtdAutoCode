@@ -48,14 +48,14 @@ KtCode KtdAtcTablePanel::build() {
     //===================================
     // 10. 父类设定
     //===================================
-    KtwBasePanel::setTitle(tr("Configurations"));
+    KtwBasePanel::setTitle(tr("TABLE"));
     KtwBasePanel::setMinimumHeight(150);
     KtwBasePanel::setBaseSize(600, 300);
-    KtwBasePanel::setIcon("ktd-receiver-toolbar-image.svg"); // icon
-    KtCode code = KtwBasePanel::build();                     // build
+    // KtwBasePanel::setIcon("cn.kt.doc.AutoCode.Panel.Table.svg"); // icon
+    KtCode code = KtwBasePanel::build(); // build
 
     //===================================
-    // 20. 绘图的区域准备
+    // 20. Table的区域准备
     //===================================
     // 20.1 中心区域
     _centerFrame = new QFrame(this);

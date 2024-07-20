@@ -110,32 +110,32 @@ QString KtdAutoCodeCmd::getIID() const {
 int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     if (nullptr == dialog) return 123456;
 
-    if (0 == iid.compare("cn.kt.doc.AutoCode.View.open")) {
+    if (0 == iid.compare("cn.kt.doc.AutoCode.View.Open")) {
         return onOpen();
     }
-    else if (0 == iid.compare("cn.kt.doc.AutoCode.toolExpand.save")) {
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.View.Save")) {
         return onSave();
     }
-    else if (0 == iid.compare("cn.kt.doc.AutoCode.View.refresh")) {
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.View.Refresh")) {
         return dialog->UpdateDialog();
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.PrimarySideBar")) {
         onShowPrimarySideBar();
     }
-    else if (0 == iid.compare("cn.kt.doc.AutoCode.ActionExtendPanel")) {
-        if (dialog) dialog->toggleActionExtendPanel("cn.kt.doc.AutoCode.ActionExtendPanel");
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Panel.Project")) {
+        if (dialog) dialog->toggleActionExtendPanel("cn.kt.doc.AutoCode.Panel.Project");
     }
-    else if (0 == iid.compare("cn.kt.doc.AutoCode.TablePanel")) {
-        if (dialog) dialog->toggleTablePanel("cn.kt.doc.AutoCode.TablePanel");
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Panel.Table")) {
+        if (dialog) dialog->toggleTablePanel("cn.kt.doc.AutoCode.Panel.Table");
     }
-    else if (0 == iid.compare("cn.kt.doc.AutoCode.control.panel")) {
-        if (dialog) dialog->toggleControlPanel("cn.kt.doc.AutoCode.control.panel");
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Panel.Search")) {
+        if (dialog) dialog->toggleControlPanel("cn.kt.doc.AutoCode.Panel.Search");
     }
-    else if (0 == iid.compare("cn.kt.doc.AutoCode.PropertyPanel")) {
-        if (dialog) dialog->togglePropertyPanel("cn.kt.doc.AutoCode.PropertyPanel"); // toggle
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Panel.Property")) {
+        if (dialog) dialog->togglePropertyPanel("cn.kt.doc.AutoCode.Panel.Property"); // toggle
     }
-    else if (0 == iid.compare("cn.kt.doc.AutoCode.OutputPanel")) {
-        if (dialog) dialog->toggleOutputPanel("cn.kt.doc.AutoCode.OutputPanel"); // toggle
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Panel.Output")) {
+        if (dialog) dialog->toggleOutputPanel("cn.kt.doc.AutoCode.Panel.Output"); // toggle
     }
     else if (0 == iid.compare(KT_IID_ACTION_KtwBasePanel_close)) {
         if (dialog) dialog->closePrimarySideBar(); // close PrimarySideBar
@@ -149,7 +149,7 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
 //------------------------------------------------
 int KtdAutoCodeCmd::onLoadModelFile(const QString& filePath) {
     if (!parameter) return KT_E_POINTER;
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_DEBUG_FUNCTION_NAME_QT() << filePath;
     KtinError error;
 
     parameter->CurrentFile = filePath;
@@ -158,6 +158,7 @@ int KtdAutoCodeCmd::onLoadModelFile(const QString& filePath) {
 
     if (error.error != KtinError::NoError) {
         emit errorDetected(error.errorString());
+        qDebug() << "load json file error:" << error.errorString();
         return KT_E_FILE_OPEN;
     }
     return 0;
@@ -199,6 +200,7 @@ int KtdAutoCodeCmd::onOpen() {
     // user current folder
     QString folderPath = parameter->CurrentFolder;
     int     code       = 0;
+    qDebug() << parameter->CurrentFolder;
 
     //    check path
     if (!folderPath.isEmpty()) {
@@ -212,6 +214,7 @@ int KtdAutoCodeCmd::onOpen() {
 
     QStringList    fileExtensions = {"*.csv", "*.json"};
     QList<QString> fileList       = getFileList(folderPath, fileExtensions);
+    qDebug() << "fileList:" << fileList;
 
     // 更新到UI的文件列表中
     if (!fileList.isEmpty()) {

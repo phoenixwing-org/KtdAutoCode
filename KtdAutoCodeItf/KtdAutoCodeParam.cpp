@@ -131,7 +131,10 @@ QString KtdAutoCodeParam::json() const {
 //--------------------------------------------------------------------
 void KtdAutoCodeParam::setDebugData() {
     // 自定义路径
-    CurrentFolder = Ktd::getDirRoot() + "data/AutoCode/" + KT_FILE_KtAutoCode_DATA;
+    CurrentFolder = Ktd::getDirRoot() + "data/AutoCode/";
+    qDebug() << "CurrentFolder:" << CurrentFolder;
+    CurrentFile = CurrentFolder + KT_FILE_KtAutoCode_DATA;
+    qDebug() << "CurrentFile:" << CurrentFile;
 
 #if 0
     // 需要时放开
