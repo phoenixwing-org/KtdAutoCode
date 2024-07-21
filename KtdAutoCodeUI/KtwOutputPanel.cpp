@@ -43,17 +43,18 @@ KtCode KtwOutputPanel::build() {
     // label TODO: only for debug
     QLabel* spaceLabel = new QLabel(center);
 
-    spaceLabel->setText("==>Delete,\
-        E:\\workspace\\KTCTestSample\\KTCTestSampleFrm\\IdentityCard\\Objects OK            \
-        Delete:E:\\workspace\\KTCTestSample\\KTCTestSampleFrm\\KTCTestSampleCatalog.m\\Objects OK   \
-        Delete:E:\\workspace\\KTCTestSample\\KTCTestSampleFrm\\KTCTestSampleUI.m\\Objects OK        \
-        Delete:E:\\workspace\\KTCTestSample\\KTCTestSampleInterfaces\\IdentityCard\\Objects OK      \
-        Delete:E:\\workspace\\KTCTestSample\\KTCTestSampleInterfaces\\KTCTestSampleItf.m\\Objects OK\
-        Delete:E:\\workspace\\KTCTestSample\\KTCTestSampleTlb\\IdentityCard\\Objects OK             \
-        Delete:E:\\workspace\\KTCTestSample\\KTCTestSampleTlb\\KTCTestSampleAdn.m\\Objects \
-         <=  Delete complete.A total of 7 Objects folders were deleted.==\
-             >   <= Delete complete.A total of 0 OBJ files were deleted.");
+    spaceLabel->setText("==>\n\
+Delete E:\\workspace\\KTCTestSample\\KTCTestSampleFrm\\IdentityCard\\Objects OK\n\
+Delete E:\\workspace\\KTCTestSample\\KTCTestSampleFrm\\KTCTestSampleCatalog.m\\Objects OK\n\
+Delete E:\\workspace\\KTCTestSample\\KTCTestSampleFrm\\KTCTestSampleUI.m\\Objects OK\n\
+Delete E:\\workspace\\KTCTestSample\\KTCTestSampleInterfaces\\IdentityCard\\Objects OK\n\
+Delete E:\\workspace\\KTCTestSample\\KTCTestSampleInterfaces\\KTCTestSampleItf.m\\Objects OK\n\
+Delete E:\\workspace\\KTCTestSample\\KTCTestSampleTlb\\IdentityCard\\Objects OK\n\
+Delete E:\\workspace\\KTCTestSample\\KTCTestSampleTlb\\KTCTestSampleAdn.m\\Objects\n\
+ <=  Delete complete.A total of 7 Objects folders were deleted.\n\
+ ==> \n\
+ <= Delete complete.A total of 0 OBJ files were deleted.");
     spaceLabel->setWordWrap(true);
-    spaceLabel->resize(699, 300);
+    spaceLabel->resize(699, 150);
     return 0;
 }

@@ -139,6 +139,10 @@ int KtdAutoCodeView::build() {
         rightLayout->setContentsMargins(0, 0, 0, 0);             // margin
         splitter->addWidget(rightWidget);                        // add right
 
+        // 方法一，将布局中的两个控件设置为0：1
+        splitter->setStretchFactor(0, 0);
+        splitter->setStretchFactor(0, 1);
+
         // adjust the group list width
         QList<int> sizes;
         sizes << 40 << TOOL_EXPAND_WIDTH;
@@ -152,7 +156,11 @@ int KtdAutoCodeView::build() {
 
     // footer
     _footer = new KtdFooter(this);
-    _footer->setMessage(tr("Auto Code page footer"));
+    _footer->setMessage(tr(" V5.0 2024"));
+    _footer->addAction("cn.kt.doc.AutoCode.Panel.Toggle.Primary");
+    _footer->addAction("cn.kt.doc.AutoCode.Panel.Toggle.Output");
+    connect(_footer, SIGNAL(sendAction(QString, QString)), // br
+            this, SIGNAL(sendAction(QString, QString)));
 
     // set parent parameter
     KtdBaseView::setHeader(_header); // header

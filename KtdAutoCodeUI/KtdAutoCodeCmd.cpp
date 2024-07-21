@@ -119,7 +119,7 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     else if (0 == iid.compare("cn.kt.doc.AutoCode.View.Refresh")) {
         return dialog->UpdateDialog();
     }
-    else if (0 == iid.compare("cn.kt.doc.AutoCode.PrimarySideBar")) {
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Panel.Toggle.Primary")) {
         onShowPrimarySideBar();
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Panel.Project")) {
@@ -134,7 +134,7 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Panel.Property")) {
         if (dialog) dialog->togglePropertyPanel("cn.kt.doc.AutoCode.Panel.Property"); // toggle
     }
-    else if (0 == iid.compare("cn.kt.doc.AutoCode.Panel.Output")) {
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Panel.Toggle.Output")) {
         if (dialog) dialog->toggleOutputPanel("cn.kt.doc.AutoCode.Panel.Output"); // toggle
     }
     else if (0 == iid.compare(KT_IID_ACTION_KtwBasePanel_close)) {

@@ -53,6 +53,16 @@
             "iconPath": "cn.kt.doc.AutoCode.Panel.Output.svg"
         },
         {
+            "iid": "cn.kt.doc.AutoCode.Panel.Toggle.Output",
+            "tooltip": "Toggle Output",
+            "iconPath": "cn.kt.doc.AutoCode.Panel.Toggle.Output.svg"
+        },
+        {
+            "iid": "cn.kt.doc.AutoCode.Panel.Toggle.Primary",
+            "tooltip": "Toggle Primary Side Bar",
+            "iconPath": "cn.kt.doc.AutoCode.Panel.Toggle.Primary.svg"
+        },
+        {
             "iid": "cn.kt.doc.AutoCode.toolExpand.Close",
             "text": "",
             "iconPath": "cn.kt.doc.AutoCode.toolExpand.Close.svg"
@@ -87,8 +97,7 @@
                 "cn.kt.doc.AutoCode.Panel.Project",
                 "cn.kt.doc.AutoCode.Panel.Search",
                 "cn.kt.doc.AutoCode.Panel.Property",
-                "cn.kt.doc.AutoCode.Panel.Table",
-                "cn.kt.doc.AutoCode.Panel.Output"
+                "cn.kt.doc.AutoCode.Panel.Table"
             ]
         },
         {
