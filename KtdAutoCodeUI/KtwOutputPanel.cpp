@@ -42,9 +42,18 @@ KtCode KtwOutputPanel::build() {
 
     // label TODO: only for debug
     QLabel* spaceLabel = new QLabel(center);
-    // spaceLabel->setStyleSheet("background-color:#F5F5F5;border: 1px solid #6A6A6A");
 
-    spaceLabel->setText("out put message");
-    spaceLabel->resize(200, 24);
+    spaceLabel->setText("==>Delete,\
+        E:\\workspace\\KTCTestSample\\KTCTestSampleFrm\\IdentityCard\\Objects OK            \
+        Delete:E:\\workspace\\KTCTestSample\\KTCTestSampleFrm\\KTCTestSampleCatalog.m\\Objects OK   \
+        Delete:E:\\workspace\\KTCTestSample\\KTCTestSampleFrm\\KTCTestSampleUI.m\\Objects OK        \
+        Delete:E:\\workspace\\KTCTestSample\\KTCTestSampleInterfaces\\IdentityCard\\Objects OK      \
+        Delete:E:\\workspace\\KTCTestSample\\KTCTestSampleInterfaces\\KTCTestSampleItf.m\\Objects OK\
+        Delete:E:\\workspace\\KTCTestSample\\KTCTestSampleTlb\\IdentityCard\\Objects OK             \
+        Delete:E:\\workspace\\KTCTestSample\\KTCTestSampleTlb\\KTCTestSampleAdn.m\\Objects \
+         <=  Delete complete.A total of 7 Objects folders were deleted.==\
+             >   <= Delete complete.A total of 0 OBJ files were deleted.");
+    spaceLabel->setWordWrap(true);
+    spaceLabel->resize(699, 300);
     return 0;
 }
