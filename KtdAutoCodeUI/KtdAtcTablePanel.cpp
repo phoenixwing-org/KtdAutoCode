@@ -16,6 +16,7 @@
 // Kt
 #include "KtdActionParam.h"
 #include "KtdAtcTablePanel.h"
+#include "KtwActionToolbar.h"
 
 // Itf
 #include "../KtdAutoCodeItf/public/KtdAutoCodeParam.h"
@@ -53,6 +54,26 @@ KtCode KtdAtcTablePanel::build() {
     KtwBasePanel::setBaseSize(600, 300);
     // KtwBasePanel::setIcon("cn.kt.doc.AutoCode.Panel.Table.svg"); // icon
     KtCode code = KtwBasePanel::build(); // build
+
+    //===================================
+    // 15. 标题区域准备
+    QFrame* titleBar = new QFrame(this);
+    titleBar->setFixedHeight(35);
+    KtwBasePanel::addWidget(titleBar, 0); // add to layout
+
+    // toolbar
+    {
+        KtwActionToolbar* toolbar = new KtwActionToolbar(titleBar);
+
+        // build toolbar by iid
+        toolbar->_toolButtonStyle = Qt::ToolButtonIconOnly;
+        KtCode code               = toolbar->build(KT_IID_TOOLBAR_KtdAutoCode_Table,
+                                                   KtwActionToolbar::HorizontalIcon); // build
+
+        // pass action signal
+        connect(toolbar, SIGNAL(sendAction(QString, QString)), // br
+                this, SIGNAL(sendAction(QString, QString)));
+    }
 
     //===================================
     // 20. Table的区域准备

@@ -12,7 +12,7 @@
             "IconLarge": ":/icon/ktd-new-empty-image.svg",
             "DocCommand": "KtdAutoCodeCmd",
             "DocModules": [
-                "cn.kt.module.KtdAutoCode.main"
+                "cn.kt.module.KtdAutoCode.Main"
             ]
         }
     ]

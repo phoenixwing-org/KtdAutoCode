@@ -80,9 +80,10 @@ int KtdAutoCodeView::build() {
 
         // toolbar
         KtwActionToolbar* toolbar = new KtwActionToolbar(_header);
+        // toolbar->_toolButtonStyle = 默认有文字
 
         // build toolbar by iid
-        _build = toolbar->build(KT_IID_TOOLBAR_KtdAutoCode_main); // build actions
+        _build = toolbar->build(KT_IID_TOOLBAR_KtdAutoCode_Main); // build actions
 
         // pass action signal
         connect(toolbar, SIGNAL(sendAction(QString, QString)), // br

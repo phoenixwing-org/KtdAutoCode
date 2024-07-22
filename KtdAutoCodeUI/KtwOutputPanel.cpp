@@ -11,7 +11,11 @@
 
 // Kt
 #include "KtdActionParam.h"
+#include "KtwActionToolbar.h"
 #include "KtwOutputPanel.h"
+
+// inside
+#include "KtinInclude.h"
 
 //--------------------------------------------------------
 KtwOutputPanel::KtwOutputPanel(QWidget* parent)
@@ -34,6 +38,26 @@ KtCode KtwOutputPanel::build() {
     KtwBasePanel::setBaseSize(600, 300);
     // KtwBasePanel::setIcon("cn.kt.doc.AutoCode.Panel.Output.svg"); // icon
     KtCode code = KtwBasePanel::build(); // build
+
+    //===================================
+    // 15. 标题区域准备
+    QFrame* titleBar = new QFrame(this);
+    titleBar->setFixedHeight(35);
+    KtwBasePanel::addWidget(titleBar, 0); // add to layout
+
+    // toolbar
+    {
+        KtwActionToolbar* toolbar = new KtwActionToolbar(titleBar);
+
+        // build toolbar by iid
+        toolbar->_toolButtonStyle = Qt::ToolButtonIconOnly;
+        KtCode code               = toolbar->build(KT_IID_TOOLBAR_KtdAutoCode_Output,
+                                                   KtwActionToolbar::HorizontalIcon); // build
+
+        // pass action signal
+        connect(toolbar, SIGNAL(sendAction(QString, QString)), // br
+                this, SIGNAL(sendAction(QString, QString)));
+    }
 
     // 主框架
     QFrame* center = new QFrame(this);
