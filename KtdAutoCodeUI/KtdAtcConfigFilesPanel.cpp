@@ -74,8 +74,8 @@ KtCode KtdAtcConfigFilesPanel::build() {
     KtwBasePanel::addWidget(center, 1);  // add to layout
     ui->setupUi(center);                 // initial ui
 
-    ui->fileListView->setVisible(false);
-    ui->fileListView->setContentsMargins(10, 10, 10, 10);
+    ui->listViewConfigFiles->setVisible(true);
+    ui->listViewConfigFiles->setContentsMargins(10, 10, 10, 10);
     UpdateDialog(); // Update dialog
 
     // // 主框架 代码创建
@@ -178,14 +178,14 @@ int KtdAtcConfigFilesPanel::UpdateDialog() {
 
     // 创建一个QStandardItemModel实例
     QStandardItemModel model(0, 1); // row,column,
-    ui->fileListView->setModel(&model);
-    ui->fileListView->setWindowTitle("File List");
+    ui->listViewConfigFiles->setModel(&model);
+    ui->listViewConfigFiles->setWindowTitle("File List");
     // prepare model
     for (const QString filePath : fileList) {
         QString fileName = filePath.right(filePath.length() - filePath.lastIndexOf("/") - 1);
         model.appendRow(new QStandardItem(fileName));
     }
-    ui->fileListView->show(); // 刷新列表parameter
+    ui->listViewConfigFiles->show(); // 刷新列表parameter
 
     UpdateSensitivity();
 
@@ -214,5 +214,5 @@ int KtdAtcConfigFilesPanel::UpdateInfos() {
 //----------------------------------------
 void KtdAtcConfigFilesPanel::UpdateSensitivity() {
     // TODO: Place your sensitivity and visibility code here.
-    ui->fileListView->setVisible(parameter->fileList.size() > 0 ? true : false);
+    ui->listViewConfigFiles->setVisible(parameter->fileList.size() > 0 ? true : false);
 }
