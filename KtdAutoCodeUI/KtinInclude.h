@@ -24,6 +24,7 @@
 #define KT_IID_TOOLBAR_KtdAutoCode_Output "cn.kt.module.KtdAutoCode.Output"
 #define KT_IID_TOOLBAR_KtdAutoCode_Project "cn.kt.module.KtdAutoCode.Project"
 #define KT_IID_TOOLBAR_KtdAutoCode_Property "cn.kt.module.KtdAutoCode.Property"
+#define KT_IID_TOOLBAR_KtdAutoCode_Replace "cn.kt.module.KtdAutoCode.Replace"
 
 // 图像的尺寸
 

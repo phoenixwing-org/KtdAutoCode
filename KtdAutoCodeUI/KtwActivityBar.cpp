@@ -43,6 +43,7 @@ KtCode KtwActivityBar::build(const char* iid) {
     // toolbar build
     KtwActionToolbar* toolbar = new KtwActionToolbar(this);
     toolbar->_toolButtonStyle = Qt::ToolButtonIconOnly;
+    toolbar->_iconSize        = QSize(32, 32);
     toolbar->build(iid, KtwActionToolbar::Vertical,
                    KtwActionToolbar::CheckExclusive); // build toolbar by iid
 

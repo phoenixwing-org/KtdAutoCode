@@ -71,15 +71,17 @@ int KtdAutoCodeView::build() {
     KT_DEBUG_FUNCTION_NAME_QT();
 
     // only create once
-    KtdBaseView::_headerHeight = 50;
+    KtdBaseView::_headerHeight = 35;
     KtdBaseView::_footerHeight = 25;
 
     // header
     {
         _header = new KtdHeader(this); // initial
+        _header->setFixedHeight(KtdBaseView::_headerHeight);
 
         // toolbar
         KtwActionToolbar* toolbar = new KtwActionToolbar(_header);
+        toolbar->_iconSize        = QSize(24, 24);
         // toolbar->_toolButtonStyle = 默认有文字
 
         // build toolbar by iid
@@ -97,7 +99,7 @@ int KtdAutoCodeView::build() {
 
         // mainLayout
         QHBoxLayout* mainLayout = new QHBoxLayout(_center);
-        mainLayout->setSpacing(0);                  // set space
+        mainLayout->setSpacing(1);                  // set space
         mainLayout->setContentsMargins(0, 0, 0, 0); // set margin
 
         //.layout:first column start 侧边栏-左
@@ -110,7 +112,7 @@ int KtdAutoCodeView::build() {
 
         _primarySideBar = new KtdAtcPrimarySideBar(splitter);
         _primarySideBar->setObjectName("mainExpandFrame");
-        _primarySideBar->setStyleSheet("QFrame#mainExpandFrame{border:1px solid #6A6A6A}");
+        // _primarySideBar->setStyleSheet("QFrame#mainExpandFrame{border:1px solid #6A6A6A}");
 
         //_primarySideBar->setFixedWidth(TOOL_EXPAND_WIDTH);
 

@@ -10,6 +10,7 @@
 // Kt
 #include "KtdAtcCodePropertyPanel.h"
 #include "KtdActionParam.h"
+#include "KtwActionToolbar.h"
 #include "ui_KtdAtcCodePropertyFrame.h"
 
 // inside
@@ -45,6 +46,27 @@ KtCode KtdAtcCodePropertyPanel::build() {
     KtwBasePanel::setBaseSize(600, 300);
     // KtwBasePanel::setIcon("ktd-receiver-toolbar-property.svg"); // icon
     KtCode code = KtwBasePanel::build(); // build
+
+    // toolbar
+    {
+        KtwActionToolbar* toolbar = new KtwActionToolbar(this);
+        toolbar->_toolButtonStyle = Qt::ToolButtonIconOnly;
+        toolbar->_iconSize        = QSize(20, 20);
+
+        // build toolbar by iid
+        code =
+            toolbar->build(KT_IID_TOOLBAR_KtdAutoCode_Property, KtwActionToolbar::HorizontalIcon);
+        KtwBasePanel::addTitleWidget(new QFrame(this), 1);
+        KtwBasePanel::addTitleWidget(toolbar, 0);
+
+        // pass action signal
+        connect(toolbar, &KtwActionToolbar::sendAction,
+                [ = ](const QString& iid, const QString& value) {
+                    // debug
+                    qDebug() << iid << "," << value;
+                    emit sendAction(iid, value);
+                });
+    }
 
     // add a center widget as the father of ui
     QWidget* center = new QWidget(this); // initial center

@@ -111,6 +111,26 @@
             "iid": "cn.kt.doc.AutoCode.Table.Sort",
             "tooltip": "Sort",
             "iconPath": "cn.kt.doc.AutoCode.Table.Sort.svg"
+        },
+        {
+            "iid": "cn.kt.doc.AutoCode.Project.ImportCsv",
+            "tooltip": "Import CSV",
+            "iconPath": "cn.kt.doc.AutoCode.Project.ImportCsv"
+        },
+        {
+            "iid": "cn.kt.doc.AutoCode.Project.ApplyAll",
+            "tooltip": "Apply All",
+            "iconPath": "cn.kt.doc.AutoCode.Project.ApplyAll"
+        },
+        {
+            "iid": "cn.kt.doc.AutoCode.Project.List",
+            "tooltip": "Get List",
+            "iconPath": "cn.kt.doc.AutoCode.Project.List"
+        },
+        {
+            "iid": "cn.kt.doc.AutoCode.Project.Read",
+            "tooltip": "Read Config",
+            "iconPath": "cn.kt.doc.AutoCode.Project.Read"
         }
     ],
     "toolbars": [
@@ -133,7 +153,8 @@
                 "cn.kt.doc.AutoCode.Panel.Project",
                 "cn.kt.doc.AutoCode.Panel.Search",
                 "cn.kt.doc.AutoCode.Panel.Property",
-                "cn.kt.doc.AutoCode.Panel.Table"
+                "cn.kt.doc.AutoCode.Panel.Table",
+                "cn.kt.doc.AutoCode.Panel.Output"
             ]
         },
         {
@@ -156,6 +177,23 @@
                 "cn.kt.doc.AutoCode.Output.Copy",
                 "cn.kt.doc.AutoCode.Output.Paste",
                 "cn.kt.doc.AutoCode.Output.Clear"
+            ]
+        },
+        {
+            "iid": "cn.kt.module.KtdAutoCode.Property",
+            "text": "Auto Code Output Toolbar",
+            "actions": [
+                "cn.kt.doc.AutoCode.Output.Clear"
+            ]
+        },
+        {
+            "iid": "cn.kt.module.KtdAutoCode.Project",
+            "text": "Project",
+            "actions": [
+                "cn.kt.doc.AutoCode.Project.Read",
+                "cn.kt.doc.AutoCode.Project.List",
+                "cn.kt.doc.AutoCode.Project.ApplyAll",
+                "cn.kt.doc.AutoCode.Project.ImportCsv"
             ]
         }
     ],

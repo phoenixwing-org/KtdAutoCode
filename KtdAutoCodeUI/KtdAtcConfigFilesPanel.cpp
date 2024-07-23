@@ -49,6 +49,26 @@ KtCode KtdAtcConfigFilesPanel::build() {
     // KtwBasePanel::setIcon("cn.kt.doc.AutoCode.Panel.Project.svg"); // icon
     KtCode code = KtwBasePanel::build(); // build
 
+    // toolbar
+    {
+        KtwActionToolbar* toolbar = new KtwActionToolbar(this);
+        toolbar->_toolButtonStyle = Qt::ToolButtonIconOnly;
+        toolbar->_iconSize        = QSize(20, 20);
+
+        // build toolbar by iid
+        code = toolbar->build(KT_IID_TOOLBAR_KtdAutoCode_Project, KtwActionToolbar::HorizontalIcon);
+        KtwBasePanel::addTitleWidget(new QFrame(this), 1);
+        KtwBasePanel::addTitleWidget(toolbar, 0);
+
+        // pass action signal
+        connect(toolbar, &KtwActionToolbar::sendAction,
+                [ = ](const QString& iid, const QString& value) {
+                    // debug
+                    qDebug() << iid << "," << value;
+                    emit sendAction(iid, value);
+                });
+    }
+
     // add a center widget as the father of ui
     QWidget* center = new QWidget(this); // initial center
     KtwBasePanel::addWidget(center, 1);  // add to layout

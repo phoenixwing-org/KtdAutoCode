@@ -137,6 +137,9 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Panel.Toggle.Output")) {
         if (dialog) dialog->toggleOutputPanel("cn.kt.doc.AutoCode.Panel.Output"); // toggle
     }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Panel.Output")) {
+        if (dialog) dialog->toggleOutputPanel("cn.kt.doc.AutoCode.Panel.Output"); // toggle
+    }
     else if (0 == iid.compare(KT_IID_ACTION_KtwBasePanel_close)) {
         if (dialog) dialog->closePrimarySideBar(); // close PrimarySideBar
     }

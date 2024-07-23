@@ -7,6 +7,7 @@
 
 // Qt
 #include <QAbstractItemView>
+#include <QCheckBox>
 #include <QFrame>
 #include <QHeaderView>
 #include <QLabel>
@@ -49,30 +50,33 @@ KtCode KtdAtcTablePanel::build() {
     //===================================
     // 10. 父类设定
     //===================================
-    KtwBasePanel::setTitle(tr("TABLE"));
+    KtwBasePanel::setTitle(tr("KtFileTitle.json"));
     KtwBasePanel::setMinimumHeight(150);
     KtwBasePanel::setBaseSize(600, 300);
     // KtwBasePanel::setIcon("cn.kt.doc.AutoCode.Panel.Table.svg"); // icon
     KtCode code = KtwBasePanel::build(); // build
 
-    //===================================
-    // 15. 标题区域准备
-    QFrame* titleBar = new QFrame(this);
-    titleBar->setFixedHeight(35);
-    KtwBasePanel::addWidget(titleBar, 0); // add to layout
-
     // toolbar
     {
-        KtwActionToolbar* toolbar = new KtwActionToolbar(titleBar);
+        KtwActionToolbar* toolbar = new KtwActionToolbar(this);
+        toolbar->_toolButtonStyle = Qt::ToolButtonIconOnly;
+        toolbar->_iconSize        = QSize(20, 20);
 
         // build toolbar by iid
-        toolbar->_toolButtonStyle = Qt::ToolButtonIconOnly;
-        KtCode code               = toolbar->build(KT_IID_TOOLBAR_KtdAutoCode_Table,
-                                                   KtwActionToolbar::HorizontalIcon); // build
+        code = toolbar->build(KT_IID_TOOLBAR_KtdAutoCode_Table, KtwActionToolbar::HorizontalIcon);
+        KtwBasePanel::addTitleWidget(toolbar, 1);
 
         // pass action signal
-        connect(toolbar, SIGNAL(sendAction(QString, QString)), // br
-                this, SIGNAL(sendAction(QString, QString)));
+        connect(toolbar, &KtwActionToolbar::sendAction,
+                [ = ](const QString& iid, const QString& value) {
+                    // debug
+                    qDebug() << iid << "," << value;
+                    emit sendAction(iid, value);
+                });
+
+        // check box
+        QCheckBox* checkBox = new QCheckBox("Modify In File", this);
+        KtwBasePanel::addTitleWidget(checkBox, 1);
     }
 
     //===================================

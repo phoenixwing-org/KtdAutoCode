@@ -6,6 +6,7 @@
  */
 
 // Qt
+#include <QCheckBox>
 #include <QLabel>
 #include <QVBoxLayout>
 
@@ -39,30 +40,35 @@ KtCode KtwOutputPanel::build() {
     // KtwBasePanel::setIcon("cn.kt.doc.AutoCode.Panel.Output.svg"); // icon
     KtCode code = KtwBasePanel::build(); // build
 
-    //===================================
-    // 15. 标题区域准备
-    QFrame* titleBar = new QFrame(this);
-    titleBar->setFixedHeight(35);
-    KtwBasePanel::addWidget(titleBar, 0); // add to layout
-
     // toolbar
     {
-        KtwActionToolbar* toolbar = new KtwActionToolbar(titleBar);
+        KtwActionToolbar* toolbar = new KtwActionToolbar(this);
+        toolbar->_toolButtonStyle = Qt::ToolButtonIconOnly;
+        toolbar->_iconSize        = QSize(20, 20);
 
         // build toolbar by iid
-        toolbar->_toolButtonStyle = Qt::ToolButtonIconOnly;
-        KtCode code               = toolbar->build(KT_IID_TOOLBAR_KtdAutoCode_Output,
-                                                   KtwActionToolbar::HorizontalIcon); // build
+        code = toolbar->build(KT_IID_TOOLBAR_KtdAutoCode_Output, KtwActionToolbar::HorizontalIcon);
+        KtwBasePanel::addTitleWidget(toolbar, 1);
 
         // pass action signal
-        connect(toolbar, SIGNAL(sendAction(QString, QString)), // br
-                this, SIGNAL(sendAction(QString, QString)));
+        connect(toolbar, &KtwActionToolbar::sendAction,
+                [ = ](const QString& iid, const QString& value) {
+                    // debug
+                    qDebug() << iid << "," << value;
+                    emit sendAction(iid, value);
+                });
+
+        // check box
+        QCheckBox* checkBoxAutoClear = new QCheckBox("Auto Clear", this);
+        KtwBasePanel::addTitleWidget(checkBoxAutoClear, 0);
+        QCheckBox* checkBoxPrintCodes = new QCheckBox("Print Codes", this);
+        KtwBasePanel::addTitleWidget(checkBoxPrintCodes, 0);
     }
 
     // 主框架
     QFrame* center = new QFrame(this);
     KtwBasePanel::addWidget(center, 1); // add to layout
-    center->setStyleSheet("background-color:#00BAAD;border:none");
+    // center->setStyleSheet("background-color:#00BAAD;border:none");
 
     // label TODO: only for debug
     QLabel* spaceLabel = new QLabel(center);
