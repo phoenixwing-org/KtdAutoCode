@@ -12,6 +12,7 @@
 
 // Qt
 #include <QImage>
+#include <QList>
 #include <QObject>
 
 // Kt
@@ -60,6 +61,19 @@ public:
      * @return error code
      */
     KtCode configOfClassSave(const QString& filePath, KtinError* err = nullptr);
+
+    /**
+     * @brief checkout the file list
+     * @param folder_path the folder path
+     * @param file_extensions the file extensions
+     */
+    QStringList checkoutFileList(const QString& folder_path, const QStringList& file_extensions);
+
+    /**
+     * @brief checkout the file list
+     * @note use the parameter->CurrentFolder
+     */
+    KtCode checkoutFileList();
 
     /**
      * @brief pretreat

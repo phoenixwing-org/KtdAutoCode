@@ -86,6 +86,20 @@ public slots:
     int onLoadModelFile(const QString& filePath);
 
     /**
+     * @brief on Open Folder
+     *
+     * @return int 0:load success -1:load failed
+     */
+    int onOpenCurrentFolder();
+
+    /**
+     * @brief on Open File
+     *
+     * @return int 0:load success -1:load failed
+     */
+    int onOpenCurrentFile();
+
+    /**
      * @brief open config file
      *
      * @return int error code
@@ -111,9 +125,6 @@ public slots:
      * @return void
      */
     void onUpdateModel();
-
-private:
-    QList<QString> getFileList(const QString& folder_path, const QStringList& file_extensions);
 
 private:
     KtdAutoCodeCore_spr  core;      // core inside

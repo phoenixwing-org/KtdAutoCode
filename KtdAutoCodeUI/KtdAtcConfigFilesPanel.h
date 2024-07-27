@@ -9,6 +9,9 @@
 #ifndef KtdAtcConfigFilesPanel_H
 #define KtdAtcConfigFilesPanel_H
 
+// Qt
+#include <QStandardItemModel>
+
 // Ktw
 #include "KtCode.h"
 #include "KtwBasePanel.h"
@@ -69,6 +72,11 @@ public:
     void initialComboCurtFolder();
 
     /**
+     * @brief  on Action
+     */
+    void onAction(const QString& iid, const QString& value);
+
+    /**
      * @brief Set Accept On Notify Of Value Change
      * @param[in] isConnect is Connect or not
      */
@@ -108,6 +116,7 @@ private:
     QLabel*                     _labelTitle; // title for panel
     QVBoxLayout*                _layout;     // layout for window
     QString                     _title1;     // panel title string
+    QStandardItemModel          _fileModel;  // model for tree view
 };
 
 #endif

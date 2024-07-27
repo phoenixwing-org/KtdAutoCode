@@ -93,12 +93,12 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
     connect(KtinLoadDelegate::getInstance().get(), SIGNAL(done()), this, SLOT(onUpdateModel()),
             Qt::QueuedConnection);
 
-    onLoadConfig(); // 界面OK， load config
-
     // TODO 临时调试加载
     parameter->setDebugData(); // 设置临时数据
 
-    onLoadModelFile(parameter->CurrentFile); // 加载临时数据
+    onLoadConfig(); // 界面OK， load config
+
+    onOpenCurrentFolder(); // 打开文件夹加载临时数据
 
     return _build;
 }
@@ -143,6 +143,9 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     else if (0 == iid.compare(KT_IID_ACTION_KtwBasePanel_close)) {
         if (dialog) dialog->closePrimarySideBar(); // close PrimarySideBar
     }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Project.Read")) {
+        onOpenCurrentFile(); // read current File
+    }
     else {
         KT_DEBUG_FUNCTION_NAME_QT() << "Error: No Action for " << iid;
         return KT_E_INVALIDARG;
@@ -167,6 +170,41 @@ int KtdAutoCodeCmd::onLoadModelFile(const QString& filePath) {
     return 0;
 }
 //--------------------------------------------------
+int KtdAutoCodeCmd::onOpenCurrentFolder() {
+    if (parameter->CurrentFolder.size() < 5) return KT_E_INVALIDARG;
+
+    int code = core->checkoutFileList();
+    if (code) {
+        qDebug() << "onOpenCurrentFolder() error: " << code;
+        return code;
+    }
+
+    // 默认加载第一个
+    if (parameter->fileList.size()) {
+        parameter->CurrentFile = parameter->fileList[ 0 ]; //  文件
+
+        return onOpenCurrentFile(); // 加载文件
+    }
+
+    return code;
+}
+//--------------------------------------------------
+int KtdAutoCodeCmd::onOpenCurrentFile() {
+    if (parameter->CurrentFile.size() < 5) return KT_E_INVALIDARG;
+
+    // 加载文件
+    qDebug() << "parameter->CurrentFile =" << parameter->CurrentFile;
+    // 加载文件
+    QDir    dir(parameter->CurrentFolder);
+    QString filePath = dir.filePath(parameter->CurrentFile);
+    qDebug() << "filePath =" << filePath;
+
+    int code = onLoadModelFile(filePath);
+
+    dialog->UpdateDialog();
+    return code;
+}
+//--------------------------------------------------
 int KtdAutoCodeCmd::onLoadConfig() {
     if (!core) return KT_E_POINTER;
     KT_DEBUG_FUNCTION_NAME_QT();
@@ -176,26 +214,6 @@ int KtdAutoCodeCmd::onLoadConfig() {
     dialog->UpdateDialog();
     return 0;
 }
-//------------------------------------------------------------------
-QList<QString> KtdAutoCodeCmd::getFileList(const QString&     folder_path,
-                                           const QStringList& file_extensions) {
-    QList<QString> file_list;
-    QDir           dir(folder_path);
-    if (!dir.exists()) {
-        return file_list;
-    }
-
-    for (const QString& extension : file_extensions) {
-        // 当前目录的文件列表
-        QStringList file_name_list = dir.entryList(QStringList{extension}, QDir::Files, QDir::Name);
-        if (file_name_list.size() > 0) {
-            for (const QString& fileName : file_name_list) {
-                file_list += dir.path() + QDir::separator() + fileName;
-            }
-        }
-    }
-    return file_list;
-}
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onOpen() {
     KT_DEBUG_FUNCTION_NAME_QT();
@@ -203,39 +221,27 @@ int KtdAutoCodeCmd::onOpen() {
     // user current folder
     QString folderPath = parameter->CurrentFolder;
     int     code       = 0;
-    qDebug() << parameter->CurrentFolder;
 
     //    check path
     if (!folderPath.isEmpty()) {
-        folderPath = QDir::homePath();
+        // folderPath = QDir::homePath();
+        folderPath = "E:\\workspace\\Kt\\KtCore";
+        qDebug() << "folderPath is Empty, set default " << folderPath;
     }
 
     // get user select file path
     folderPath = QFileDialog::getExistingDirectory(dialog, tr("Open Folder"), folderPath,
                                                    QFileDialog::ShowDirsOnly |
                                                        QFileDialog::DontResolveSymlinks);
-
-    QStringList    fileExtensions = {"*.csv", "*.json"};
-    QList<QString> fileList       = getFileList(folderPath, fileExtensions);
-    qDebug() << "fileList:" << fileList;
-
-    // 更新到UI的文件列表中
-    if (!fileList.isEmpty()) {
-        parameter->fileList = fileList;
-        QString folderPath  = fileList[ 0 ].left(fileList[ 0 ].lastIndexOf("/"));
-        parameter->RecentFolders.append(folderPath);
-        dialog->UpdateDialog();
-
-        // 默认加载第一个
-        code = onLoadModelFile(fileList[ 0 ]);
+    // check
+    if (folderPath.size()) {
+        parameter->CurrentFolder = folderPath;
+        qDebug() << "CurrentFolder set to" << parameter->CurrentFolder;
     }
-    // for test
-    for (const QString& fileName : fileList) {
-        qDebug() << "文件: " << fileName;
+    else {
+        return KT_E_INVALIDARG;
     }
-
-    qDebug() << "KtdAutoCodeCmd::onOpen" << folderPath;
-    return code;
+    return onOpenCurrentFolder();
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onSave() {

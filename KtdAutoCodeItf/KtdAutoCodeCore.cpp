@@ -276,6 +276,43 @@ KtCode KtdAutoCodeCore::configOfClassSave(const QString& filePath, KtinError* er
     fileToWrite.close();
     return 0;
 }
+//------------------------------------------------------------------
+QStringList KtdAutoCodeCore::checkoutFileList(const QString&     folder_path,
+                                              const QStringList& file_extensions) {
+    QStringList file_list;
+    QDir        dir(folder_path);
+    if (!dir.exists()) {
+        return file_list;
+    }
+
+    for (const QString& extension : file_extensions) {
+        // 当前目录的文件列表
+        QStringList file_name_list = dir.entryList(QStringList{extension}, QDir::Files, QDir::Name);
+        if (file_name_list.size() > 0) {
+            for (const QString& fileName : file_name_list) {
+                file_list += fileName;
+                qDebug() << dir.path() + QDir::separator() + fileName;
+            }
+        }
+    }
+    return file_list;
+}
+//------------------------------------------------
+KtCode KtdAutoCodeCore::checkoutFileList() {
+
+    QStringList fileExtensions = {"*.csv", "*.json"};
+    QStringList fileList       = checkoutFileList(parameter->CurrentFolder, fileExtensions);
+    parameter->fileList        = fileList;
+
+    qDebug() << "FileList:" << fileList;
+
+    // 更新到目录中
+    if (!parameter->RecentFolders.contains(parameter->CurrentFolder)) {
+        parameter->RecentFolders.insert(0, parameter->CurrentFolder);
+    }
+
+    return 0;
+}
 //------------------------------------------------
 KtCode KtdAutoCodeCore::pretreat() {
     KT_DEBUG_FUNCTION_NAME_QT();

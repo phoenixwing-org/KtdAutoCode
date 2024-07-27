@@ -8,6 +8,7 @@
 // Qt
 #include <QListView>
 #include <QStandardItem>
+#include <QStringList>
 #include <QVBoxLayout>
 
 // Kt
@@ -26,7 +27,9 @@ KtdAtcConfigFilesPanel::KtdAtcConfigFilesPanel(QWidget* parent)
     , _title1()
     // , _mainLayout(nullptr)
     , ui(new Ui::KtdAtcConfigFilesFrame)
-    , parameter(nullptr) {
+    , parameter(nullptr)
+    , _fileModel(0, 1) // row,column,
+{
 }
 //--------------------------------------------------------
 KtdAtcConfigFilesPanel::~KtdAtcConfigFilesPanel() {
@@ -62,11 +65,7 @@ KtCode KtdAtcConfigFilesPanel::build() {
 
         // pass action signal
         connect(toolbar, &KtwActionToolbar::sendAction,
-                [ = ](const QString& iid, const QString& value) {
-                    // debug
-                    qDebug() << iid << "," << value;
-                    emit sendAction(iid, value);
-                });
+                [ = ](const QString& iid, const QString& value) { onAction(iid, value); });
     }
 
     // add a center widget as the father of ui
@@ -74,50 +73,26 @@ KtCode KtdAtcConfigFilesPanel::build() {
     KtwBasePanel::addWidget(center, 1);  // add to layout
     ui->setupUi(center);                 // initial ui
 
+    // listViewConfigFiles
+    ui->listViewConfigFiles->setModel(&_fileModel);
     ui->listViewConfigFiles->setVisible(true);
     ui->listViewConfigFiles->setContentsMargins(10, 10, 10, 10);
-    UpdateDialog(); // Update dialog
-
-    // // 主框架 代码创建
-    // QFrame* center = new QFrame(this);
-    // KtwBasePanel::addWidget(center, 1); // add to layout
-    // center->setMinimumHeight(90);       // TOOL_EXPAND_HEIGHT
-    // center->setStyleSheet("background-color:#00BAAD;border:none");
-
-    // _mainLayout = new QVerticalLayout(center);
-    // mainLayout->setSpacing(0);
-    // mainLayout->setContentsMargins(0, 0, 0, 0);
-
-    // //folderLayout
-    // QHBoxLayout* folderLayout = new QHBoxLayout(mainLayout);
-    // folderLayout->setSpacing(0);
-    // folderLayout->setContentsMargins(0, 0, 0, 0);
-    // folderLayout->setAlignment(Qt::AlignLeft);
-    // folderLayout->setContentsMargins(0, 0, 0, 0);
-
-    // // 文件夹选择
-    // QLabel* folderLabel = new QLabel(folderLayout);
-    // folderLabel->setStyleSheet("border:none;background-color:#00BAAD;");
-    // folderLabel->setText("folder");
-    // folderLabel->setMinimumHeight(30);
-    // folderLabel->setAlignment(Qt::AlignCenter);
-    // folderLayout->addWidget(folderLabel);
-
-    // QLineEdit folderEdit = new QLineEdit(folderLayout);
-    // folEdit->setPlaceholderText("请输入文件夹路径");
-    // folderEdit->setStyleSheet("border:none;background-color:#00BAAD;");
-    // folderEdit->setMinimumHeight(30);
-    // folderEdit->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-    // folderEdit->setAlignment(Qt::AlignCenter);
-    // folderLayout->addWidget(folderEdit);
-    // folderLayout->setSpacing(0);
-    // folderLayout->setContentsMargins(0, 0, 0, 0);
 
     return 0;
 }
 //----------------------------------------
 void KtdAtcConfigFilesPanel::initialComboCurtFolder() {
     // TODO delete
+}
+//----------------------------------------
+void KtdAtcConfigFilesPanel::onAction(const QString& iid, const QString& value) {
+    // debug
+    qDebug() << iid << "," << value;
+    this->UpdateInfos(); // get values
+
+    emit sendAction(iid, value);
+
+    // cn.kt.doc.AutoCode.Project.Read
 }
 //----------------------------------------
 void KtdAtcConfigFilesPanel::onValueChanged() {
@@ -165,26 +140,40 @@ int KtdAtcConfigFilesPanel::UpdateDialog() {
     // // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE DIALOG
 
     //=User code here:==========================================
+
     // update  param  to ui
 
-    // update recent folder
-    ui->comboBoxRecentFolders->clear();
+    QMap<QString, int> map;
+
     for (QString item : parameter->RecentFolders) {
-        ui->comboBoxRecentFolders->addItem(item);
+        if (item.size() > 3) map[ item ] = 1;
     }
 
-    const QStringList& fileList = parameter->fileList;
-    if (fileList.isEmpty()) return 0;
+    ui->comboBoxRecentFolders->clear();
+    QMapIterator<QString, int> i(map);
+    while (i.hasNext()) {
+        i.next();
+        ui->comboBoxRecentFolders->addItem(i.key());
+        // qDebug() << i.key() << i.value();
+    }
 
-    // 创建一个QStandardItemModel实例
-    QStandardItemModel model(0, 1); // row,column,
-    ui->listViewConfigFiles->setModel(&model);
-    ui->listViewConfigFiles->setWindowTitle("File List");
+    if (parameter->CurrentFolder.size() > 3) {
+        ui->comboBoxRecentFolders->setCurrentText(parameter->CurrentFolder);
+    }
+
+    QStringList fileList = parameter->fileList;
+    if (fileList.isEmpty()) {
+        qDebug() << "fileList is empty";
+        return 0;
+    }
+
+    _fileModel.clear();
     // prepare model
     for (const QString filePath : fileList) {
         QString fileName = filePath.right(filePath.length() - filePath.lastIndexOf("/") - 1);
-        model.appendRow(new QStandardItem(fileName));
+        _fileModel.appendRow(new QStandardItem(fileName));
     }
+
     ui->listViewConfigFiles->show(); // 刷新列表parameter
 
     UpdateSensitivity();
@@ -207,8 +196,22 @@ int KtdAtcConfigFilesPanel::UpdateInfos() {
     // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE INFORS
 
     // update ui to param
-    // parameter->SearchStr = ui->lineEditSearchStr->text();
 
+    // TODO get
+    //  = ui->listViewConfigFiles->get();
+
+    // 获取当前选中项的模型索引
+    QModelIndex index = ui->listViewConfigFiles->currentIndex();
+
+    // 如果有索引，获取它的内容
+    if (index.isValid() && ui->listViewConfigFiles->model()) {
+        QString itemText = ui->listViewConfigFiles->model()->data(index).toString();
+        // 使用itemText
+
+        qDebug() << "Selected item: " << itemText;
+        if (itemText.size() > 3) parameter->CurrentFile = itemText;
+    }
+    qDebug() << "parameter->CurrentFile =" << parameter->CurrentFile;
     return 0;
 }
 //----------------------------------------
