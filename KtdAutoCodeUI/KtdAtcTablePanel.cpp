@@ -50,7 +50,7 @@ KtCode KtdAtcTablePanel::build() {
     //===================================
     // 10. 父类设定
     //===================================
-    KtwBasePanel::setTitle(tr("KtFileTitle.json"));
+    KtwBasePanel::setTitle(tr("TABLE"));
     KtwBasePanel::setMinimumHeight(150);
     KtwBasePanel::setBaseSize(600, 300);
     // KtwBasePanel::setIcon("cn.kt.doc.AutoCode.Panel.Table.svg"); // icon
@@ -124,6 +124,7 @@ int KtdAtcTablePanel::UpdateDialog() {
 
     _tableView->resizeColumnsToContents(); // 设置所有列宽度自适应内容
 
+    KtwBasePanel::setTitle(parameter->CurrentFile);
     return 0;
 }
 //------------------------------------------------------------------

@@ -8,6 +8,7 @@
 // Qt
 #include <QCheckBox>
 #include <QLabel>
+#include <QTextEdit>
 #include <QVBoxLayout>
 
 // Kt
@@ -68,12 +69,16 @@ KtCode KtwOutputPanel::build() {
     // 主框架
     QFrame* center = new QFrame(this);
     KtwBasePanel::addWidget(center, 1); // add to layout
-    // center->setStyleSheet("background-color:#00BAAD;border:none");
 
-    // label TODO: only for debug
-    QLabel* spaceLabel = new QLabel(center);
+    // 创建一个 QVBoxLayout 作为窗口的布局
+    QVBoxLayout* layout = new QVBoxLayout(center);
+    // 创建一个 QTextEdit 控件
+    QTextEdit* text_edit = new QTextEdit(center);
+    // 将 QTextEdit 控件添加到布局中
+    layout->addWidget(text_edit);
 
-    spaceLabel->setText("==>\n\
+    text_edit->setStyleSheet("background-color:#FFFFFF;border:none");
+    text_edit->setPlainText("==>\n\
 Delete E:\\workspace\\KTCTestSample\\KTCTestSampleFrm\\IdentityCard\\Objects OK\n\
 Delete E:\\workspace\\KTCTestSample\\KTCTestSampleFrm\\KTCTestSampleCatalog.m\\Objects OK\n\
 Delete E:\\workspace\\KTCTestSample\\KTCTestSampleFrm\\KTCTestSampleUI.m\\Objects OK\n\
@@ -84,7 +89,8 @@ Delete E:\\workspace\\KTCTestSample\\KTCTestSampleTlb\\KTCTestSampleAdn.m\\Objec
  <=  Delete complete.A total of 7 Objects folders were deleted.\n\
  ==> \n\
  <= Delete complete.A total of 0 OBJ files were deleted.");
-    spaceLabel->setWordWrap(true);
-    spaceLabel->resize(699, 150);
+
+    // text_edit->setWordWrap(true);
+
     return 0;
 }

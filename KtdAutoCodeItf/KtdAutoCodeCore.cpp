@@ -200,22 +200,25 @@ KtCode KtdAutoCodeCore::configOfAppSave(KtinError* err) {
 //--------------------------------------------------------------------
 KtCode KtdAutoCodeCore::configOfClassSave(const QString& filePath, KtinError* err) {
     if (!parameter) return KT_E_INVALIDARG;
-    qDebug() << __FUNCTION__ << " write to " << filePath;
+    QString filePathTarget = filePath;
+
+    { // 获取配置文件路径
+        QFileInfo fileInfo(filePath);
+        if (fileInfo.suffix().toLower() != "json") {
+            qDebug() << __FUNCTION__ << filePath << " suffix is not json. add json suffix.";
+            filePathTarget.append(".json");
+            // return KT_E_INVALIDARG;
+        }
+    }
+    qDebug() << __FUNCTION__ << " write to " << filePathTarget;
     parameter->dump(false);
 
-    // 获取配置文件路径
-    QFileInfo fileInfo(filePath);
-    if (fileInfo.suffix().toLower() != "json") {
-        qDebug() << __FUNCTION__ << filePath << " suffix is not json.";
-        return KT_E_INVALIDARG;
-    }
-
     // 打开文件
-    QFile fileToWrite(filePath);
+    QFile fileToWrite(filePathTarget);
 
     // 如果无法打开文件，则抛出异常
     if (!fileToWrite.open(QIODevice::WriteOnly | QIODevice::Text)) {
-        KT_ERROR(err, KtinError::IOError, "Cannot open file " + filePath);
+        KT_ERROR(err, KtinError::IOError, "Cannot open file " + filePathTarget);
         return KT_E_FILE_OPEN;
     }
     // serialize the data into json
@@ -267,7 +270,7 @@ KtCode KtdAutoCodeCore::configOfClassSave(const QString& filePath, KtinError* er
     QJsonDocument doc(jsRoot); // doc
     QByteArray    data = doc.toJson(QJsonDocument::Indented);
     if (0 > fileToWrite.write(data)) {
-        KT_ERROR(err, KtinError::IOError, "Error writing to file " + filePath);
+        KT_ERROR(err, KtinError::IOError, "Error writing to file " + filePathTarget);
         if (fileToWrite.isOpen()) fileToWrite.close();
         return KT_E_FAIL;
     }

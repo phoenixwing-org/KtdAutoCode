@@ -86,13 +86,16 @@ void KtdAtcConfigFilesPanel::initialComboCurtFolder() {
 }
 //----------------------------------------
 void KtdAtcConfigFilesPanel::onAction(const QString& iid, const QString& value) {
-    // debug
-    qDebug() << iid << "," << value;
-    this->UpdateInfos(); // get values
+    // debug     qDebug() << iid << "," << value;
+    if (0 == iid.compare("cn.kt.doc.AutoCode.Project.List")) {
+        // 获得当前的文件夹
+        parameter->CurrentFolder = ui->comboBoxRecentFolders->currentText();
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Project.Read")) {
+        this->UpdateInfos(); // get values
+    }
 
     emit sendAction(iid, value);
-
-    // cn.kt.doc.AutoCode.Project.Read
 }
 //----------------------------------------
 void KtdAtcConfigFilesPanel::onValueChanged() {

@@ -146,6 +146,9 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Project.Read")) {
         onOpenCurrentFile(); // read current File
     }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Project.List")) {
+        onOpenCurrentFolder(); // read current List
+    }
     else {
         KT_DEBUG_FUNCTION_NAME_QT() << "Error: No Action for " << iid;
         return KT_E_INVALIDARG;
@@ -158,7 +161,6 @@ int KtdAutoCodeCmd::onLoadModelFile(const QString& filePath) {
     KT_DEBUG_FUNCTION_NAME_QT() << filePath;
     KtinError error;
 
-    parameter->CurrentFile = filePath;
     // fetch data from network and/or file
     KtinLoadDelegate::getInstance()->fetchData(filePath, &error);
 

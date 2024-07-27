@@ -37,9 +37,8 @@ int main(int argc, char* argv[]) {
     }
 
     // windows title
-    const char* version = "4.0.1"; // version
     // default windows title
-    cmd.giveMyView()->setWindowTitle(QObject::tr("Kt Auto Code - %1").arg(version));
+    cmd.giveMyView()->setWindowTitle(QObject::tr("Kt Auto Code"));
 
     return app.exec();
 }
