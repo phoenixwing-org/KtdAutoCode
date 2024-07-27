@@ -22,8 +22,8 @@
 #include "ListKtString.h"
 
 // Ktd
-#include "KtdAtcPrimarySideBar.h"
 #include "KtdAtcCodePropertyPanel.h"
+#include "KtdAtcPrimarySideBar.h"
 #include "KtdAtcTablePanel.h"
 #include "KtdAutoCodeView.h"
 #include "KtwActionToolbar.h"
@@ -71,18 +71,21 @@ int KtdAutoCodeView::build() {
     KT_DEBUG_FUNCTION_NAME_QT();
 
     // only create once
-    KtdBaseView::_headerHeight = 50;
+    KtdBaseView::_headerHeight = 35;
     KtdBaseView::_footerHeight = 25;
 
     // header
     {
         _header = new KtdHeader(this); // initial
+        _header->setFixedHeight(KtdBaseView::_headerHeight);
 
         // toolbar
         KtwActionToolbar* toolbar = new KtwActionToolbar(_header);
+        toolbar->_iconSize        = QSize(24, 24);
+        // toolbar->_toolButtonStyle = 默认有文字
 
         // build toolbar by iid
-        _build = toolbar->build(KT_IID_TOOLBAR_KtdAutoCode_main); // build actions
+        _build = toolbar->build(KT_IID_TOOLBAR_KtdAutoCode_Main); // build actions
 
         // pass action signal
         connect(toolbar, SIGNAL(sendAction(QString, QString)), // br
@@ -96,7 +99,7 @@ int KtdAutoCodeView::build() {
 
         // mainLayout
         QHBoxLayout* mainLayout = new QHBoxLayout(_center);
-        mainLayout->setSpacing(0);                  // set space
+        mainLayout->setSpacing(1);                  // set space
         mainLayout->setContentsMargins(0, 0, 0, 0); // set margin
 
         //.layout:first column start 侧边栏-左
@@ -109,16 +112,16 @@ int KtdAutoCodeView::build() {
 
         _primarySideBar = new KtdAtcPrimarySideBar(splitter);
         _primarySideBar->setObjectName("mainExpandFrame");
-        _primarySideBar->setStyleSheet("QFrame#mainExpandFrame{border:1px solid #6A6A6A}");
+        // _primarySideBar->setStyleSheet("QFrame#mainExpandFrame{border:1px solid #6A6A6A}");
 
         //_primarySideBar->setFixedWidth(TOOL_EXPAND_WIDTH);
 
         _primarySideBar->build();
 
         // 获得Panel的指针：
-        _panelCodeProperty     = _primarySideBar->_panelCodeProperty;     // Panel Property
-        _panelFindReplace      = _primarySideBar->_panelFindReplace;      // Panel Control
-        _panelConfigFiles = _primarySideBar->_panelConfigFiles; // Panel Action
+        _panelCodeProperty = _primarySideBar->_panelCodeProperty; // Panel Property
+        _panelFindReplace  = _primarySideBar->_panelFindReplace;  // Panel Control
+        _panelConfigFiles  = _primarySideBar->_panelConfigFiles;  // Panel Action
 
         // TODO: 倒过来，view里面创建panel 传递给sideBar
 
@@ -139,6 +142,10 @@ int KtdAutoCodeView::build() {
         rightLayout->setContentsMargins(0, 0, 0, 0);             // margin
         splitter->addWidget(rightWidget);                        // add right
 
+        // 方法一，将布局中的两个控件设置为0：1
+        splitter->setStretchFactor(0, 0);
+        splitter->setStretchFactor(0, 1);
+
         // adjust the group list width
         QList<int> sizes;
         sizes << 40 << TOOL_EXPAND_WIDTH;
@@ -152,7 +159,11 @@ int KtdAutoCodeView::build() {
 
     // footer
     _footer = new KtdFooter(this);
-    _footer->setMessage(tr("Auto Code page footer"));
+    _footer->setMessage(tr(" V5.0 2024"));
+    _footer->addAction("cn.kt.doc.AutoCode.Panel.Toggle.Primary");
+    _footer->addAction("cn.kt.doc.AutoCode.Panel.Toggle.Output");
+    connect(_footer, SIGNAL(sendAction(QString, QString)), // br
+            this, SIGNAL(sendAction(QString, QString)));
 
     // set parent parameter
     KtdBaseView::setHeader(_header); // header
@@ -241,7 +252,7 @@ void KtdAutoCodeView::toggleActionExtendPanel(QString iid) {
     if (_primarySideBar->isPanelActionExtendNull()) return; // check
 
     // sub panel is visible, then hide main panel
-    // QString iid = "cn.kt.doc.AutoCode.ActionExtendPanel";
+    // QString iid = "cn.kt.doc.AutoCode.Panel.Project";
     if (_primarySideBar->isPanelActionExtendIsVisible()) {
         _primarySideBar->hide();
         emit sendPrimarySideBarHide(true, iid);

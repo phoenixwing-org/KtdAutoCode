@@ -7,6 +7,7 @@
 
 // Qt
 #include <QAbstractItemView>
+#include <QCheckBox>
 #include <QFrame>
 #include <QHeaderView>
 #include <QLabel>
@@ -16,6 +17,7 @@
 // Kt
 #include "KtdActionParam.h"
 #include "KtdAtcTablePanel.h"
+#include "KtwActionToolbar.h"
 
 // Itf
 #include "../KtdAutoCodeItf/public/KtdAutoCodeParam.h"
@@ -48,14 +50,37 @@ KtCode KtdAtcTablePanel::build() {
     //===================================
     // 10. 父类设定
     //===================================
-    KtwBasePanel::setTitle(tr("Configurations"));
+    KtwBasePanel::setTitle(tr("KtFileTitle.json"));
     KtwBasePanel::setMinimumHeight(150);
     KtwBasePanel::setBaseSize(600, 300);
-    KtwBasePanel::setIcon("ktd-receiver-toolbar-image.svg"); // icon
-    KtCode code = KtwBasePanel::build();                     // build
+    // KtwBasePanel::setIcon("cn.kt.doc.AutoCode.Panel.Table.svg"); // icon
+    KtCode code = KtwBasePanel::build(); // build
+
+    // toolbar
+    {
+        KtwActionToolbar* toolbar = new KtwActionToolbar(this);
+        toolbar->_toolButtonStyle = Qt::ToolButtonIconOnly;
+        toolbar->_iconSize        = QSize(20, 20);
+
+        // build toolbar by iid
+        code = toolbar->build(KT_IID_TOOLBAR_KtdAutoCode_Table, KtwActionToolbar::HorizontalIcon);
+        KtwBasePanel::addTitleWidget(toolbar, 1);
+
+        // pass action signal
+        connect(toolbar, &KtwActionToolbar::sendAction,
+                [ = ](const QString& iid, const QString& value) {
+                    // debug
+                    qDebug() << iid << "," << value;
+                    emit sendAction(iid, value);
+                });
+
+        // check box
+        QCheckBox* checkBox = new QCheckBox("Modify In File", this);
+        KtwBasePanel::addTitleWidget(checkBox, 1);
+    }
 
     //===================================
-    // 20. 绘图的区域准备
+    // 20. Table的区域准备
     //===================================
     // 20.1 中心区域
     _centerFrame = new QFrame(this);

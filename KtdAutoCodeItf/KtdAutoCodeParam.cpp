@@ -131,18 +131,21 @@ QString KtdAutoCodeParam::json() const {
 //--------------------------------------------------------------------
 void KtdAutoCodeParam::setDebugData() {
     // 自定义路径
-    CurrentFolder = Ktd::getDirRoot() + "data/AutoCode/" + KT_FILE_KtAutoCode_DATA;
+    CurrentFolder = Ktd::getDirRoot() + "data/AutoCode/";
+    qDebug() << "CurrentFolder:" << CurrentFolder;
+    CurrentFile = CurrentFolder + KT_FILE_KtAutoCode_DATA;
+    qDebug() << "CurrentFile:" << CurrentFile;
 
-#if 0
+#if 1
     // 需要时放开
     //  CurrentFile = CurrentFolder + "\\" + "KtdAutoCodeItem.csv";
 
     // 其他的
-    NamePrefix     = "Kt";        // 3
-    NameMiddle     = "AutoCode";  // 4
-    NameSpace      = "Kt";        // 5
-    AppendFunction = "append";    // 6
-    SearchStr      = "AutoCode";  // 8
-    ReplaceStr     = "SmartCode"; // 9
+    NamePrefix     = "Kt";            // 3
+    NameMiddle     = "AutoCode";      // 4
+    NameSpace      = "Kt";            // 5
+    AppendFunction = "append";        // 6
+    SearchStr      = "CurrentFolder"; // 8
+    ReplaceStr     = "SourceFolder";  // 9
 #endif
 }
