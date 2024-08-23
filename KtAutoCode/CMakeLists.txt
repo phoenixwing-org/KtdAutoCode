@@ -24,7 +24,7 @@ find_package(Qt5 COMPONENTS Widgets Core REQUIRED)
 IF (WIN32) # windows
     set(app_WINRC main.rc)
     set_property(SOURCE main.rc APPEND PROPERTY
-        OBJECT_DEPENDS ${PROJECT_SOURCE_DIR}/KtAutoCode.ico
+        OBJECT_DEPENDS ${PROJECT_SOURCE_DIR}/logo.ico
         )
 ELSE () # linux
   set(app_WINRC "")
