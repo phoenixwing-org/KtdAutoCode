@@ -100,7 +100,7 @@ KtCode KtdAtcTablePanel::build() {
         }
         _tableView->horizontalHeader()->setStretchLastSection(true);
         _tableView->setEditTriggers(QAbstractItemView::AllEditTriggers);
-        _tableView->setSelectionBehavior(QAbstractItemView::SelectRows);
+        _tableView->setSelectionBehavior(QAbstractItemView::SelectItems);
         _tableView->resizeColumnsToContents(); // 设置所有列宽度自适应内容
         vLayout->addWidget(_tableView);
     }

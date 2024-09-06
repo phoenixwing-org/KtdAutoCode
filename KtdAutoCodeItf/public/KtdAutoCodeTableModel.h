@@ -69,6 +69,14 @@ public:
     QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
 
     /**
+     * @brief Reimplements flags() in QAbstractTableModel
+     *
+     * @param index indicates the cell position to retrieve the data from
+     * @return flag:Indicate whether the cell is enabled and optional and editable
+     */
+    Qt::ItemFlags flags(const QModelIndex& index) const override;
+
+    /**
      * @brief Reimplements headData() in QAbstractTableModel
      *
      * @param section row or column number
@@ -84,6 +92,16 @@ public:
      * @return void
      */
     void loadData();
+
+    /**
+     * @brief Reimplements setData() in QAbstractTableModel
+     *
+     * @param index indicates the cell position to set the data
+     * @param value the new value to be set
+     * @param role Only supports EditRole
+     * @return bool indicating whether the data was set successfully
+     */
+    bool setData(const QModelIndex& index, const QVariant& value, int role = Qt::EditRole) override;
 
     /**
      * @brief get KtdAutoCodeItem by its row number
