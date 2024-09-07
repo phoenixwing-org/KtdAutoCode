@@ -252,7 +252,8 @@ int KtdAutoCodeCmd::onSave() {
 
     core->calculate(); // 仅供测试CLI调用VB
 
-    return core->configOfClassSave(parameter->CurrentFile);
+    QString filePath = parameter->CurrentFolder + "/" + parameter->CurrentFile;
+    return core->configOfClassSave(filePath);
 }
 //--------------------------------------------------
 void KtdAutoCodeCmd::onShowPrimarySideBar() {

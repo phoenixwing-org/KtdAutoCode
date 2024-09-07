@@ -200,7 +200,7 @@ KtCode KtdAutoCodeCore::configOfAppSave(KtinError* err) {
 //--------------------------------------------------------------------
 KtCode KtdAutoCodeCore::configOfClassSave(const QString& filePath, KtinError* err) {
     if (!parameter) return KT_E_INVALIDARG;
-    QString filePathTarget = parameter->CurrentFolder + "/" + filePath;
+    QString filePathTarget = filePath;
     { // 获取配置文件路径
         QFileInfo fileInfo(filePath);
         if (fileInfo.suffix().toLower() != "json") {
