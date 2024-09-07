@@ -146,18 +146,15 @@ int KtdAtcConfigFilesPanel::UpdateDialog() {
 
     // update  param  to ui
 
-    QMap<QString, int> map;
+    QStringList recentFoldersList;
 
     for (QString item : parameter->RecentFolders) {
-        if (item.size() > 3) map[ item ] = 1;
+        if (item.size() > 3) recentFoldersList.append(item);
     }
 
     ui->comboBoxRecentFolders->clear();
-    QMapIterator<QString, int> i(map);
-    while (i.hasNext()) {
-        i.next();
-        ui->comboBoxRecentFolders->addItem(i.key());
-        // qDebug() << i.key() << i.value();
+    for (const QString& folder : recentFoldersList) {
+        ui->comboBoxRecentFolders->addItem(folder);
     }
 
     if (parameter->CurrentFolder.size() > 3) {

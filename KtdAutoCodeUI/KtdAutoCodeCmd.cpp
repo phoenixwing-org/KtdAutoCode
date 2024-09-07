@@ -174,6 +174,11 @@ int KtdAutoCodeCmd::onLoadModelFile(const QString& filePath) {
 //--------------------------------------------------
 int KtdAutoCodeCmd::onOpenCurrentFolder() {
     if (parameter->CurrentFolder.size() < 5) return KT_E_INVALIDARG;
+    if (!QDir(parameter->CurrentFolder).exists()) {
+        QMessageBox::information(nullptr, "KtdAutoCode",
+                                 "The folder does not exist:" + parameter->CurrentFolder);
+        return KT_E_FILE_EXISTS;
+    }
 
     int code = core->checkoutFileList();
     if (code) {
