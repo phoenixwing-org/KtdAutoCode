@@ -30,6 +30,8 @@ set(PROJECT_SOURCES
 public/KtdAutoCodeItf.h
 public/KtdAutoCodeCore.h
 KtdAutoCodeCore.cpp
+public/KtdAutoCodeComboBoxDelegate.h
+KtdAutoCodeComboBoxDelegate.cpp
 public/KtdAutoCodeParam.h
 KtdAutoCodeParam.cpp
 public/KtdAutoCodeTableModel.h

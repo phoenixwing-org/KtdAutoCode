@@ -17,6 +17,7 @@
 // Kt
 #include "KtdActionParam.h"
 #include "KtdAtcTablePanel.h"
+#include "KtdAutoCodeComboBoxDelegate.h"
 #include "KtwActionToolbar.h"
 
 // Itf
@@ -98,6 +99,42 @@ KtCode KtdAtcTablePanel::build() {
         if (parameter->spModelMain) {
             _tableView->setModel(parameter->spModelMain.get());
         }
+
+        KtdAutoCodeComboBoxDelegate* delegateTCKind =
+            new KtdAutoCodeComboBoxDelegate({"",
+                                             "tk_boolean",
+                                             "tk_double",
+                                             "tk_string",
+                                             "tk_specobject",
+                                             "tk_integer",
+                                             "tk_null",
+                                             "tk_void",
+                                             "tk_short",
+                                             "tk_char",
+                                             "tk_octet",
+                                             "tk_any",
+                                             "tk_long",
+                                             "tk_ushort",
+                                             "tk_ulong",
+                                             "tk_float",
+                                             "tk_except",
+                                             "tk_enum",
+                                             "tk_sequence",
+                                             "tk_objref",
+                                             "tk_TypeCode",
+                                             "tk_Principal",
+                                             "tk_struct",
+                                             "tk_union",
+                                             "tk_array",
+                                             "tk_alias",
+                                             "tk_external",
+                                             "tk_list",
+                                             "tk_component",
+                                             "tk_error",
+                                             "tk_techno"},
+                                            _tableView);
+        _tableView->setItemDelegateForColumn(5, delegateTCKind);
+
         _tableView->horizontalHeader()->setStretchLastSection(true);
         _tableView->setEditTriggers(QAbstractItemView::AllEditTriggers);
         _tableView->setSelectionBehavior(QAbstractItemView::SelectItems);
