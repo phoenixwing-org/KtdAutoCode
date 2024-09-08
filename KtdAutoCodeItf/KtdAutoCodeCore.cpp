@@ -134,7 +134,7 @@ KtCode KtdAutoCodeCore::configOfAppRead() {
 
         // 使用范围for循环遍历QJsonArray
         for (const auto& element : jsonArray) {
-            parameter->RecentFolders.append(element.toString());
+            parameter->RecentFolders.prepend(element.toString());
         }
     }
     qDebug() << " directories" << parameter->RecentFolders;
@@ -182,7 +182,10 @@ KtCode KtdAutoCodeCore::configOfAppSave(KtinError* err) {
                        {"stringReplace", parameter->ReplaceStr}};
 
     // QJsonObject jsObj;
-    QJsonArray jsonArray = QJsonArray::fromStringList(parameter->RecentFolders);
+    // QJsonArray jsonArray = QJsonArray::fromStringList(parameter->RecentFolders);
+    QStringList reversedFolders = parameter->RecentFolders;
+    std::reverse(reversedFolders.begin(), reversedFolders.end());
+    QJsonArray jsonArray = QJsonArray::fromStringList(reversedFolders);
     jsRoot.insert("directories", jsonArray);
 
     QJsonDocument doc(jsRoot); // doc
@@ -201,7 +204,6 @@ KtCode KtdAutoCodeCore::configOfAppSave(KtinError* err) {
 KtCode KtdAutoCodeCore::configOfClassSave(const QString& filePath, KtinError* err) {
     if (!parameter) return KT_E_INVALIDARG;
     QString filePathTarget = filePath;
-
     { // 获取配置文件路径
         QFileInfo fileInfo(filePath);
         if (fileInfo.suffix().toLower() != "json") {
@@ -311,6 +313,10 @@ KtCode KtdAutoCodeCore::checkoutFileList() {
 
     // 更新到目录中
     if (!parameter->RecentFolders.contains(parameter->CurrentFolder)) {
+        parameter->RecentFolders.insert(0, parameter->CurrentFolder);
+    }
+    else {
+        parameter->RecentFolders.removeOne(parameter->CurrentFolder);
         parameter->RecentFolders.insert(0, parameter->CurrentFolder);
     }
 

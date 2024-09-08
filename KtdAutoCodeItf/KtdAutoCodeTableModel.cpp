@@ -39,7 +39,7 @@ QVariant KtdAutoCodeTableModel::data(const QModelIndex& index, int role) const {
     // 检出引用
     const auto it = std::ref(_itemList.at(index.row()));
 
-    if (role == Qt::DisplayRole) {
+    if (role == Qt::DisplayRole || role == Qt::EditRole) {
 
         // clang-format off
         switch (index.column()) {
@@ -70,6 +70,12 @@ QVariant KtdAutoCodeTableModel::data(const QModelIndex& index, int role) const {
     else {
         return QVariant();
     }
+}
+//--------------------------------------------------------------------
+Qt::ItemFlags KtdAutoCodeTableModel::flags(const QModelIndex& index) const {
+    if (!index.isValid()) return Qt::NoItemFlags;
+
+    return Qt::ItemIsSelectable | Qt::ItemIsEditable | Qt::ItemIsEnabled;
 }
 //--------------------------------------------------------------------
 unique_ptr<KtdAutoCodeItem>& KtdAutoCodeTableModel::getItemByRow(const int row) {
@@ -137,4 +143,78 @@ void KtdAutoCodeTableModel::loadData() {
 int KtdAutoCodeTableModel::rowCount(const QModelIndex& parent) const {
     Q_UNUSED(parent);
     return (int)_itemList.size();
+}
+//--------------------------------------------------------------------
+bool KtdAutoCodeTableModel::setData(const QModelIndex& index, const QVariant& value, int role) {
+    if (!index.isValid() || index.row() >= _itemList.size() || role != Qt::EditRole) {
+        return false;
+    }
+
+    if (!_itemList.at(index.row())) {
+        return false; // null
+    }
+
+    // 检出引用
+    auto it = std::ref(_itemList.at(index.row()));
+
+    // 根据列索引设置相应的数据
+    switch (index.column()) {
+    case ColID::NameSuffix:
+        it.get()->NameSuffix = value.toString();
+        break;
+    case ColID::ID:
+        it.get()->ID = value.toInt();
+        break;
+    case ColID::Name:
+        it.get()->Name = value.toString();
+        break;
+    case ColID::ParamString:
+        it.get()->ParamString = value.toString();
+        break;
+    case ColID::DataType:
+        it.get()->DataType = value.toString();
+        break;
+    case ColID::TCKind:
+        it.get()->TCKind = value.toString();
+        break;
+    case ColID::DefaultValue:
+        it.get()->DefaultValue = value.toString();
+        break;
+    case ColID::CATAttrInOut:
+        it.get()->CATAttrInOut = value.toString();
+        break;
+    case ColID::IsList:
+        it.get()->IsList = value.toInt();
+        break;
+    case ColID::IsOnTree:
+        it.get()->IsOnTree = value.toInt();
+        break;
+    case ColID::Component:
+        it.get()->Component = value.toString();
+        break;
+    case ColID::ComponentCount:
+        it.get()->ComponentCount = value.toInt();
+        break;
+    case ColID::IsParamDlg:
+        it.get()->IsParamDlg = value.toInt();
+        break;
+    case ColID::Unit:
+        it.get()->Unit = value.toString();
+        break;
+    case ColID::Author:
+        it.get()->Author = value.toString();
+        break;
+    case ColID::CreateDate:
+        it.get()->CreateDate = value.toString();
+        break;
+    case ColID::Notes:
+        it.get()->Notes = value.toString();
+        break;
+    default:
+        return false;
+    }
+
+    // 发出数据更改信号
+    // emit dataChanged(index, index, {role});
+    return true;
 }

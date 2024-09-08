@@ -282,7 +282,14 @@ KtdAutoCodeItem_upr KtinLoadDelegate::parseJsonItem(const QJsonObject& obj) {
         // qDebug() << "Key: " << it.key() << ", Value: " << it.value();
         iter = kt_MapOfKtdAutoCodeItemKey.find(it.key());
         if (iter == kt_MapOfKtdAutoCodeItemKey.end()) continue;
-        item->setValue(it.value().toString(), iter->second); // 1
+
+        if (it.value().isString()) {
+            item->setValue(it.value().toString(), iter->second);
+        }
+        else if (it.value().isDouble()) {
+            // double视为整数处理
+            item->setValue(QString::number(it.value().toInt()), iter->second);
+        }
     }
 
     return item;

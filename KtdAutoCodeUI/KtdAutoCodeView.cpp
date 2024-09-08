@@ -144,7 +144,7 @@ int KtdAutoCodeView::build() {
 
         // 方法一，将布局中的两个控件设置为0：1
         splitter->setStretchFactor(0, 0);
-        splitter->setStretchFactor(0, 1);
+        splitter->setStretchFactor(1, 1);
 
         // adjust the group list width
         QList<int> sizes;

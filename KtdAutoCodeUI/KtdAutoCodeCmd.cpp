@@ -71,7 +71,7 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
     // 检查 KAC 自动代码许可
     KtCode code = Kt::License::authorized(141258792, 160133544);
     if (code != 0) {
-        dialog->setEnabled(false); // 将QWidget设置为不可用
+        // dialog->setEnabled(false); // 将QWidget设置为不可用 //TODO:临时屏蔽
         QMessageBox::critical(dialog, "License Error",
                               Kt::License::message(code).str()); // 弹出错误信息
     }
@@ -174,6 +174,11 @@ int KtdAutoCodeCmd::onLoadModelFile(const QString& filePath) {
 //--------------------------------------------------
 int KtdAutoCodeCmd::onOpenCurrentFolder() {
     if (parameter->CurrentFolder.size() < 5) return KT_E_INVALIDARG;
+    if (!QDir(parameter->CurrentFolder).exists()) {
+        QMessageBox::information(nullptr, "KtdAutoCode",
+                                 "The folder does not exist:" + parameter->CurrentFolder);
+        return KT_E_FILE_EXISTS;
+    }
 
     int code = core->checkoutFileList();
     if (code) {
@@ -252,7 +257,8 @@ int KtdAutoCodeCmd::onSave() {
 
     core->calculate(); // 仅供测试CLI调用VB
 
-    return core->configOfClassSave(parameter->CurrentFile);
+    QString filePath = parameter->CurrentFolder + "/" + parameter->CurrentFile;
+    return core->configOfClassSave(filePath);
 }
 //--------------------------------------------------
 void KtdAutoCodeCmd::onShowPrimarySideBar() {
