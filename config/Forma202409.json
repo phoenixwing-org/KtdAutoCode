@@ -1,0 +1,13 @@
+{
+    "AppendFunction":"push_back",
+    "NameMiddle":"CourseGuard",
+    "NamePrefix":"Kt",
+    "NameSpace":"Kt",
+    "headers":["NameSuffix","ID","Name","ParamString","DataType","TCKind","DefaultValue","CATAttrInOut","IsList","IsOnTree","Component","Count","IsParamDlg","Unit","Author","CreateDate","Notes"],
+    "data":[
+    ["Item",1,"Machine ID","ClientID","int","",0,"","","","QSpinBox",1,"","","Kevin","2022-11-4","机器编号"],
+    ["Item",3,"Guard App","GuardApp","QString","",0,"","","","QSpinBox",1,"","","Kevin","2022-11-4","App Name"]
+    ],
+    "type":"100106",
+    "version":"4.0"
+}
