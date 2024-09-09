@@ -208,6 +208,10 @@ KtCode KtdAutoCodeCore::configOfClassSave(const QString& filePath, KtinError* er
         QFileInfo fileInfo(filePath);
         if (fileInfo.suffix().toLower() != "json") {
             qDebug() << __FUNCTION__ << filePath << " suffix is not json. add json suffix.";
+            if (!fileInfo.suffix().toLower().isEmpty()) {
+                int lastDotIndex = filePathTarget.lastIndexOf('.');
+                filePathTarget   = filePathTarget.left(lastDotIndex);
+            }
             filePathTarget.append(".json");
             // return KT_E_INVALIDARG;
         }

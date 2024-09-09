@@ -17,6 +17,7 @@
 // Kt
 #include "KtdActionParam.h"
 #include "KtdAtcTablePanel.h"
+#include "KtdAutoCodeCheckBoxDelegate.h"
 #include "KtdAutoCodeComboBoxDelegate.h"
 #include "KtwActionToolbar.h"
 
@@ -100,12 +101,13 @@ KtCode KtdAtcTablePanel::build() {
             _tableView->setModel(parameter->spModelMain.get());
         }
 
+        // 设置ComboBoxDelegate
         KtdAutoCodeComboBoxDelegate* delegateTCKind =
             new KtdAutoCodeComboBoxDelegate({"",
                                              "tk_boolean",
                                              "tk_double",
                                              "tk_string",
-                                             "tk_specobject",
+                                             "tk_specObject",
                                              "tk_integer",
                                              "tk_null",
                                              "tk_void",
@@ -120,7 +122,7 @@ KtCode KtdAtcTablePanel::build() {
                                              "tk_except",
                                              "tk_enum",
                                              "tk_sequence",
-                                             "tk_objref",
+                                             "tk_objRef",
                                              "tk_TypeCode",
                                              "tk_Principal",
                                              "tk_struct",
@@ -134,6 +136,30 @@ KtCode KtdAtcTablePanel::build() {
                                              "tk_techno"},
                                             _tableView);
         _tableView->setItemDelegateForColumn(5, delegateTCKind);
+
+        KtdAutoCodeComboBoxDelegate* delegateCATAttrInOut =
+            new KtdAutoCodeComboBoxDelegate({"", "sp_IN", "sp_NEUTRAL", "sp_OUT"}, _tableView);
+        _tableView->setItemDelegateForColumn(7, delegateCATAttrInOut);
+
+        KtdAutoCodeComboBoxDelegate* delegateComponent = new KtdAutoCodeComboBoxDelegate(
+            {"",          "-CAA Component-", "SelectorList", "CheckButton",    "RadioButton",
+             "Spinner",   "Combo",           "PushButton",   "Editor",         "Label",
+             "MultiList", "-QT Component-",  "QListWidget",  "QDoubleSpinBox", "QSpinBox",
+             "QLineEdit", "QComboBox",       "QRadioButton", "QCheckBox",      "QTableWidget",
+             "QTableView"},
+            _tableView);
+        _tableView->setItemDelegateForColumn(10, delegateComponent);
+
+        // 设置CheckBoxDelegate
+        KtdAutoCodeCheckBoxDelegate* delegateIsList = new KtdAutoCodeCheckBoxDelegate(_tableView);
+        _tableView->setItemDelegateForColumn(8, delegateIsList);
+
+        KtdAutoCodeCheckBoxDelegate* delegateIsOnTree = new KtdAutoCodeCheckBoxDelegate(_tableView);
+        _tableView->setItemDelegateForColumn(9, delegateIsOnTree);
+
+        KtdAutoCodeCheckBoxDelegate* delegateIsParamDlg =
+            new KtdAutoCodeCheckBoxDelegate(_tableView);
+        _tableView->setItemDelegateForColumn(12, delegateIsParamDlg);
 
         _tableView->horizontalHeader()->setStretchLastSection(true);
         _tableView->setEditTriggers(QAbstractItemView::AllEditTriggers);
