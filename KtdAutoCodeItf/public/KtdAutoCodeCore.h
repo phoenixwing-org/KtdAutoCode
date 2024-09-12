@@ -76,6 +76,12 @@ public:
     KtCode checkoutFileList();
 
     /**
+     * @brief Exchange the data of rows and then reset the model
+     * @return void
+     */
+    KtCode exchangeData(int row1 = 0, int row2 = 0);
+
+    /**
      * @brief pretreat
      * @return error code
      */

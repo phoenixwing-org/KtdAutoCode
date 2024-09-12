@@ -165,7 +165,39 @@ KtCode KtdAtcTablePanel::build() {
         _tableView->setEditTriggers(QAbstractItemView::AllEditTriggers);
         _tableView->setSelectionBehavior(QAbstractItemView::SelectItems);
         _tableView->resizeColumnsToContents(); // 设置所有列宽度自适应内容
+
+        connect(_tableView->selectionModel(), &QItemSelectionModel::selectionChanged, [ this ]() {
+            QModelIndexList selectedIndexes = _tableView->selectionModel()->selectedIndexes();
+            if (!selectedIndexes.isEmpty()) {
+                _selectedRow = selectedIndexes.first().row();
+            }
+        });
+
         vLayout->addWidget(_tableView);
+    }
+
+    connect(this, SIGNAL(sendDirection(int)), this, SLOT(onDirection(int)), Qt::QueuedConnection);
+
+    return 0;
+}
+//--------------------------------------------------------------------
+KtCode KtdAtcTablePanel::onDirection(int direction) {
+    if (!parameter) return KT_E_POINTER;
+    KT_DEBUG_FUNCTION_NAME_QT();
+    if (_selectedRow > (parameter->spModelMain->rowCount() - 1) || _selectedRow < 0) return 0;
+    if (0 == direction && 0 == _selectedRow) return 0;
+    if (1 == direction && _selectedRow == (parameter->spModelMain->rowCount() - 1)) return 0;
+    if (0 == direction) {
+        if (core) {
+            core->exchangeData(_selectedRow, _selectedRow - 1);
+            _selectedRow--;
+        }
+    }
+    else if (1 == direction) {
+        if (core) {
+            core->exchangeData(_selectedRow, _selectedRow + 1);
+            _selectedRow++;
+        }
     }
 
     return 0;

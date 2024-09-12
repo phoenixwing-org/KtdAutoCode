@@ -43,6 +43,15 @@ public:
     explicit KtdAtcTablePanel(QWidget* parent);
     virtual ~KtdAtcTablePanel(); // @nodoc
 
+signals:
+    /**
+     * @brief send Direction
+     *
+     * @param direction 0:up -1:down
+     * @return void
+     */
+    void sendDirection(int direction);
+
 public:
     /**
      * @brief initial
@@ -71,6 +80,15 @@ public:
     /** @brief Update dialog Sensitivity */
     virtual void UpdateSensitivity() override;
 
+public slots:
+    /**
+     * @brief slot onDirection
+     *
+     * @param direction 0:up -1:down
+     * @return KtCode
+     */
+    KtCode onDirection(int direction);
+
 public:
     KtdAutoCodeCore_spr core; // core
 
@@ -78,6 +96,7 @@ protected:
     QVBoxLayout*         _layout{nullptr};      // layout for window
     QLabel*              _labelTitle{nullptr};  // title for panel
     QFrame*              _centerFrame{nullptr}; // center widget
+    int                  _selectedRow;          // selected row
     QTableView*          _tableView{nullptr};   // table
     KtdAutoCodeParam_spr parameter;             // parameter
 };

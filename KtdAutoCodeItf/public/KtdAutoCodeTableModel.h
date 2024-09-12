@@ -116,6 +116,12 @@ public:
      */
     KtdAutoCodeModelBackend& getModelBackend();
 
+    /**
+     * @brief Accessor to the backend data holder
+     * @return QList
+     */
+    void setModelBackend(KtdAutoCodeModelBackend& tempList);
+
 private:
     /**
      * @brief holding all the KtdAutoCodeItems

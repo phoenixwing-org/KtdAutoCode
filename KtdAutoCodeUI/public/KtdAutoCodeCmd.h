@@ -44,6 +44,14 @@ signals:
      */
     void sendUpdateFooter(const QString& footerStr);
 
+    /**
+     * @brief send Direction
+     *
+     * @param direction 0:up -1:down
+     * @return void
+     */
+    void sendDirection(int direction);
+
 public:
     /**
      * @brief Build Dialog
@@ -84,6 +92,14 @@ public slots:
      * @return int 0:load success -1:load failed
      */
     int onLoadModelFile(const QString& filePath);
+
+    /**
+     * @brief move Table Items
+     *
+     * @param direction 0:up -1:down
+     * @return int 0:success -1:failed
+     */
+    int onMoveTableItems(int direction);
 
     /**
      * @brief on Open Folder

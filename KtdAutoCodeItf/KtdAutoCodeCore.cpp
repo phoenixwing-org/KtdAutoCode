@@ -327,6 +327,30 @@ KtCode KtdAutoCodeCore::checkoutFileList() {
     return 0;
 }
 //------------------------------------------------
+KtCode KtdAutoCodeCore::exchangeData(int row1, int row2) {
+    if (!parameter) return KT_E_POINTER;
+    KT_DEBUG_FUNCTION_NAME_QT();
+
+    KtdAutoCodeModelBackend& tempList = parameter->spModelMain->getModelBackend();
+
+    std::vector<std::unique_ptr<KtdAutoCodeItem>> itemsSwap{};
+    for (size_t i = 0; i < tempList.size(); i++) {
+        size_t a = i;
+        if (row1 == i) {
+            a = row2;
+        }
+        else if (row2 == i) {
+            a = row1;
+        }
+        std::unique_ptr<KtdAutoCodeItem>& item = tempList[ a ];
+        itemsSwap.emplace_back(move(item));
+    }
+
+    parameter->spModelMain->setModelBackend(itemsSwap);
+
+    return 0;
+}
+//------------------------------------------------
 KtCode KtdAutoCodeCore::pretreat() {
     KT_DEBUG_FUNCTION_NAME_QT();
     _pretreat = 1001;

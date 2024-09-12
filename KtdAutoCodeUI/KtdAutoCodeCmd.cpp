@@ -93,6 +93,8 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
     connect(KtinLoadDelegate::getInstance().get(), SIGNAL(done()), this, SLOT(onUpdateModel()),
             Qt::QueuedConnection);
 
+    connect(this, SIGNAL(sendDirection(int)), dialog, SIGNAL(sendDirection(int)));
+
     // TODO 临时调试加载
     parameter->setDebugData(); // 设置临时数据
 
@@ -149,6 +151,12 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Project.List")) {
         onOpenCurrentFolder(); // read current List
     }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Move.Down")) {
+        onMoveTableItems(1); // move table items
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Move.Up")) {
+        onMoveTableItems(0); // move table items
+    }
     else {
         KT_DEBUG_FUNCTION_NAME_QT() << "Error: No Action for " << iid;
         return KT_E_INVALIDARG;
@@ -169,6 +177,15 @@ int KtdAutoCodeCmd::onLoadModelFile(const QString& filePath) {
         qDebug() << "load json file error:" << error.errorString();
         return KT_E_FILE_OPEN;
     }
+    return 0;
+}
+//--------------------------------------------------
+int KtdAutoCodeCmd::onMoveTableItems(int direction) {
+    // direction 0:up -1:down
+    if (!parameter) return KT_E_POINTER;
+    KT_DEBUG_FUNCTION_NAME_QT();
+    emit sendDirection(direction);
+
     return 0;
 }
 //--------------------------------------------------

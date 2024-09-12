@@ -87,6 +87,15 @@ KtdAutoCodeModelBackend& KtdAutoCodeTableModel::getModelBackend() {
     return _itemList;
 }
 //--------------------------------------------------------------------
+void KtdAutoCodeTableModel::setModelBackend(KtdAutoCodeModelBackend& tempList) {
+    beginResetModel();
+    _itemList.clear();
+    for (auto&& item : tempList) {
+        _itemList.emplace_back(move(item));
+    }
+    endResetModel();
+}
+//--------------------------------------------------------------------
 QVariant KtdAutoCodeTableModel::headerData(int section, Qt::Orientation orientation,
                                            int role) const {
 

@@ -218,6 +218,12 @@ void KtdAutoCodeView::initTableLayout(QWidget* parent, QBoxLayout* parentLayout)
     _panelTable->setParameter(core);            // main params
     _panelTable->build();                       // build
     _panelTable->setSizePolicy(sizePolicy1);
+    connect(_panelTable, SIGNAL(sendAction(QString, QString)), // br
+            this, SIGNAL(sendAction(QString, QString)));
+
+    connect(this, SIGNAL(sendDirection(int)), // br
+            _panelTable, SIGNAL(sendDirection(int)));
+
     parentLayout->addWidget(_panelTable); // add to parent layout
 }
 //-------------------------------------------------------

@@ -63,6 +63,14 @@ signals:
     void loadModelFile(QString path);
 
     /**
+     * @brief send Direction
+     *
+     * @param direction 0:up -1:down
+     * @return void
+     */
+    void sendDirection(int direction);
+
+    /**
      * @brief signal for primarySideBar hide
      *
      */
@@ -233,8 +241,8 @@ private:
     KtdAtcPrimarySideBar*    _primarySideBar{nullptr};    // main expand frame
     KtwOutputPanel*          _panelOutput{nullptr};       // Panel law check
     KtdAtcTablePanel*        _panelTable{nullptr};        // Panel table
-    KtdAtcCodePropertyPanel*     _panelCodeProperty{nullptr};     // Panel Property
-    KtdAtcFindReplacePanel*      _panelFindReplace{nullptr};      // Panel Control
-    KtdAtcConfigFilesPanel* _panelConfigFiles{nullptr}; // Panel tool check
+    KtdAtcCodePropertyPanel* _panelCodeProperty{nullptr}; // Panel Property
+    KtdAtcFindReplacePanel*  _panelFindReplace{nullptr};  // Panel Control
+    KtdAtcConfigFilesPanel*  _panelConfigFiles{nullptr};  // Panel tool check
 };
 #endif
