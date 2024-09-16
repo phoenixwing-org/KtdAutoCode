@@ -237,15 +237,15 @@ KtCode KtdAutoCodeCore::configOfClassSave(const QString& filePath, KtinError* er
 
     // 获得数组
     KtdAutoCodeModelBackend& backend = parameter->spModelMain->getModelBackend();
+    if (0) {
+        QJsonArray jsArr;
+        for (size_t i = 0; i < backend.size(); i++) {
+            std::unique_ptr<KtdAutoCodeItem>& item = backend[ i ];
+            if (!item) continue;
+            // Json 数组
+            QJsonObject jsObj;
 
-    QJsonArray jsArr;
-    for (size_t i = 0; i < backend.size(); i++) {
-        std::unique_ptr<KtdAutoCodeItem>& item = backend[ i ];
-        if (!item) continue;
-        // Json 数组
-        QJsonObject jsObj;
-
-        // clang-format off
+            // clang-format off
 
         jsObj.insert("NameSuffix", item->NameSuffix);         // 1
         jsObj.insert("ID", item->ID);                         // 2
@@ -265,13 +265,67 @@ KtCode KtdAutoCodeCore::configOfClassSave(const QString& filePath, KtinError* er
         jsObj.insert("CreateDate", item->CreateDate);         // 16
         jsObj.insert("Notes", item->Notes);                   // 17
 
-        // clang-format on
+            // clang-format on
 
-        jsArr.append(jsObj);
+            jsArr.append(jsObj);
+        }
+
+        // configurations
+        jsRoot.insert("configurations", jsArr);
     }
+    else {
+        // headers数组
+        QJsonArray headersArray;
+        headersArray.append("NameSuffix");
+        headersArray.append("ID");
+        headersArray.append("Name");
+        headersArray.append("ParamString");
+        headersArray.append("DataType");
+        headersArray.append("TCKind");
+        headersArray.append("DefaultValue");
+        headersArray.append("CATAttrInOut");
+        headersArray.append("IsList");
+        headersArray.append("IsOnTree");
+        headersArray.append("Component");
+        headersArray.append("ComponentCount");
+        headersArray.append("IsParamDlg");
+        headersArray.append("Unit");
+        headersArray.append("Author");
+        headersArray.append("CreateDate");
+        headersArray.append("Notes");
 
-    // configurations
-    jsRoot.insert("configurations", jsArr);
+        // data数组
+        QJsonArray dataArray;
+        for (size_t i = 0; i < backend.size(); i++) {
+            std::unique_ptr<KtdAutoCodeItem>& item = backend[ i ];
+            if (!item) continue;
+
+            QJsonArray itemData;
+            itemData.append(item->NameSuffix);
+            itemData.append(item->ID);
+            itemData.append(item->Name);
+            itemData.append(item->ParamString);
+            itemData.append(item->DataType);
+            itemData.append(item->TCKind);
+            itemData.append(item->DefaultValue);
+            itemData.append(item->CATAttrInOut);
+            itemData.append(item->IsList);
+            itemData.append(item->IsOnTree);
+            itemData.append(item->Component);
+            itemData.append(item->ComponentCount);
+            itemData.append(item->IsParamDlg);
+            itemData.append(item->Unit);
+            itemData.append(item->Author);
+            itemData.append(item->CreateDate);
+            itemData.append(item->Notes);
+
+            dataArray.append(itemData);
+        }
+
+        // headers、data
+        jsRoot.insert("headers", headersArray);
+        jsRoot.insert("data", dataArray);
+    }
 
     QJsonDocument doc(jsRoot); // doc
     QByteArray    data = doc.toJson(QJsonDocument::Indented);

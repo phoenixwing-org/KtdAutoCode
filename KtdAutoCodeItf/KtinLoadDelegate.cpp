@@ -174,31 +174,62 @@ KtCode KtinLoadDelegate::loadDataJson() {
     _paramSwap.NamePrefix     = jsRoot[ "NamePrefix" ].toString();
     _paramSwap.NameSpace      = jsRoot[ "NameSpace" ].toString();
 
-    // load KtdAutoCodeItems
-    QJsonValue cfgs = jsRoot[ "configurations" ];
-    if (cfgs.isUndefined()) return 0;
+    if (jsRoot.contains("configurations")) {
+        // load KtdAutoCodeItems
+        QJsonValue cfgs = jsRoot[ "configurations" ];
+        if (cfgs.isUndefined()) return 0;
 
-    if (!cfgs.isArray()) {
-        KT_ERROR(&err, KtinError::InvalidFileFormat,
-                 "\"configurations\" is not found or is not defined as array")
-        emit error(err.errorString());
-        return KT_E_FAIL;
+        if (!cfgs.isArray()) {
+            KT_ERROR(&err, KtinError::InvalidFileFormat,
+                     "\"configurations\" is not found or is not defined as array")
+            emit error(err.errorString());
+            return KT_E_FAIL;
+        }
+
+        // 读取类到成员配置表
+        QJsonArray itemArray = cfgs.toArray();
+        for (int i = 0; i < itemArray.size(); i++) {
+            if (itemArray.at(i).isObject()) {
+                // 解析json列表
+                auto item = KtinLoadDelegate::parseJsonItem(itemArray[ i ].toObject());
+                emplace_back(item); // append
+            }
+            else {
+                qDebug() << __FUNCTION__ << i << " in \"configurations\" is not JSON object";
+            }
+        }
     }
+    else if (jsRoot.contains("headers") && jsRoot.contains("data")) {
+        // 读取headers
+        QJsonArray  headersArray = jsRoot[ "headers" ].toArray();
+        QStringList headers;
+        for (const QJsonValue& header : headersArray) {
+            headers.append(header.toString());
+        }
 
-    // 读取类到成员配置表
-    QJsonArray itemArray = cfgs.toArray();
-    for (int i = 0; i < itemArray.size(); i++) {
-        if (itemArray.at(i).isObject()) {
-            // 解析json列表
-            auto item = KtinLoadDelegate::parseJsonItem(itemArray[ i ].toObject());
+        // 读取data
+        QJsonArray dataArray = jsRoot[ "data" ].toArray();
+        for (const QJsonValue& dataItem : dataArray) {
+            QJsonArray itemArray = dataItem.toArray();
+            // 创建临时的QJsonObject来存储子项
+            QJsonObject itemObj;
+            for (int i = 0; i < itemArray.size() && i < headers.size(); ++i) {
+                if (headers.at(i) == "ComponentCount" || headers.at(i) == "ID" ||
+                    headers.at(i) == "IsList" || headers.at(i) == "IsOnTree" ||
+                    headers.at(i) == "IsParamDlg") {
+                    itemObj[ headers.at(i) ] = itemArray.at(i).toInt(); // 整型
+                }
+                else {
+                    itemObj[ headers.at(i) ] = itemArray.at(i).toString(); // 字符串
+                }
+            }
+            // 添加到_itemsSwap
+            auto item = KtinLoadDelegate::parseJsonItem(itemObj);
             emplace_back(item); // append
         }
-        else {
-            qDebug() << __FUNCTION__ << i << " in \"configurations\" is not JSON object";
-        }
-    }
 
-    return 0;
+        return 0;
+    }
 }
 //------------------------------------------------
 void KtinLoadDelegate::loadModelFromSwap(KtdAutoCodeTableModel* model) {
