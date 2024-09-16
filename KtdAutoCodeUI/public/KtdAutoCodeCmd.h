@@ -38,6 +38,13 @@ signals:
     void errorDetected(const QString& errString);
 
     /**
+     * @brief send insert item
+     *
+     * @return void
+     */
+    void sendInsertItem();
+
+    /**
      * @brief Emit when footer is need to update
      * @param footerStr footer information
      * @return void
@@ -77,6 +84,20 @@ public slots:
      * @return int
      */
     virtual int onAction(const QString& iid, const QString& value = "") override;
+
+    /**
+     * @brief delete item
+     *
+     * @return int error code
+     */
+    int onDelete();
+
+    /**
+     * @brief insert item
+     *
+     * @return int error code
+     */
+    int onInsert();
 
     /**
      * @brief load config file
@@ -135,6 +156,13 @@ public slots:
      * @return show or hide activity bar
      */
     void onShowPrimarySideBar();
+
+    /**
+     * @brief sort the ID
+     *
+     * @return int error code
+     */
+    int onSort();
 
     /**
      * @brief update the model contents after receiving the 'done' signal from the load delegate

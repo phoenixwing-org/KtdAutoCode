@@ -45,6 +45,7 @@ KtdAutoCodeParam::KtdAutoCodeParam(QObject* parent)
     , IsSingleSuffix(1) // 10
     , ControlReplace(1<<2) // 11
     , spModelMain(nullptr) // 12
+    , selectedRow(-1) // 13
     , RecentFolders() // 100
     , fileList() // 101
 
@@ -73,6 +74,7 @@ KtdAutoCodeParam::~KtdAutoCodeParam() {
     // IsSingleSuffix = 1; // 10
     // ControlReplace = 1<<2; // 11
     // spModelMain = nullptr; // 12
+    // selectedRow = -1; // 13
     // RecentFolders = ""; // 100
     // fileList = ""; // 101
 
@@ -102,6 +104,7 @@ KtdAutoCodeParam& KtdAutoCodeParam::operator=(const KtdAutoCodeParam& iOriginal)
     IsSingleSuffix = iOriginal.IsSingleSuffix; // 10
     ControlReplace = iOriginal.ControlReplace; // 11
     spModelMain = iOriginal.spModelMain; // 12
+    selectedRow = iOriginal.selectedRow; // 13
     RecentFolders = iOriginal.RecentFolders; // 100
     fileList = iOriginal.fileList; // 101
 

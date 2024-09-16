@@ -71,6 +71,13 @@ signals:
     void sendDirection(int direction);
 
     /**
+     * @brief send insert item
+     *
+     * @return void
+     */
+    void sendInsertItem();
+
+    /**
      * @brief signal for primarySideBar hide
      *
      */

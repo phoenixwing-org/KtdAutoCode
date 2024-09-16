@@ -63,16 +63,6 @@
             "iconPath": "cn.kt.doc.AutoCode.Panel.Toggle.Primary.svg"
         },
         {
-            "iid": "cn.kt.doc.AutoCode.Table.Apply",
-            "text": "Apply",
-            "iconPath": "cn.kt.doc.AutoCode.Table.Apply.svg"
-        },
-        {
-            "iid": "cn.kt.doc.AutoCode.Table.Clone",
-            "tooltip": "Clone",
-            "iconPath": "cn.kt.doc.AutoCode.Table.Clone.svg"
-        },
-        {
             "iid": "cn.kt.doc.AutoCode.Output.Copy",
             "tooltip": "Copy",
             "iconPath": "cn.kt.doc.AutoCode.Output.Copy.svg"
@@ -86,6 +76,26 @@
             "iid": "cn.kt.doc.AutoCode.Output.Clear",
             "tooltip": "Clear",
             "iconPath": "cn.kt.doc.AutoCode.Output.Clear.svg"
+        },
+        {
+            "iid": "cn.kt.doc.AutoCode.Table.Apply",
+            "text": "Apply",
+            "iconPath": "cn.kt.doc.AutoCode.Table.Apply.svg"
+        },
+        {
+            "iid": "cn.kt.doc.AutoCode.Table.Clone",
+            "tooltip": "Clone",
+            "iconPath": "cn.kt.doc.AutoCode.Table.Clone.svg"
+        },
+        {
+            "iid": "cn.kt.doc.AutoCode.Table.Copy",
+            "tooltip": "Copy",
+            "iconPath": "cn.kt.doc.AutoCode.Table.Copy.svg"
+        },
+        {
+            "iid": "cn.kt.doc.AutoCode.Table.Delete",
+            "tooltip": "Delete",
+            "iconPath": "cn.kt.doc.AutoCode.Table.Delete.svg"
         },
         {
             "iid": "cn.kt.doc.AutoCode.Table.Insert",
@@ -103,14 +113,14 @@
             "iconPath": "cn.kt.doc.AutoCode.Table.Move.Up.svg"
         },
         {
-            "iid": "cn.kt.doc.AutoCode.Output.Paste",
-            "tooltip": "Paste",
-            "iconPath": "cn.kt.doc.AutoCode.Output.Paste.svg"
-        },
-        {
             "iid": "cn.kt.doc.AutoCode.Table.Sort",
             "tooltip": "Sort",
             "iconPath": "cn.kt.doc.AutoCode.Table.Sort.svg"
+        },
+        {
+            "iid": "cn.kt.doc.AutoCode.Output.Paste",
+            "tooltip": "Paste",
+            "iconPath": "cn.kt.doc.AutoCode.Output.Paste.svg"
         },
         {
             "iid": "cn.kt.doc.AutoCode.Project.ImportCsv",

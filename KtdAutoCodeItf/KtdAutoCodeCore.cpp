@@ -381,6 +381,25 @@ KtCode KtdAutoCodeCore::checkoutFileList() {
     return 0;
 }
 //------------------------------------------------
+KtCode KtdAutoCodeCore::deleteItem(int row) {
+    if (!parameter) return KT_E_POINTER;
+    KT_DEBUG_FUNCTION_NAME_QT();
+
+    KtdAutoCodeModelBackend& tempList = parameter->spModelMain->getModelBackend();
+
+    std::vector<std::unique_ptr<KtdAutoCodeItem>> itemsSwap{};
+    for (size_t i = 0; i < tempList.size(); i++) {
+        std::unique_ptr<KtdAutoCodeItem>& item = tempList[ i ];
+        if (i != row) {
+            itemsSwap.emplace_back(move(item));
+        }
+    }
+
+    parameter->spModelMain->setModelBackend(itemsSwap);
+
+    return 0;
+}
+//------------------------------------------------
 KtCode KtdAutoCodeCore::exchangeData(int row1, int row2) {
     if (!parameter) return KT_E_POINTER;
     KT_DEBUG_FUNCTION_NAME_QT();
@@ -405,6 +424,34 @@ KtCode KtdAutoCodeCore::exchangeData(int row1, int row2) {
     return 0;
 }
 //------------------------------------------------
+KtCode KtdAutoCodeCore::insert(int row) {
+    if (!parameter) return KT_E_POINTER;
+    KT_DEBUG_FUNCTION_NAME_QT();
+
+    KtdAutoCodeModelBackend& tempList = parameter->spModelMain->getModelBackend();
+
+    std::vector<std::unique_ptr<KtdAutoCodeItem>> itemsSwap{};
+    if (parameter->spModelMain->rowCount() == 0) {
+        std::unique_ptr<KtdAutoCodeItem> item = std::make_unique<KtdAutoCodeItem>();
+        item->ID                              = 1;
+        itemsSwap.emplace_back(move(item));
+        parameter->selectedRow--;
+    }
+    for (size_t i = 0; i < tempList.size(); i++) {
+        std::unique_ptr<KtdAutoCodeItem>& item = tempList[ i ];
+        itemsSwap.emplace_back(move(item));
+        if (i == row) {
+            std::unique_ptr<KtdAutoCodeItem> item = std::make_unique<KtdAutoCodeItem>();
+            item->ID                              = int(i + 2);
+            itemsSwap.emplace_back(move(item));
+        }
+    }
+
+    parameter->spModelMain->setModelBackend(itemsSwap);
+
+    return 0;
+}
+//------------------------------------------------
 KtCode KtdAutoCodeCore::pretreat() {
     KT_DEBUG_FUNCTION_NAME_QT();
     _pretreat = 1001;
@@ -418,4 +465,23 @@ KtCode KtdAutoCodeCore::pretreat() {
 void KtdAutoCodeCore::start(const std::unique_ptr<KtdAutoCodeItem>& lch, KtinError* err) {
     // KT_DEBUG_FUNCTION_NAME_QT();
     // TODO start
+}
+//------------------------------------------------
+KtCode KtdAutoCodeCore::sort() {
+    if (!parameter) return KT_E_POINTER;
+    KT_DEBUG_FUNCTION_NAME_QT();
+
+    KtdAutoCodeModelBackend& tempList = parameter->spModelMain->getModelBackend();
+
+    std::vector<std::unique_ptr<KtdAutoCodeItem>> itemsSwap{};
+    for (size_t i = 0; i < tempList.size(); i++) {
+        std::unique_ptr<KtdAutoCodeItem>& item = tempList[ i ];
+        item->ID                               = int(i + 1);
+        item->NameSuffix                       = "Item";
+        itemsSwap.emplace_back(move(item));
+    }
+
+    parameter->spModelMain->setModelBackend(itemsSwap);
+
+    return 0;
 }

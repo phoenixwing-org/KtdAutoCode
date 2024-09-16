@@ -52,11 +52,32 @@ signals:
      */
     void sendDirection(int direction);
 
+    /**
+     * @brief send insert item
+     *
+     * @return void
+     */
+    void sendInsertItem();
+
 public:
     /**
      * @brief initial
      */
     virtual KtCode build() override;
+
+    /**
+     * @brief slot onSelectionChanged
+     *
+     *
+     * @return KtCode
+     */
+    KtCode onSelectionChanged();
+
+    /**
+     * @brief Set Accept On Notify Of Selection Change
+     * @param[in] isConnect is Connect or not
+     */
+    void SetAcceptOnNotifyOfSelectionChanged(bool isConnect = true);
 
     /**
      * @brief set Parameter
@@ -89,6 +110,14 @@ public slots:
      */
     KtCode onDirection(int direction);
 
+    /**
+     * @brief slot onInsertItem
+     *
+     *
+     * @return KtCode
+     */
+    KtCode onInsertItem();
+
 public:
     KtdAutoCodeCore_spr core; // core
 
@@ -96,7 +125,7 @@ protected:
     QVBoxLayout*         _layout{nullptr};      // layout for window
     QLabel*              _labelTitle{nullptr};  // title for panel
     QFrame*              _centerFrame{nullptr}; // center widget
-    int                  _selectedRow;          // selected row
+    int                  _selectedRow{-1};      // selected row
     QTableView*          _tableView{nullptr};   // table
     KtdAutoCodeParam_spr parameter;             // parameter
 };

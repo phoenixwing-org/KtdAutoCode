@@ -95,6 +95,8 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
 
     connect(this, SIGNAL(sendDirection(int)), dialog, SIGNAL(sendDirection(int)));
 
+    connect(this, SIGNAL(sendInsertItem()), dialog, SIGNAL(sendInsertItem()));
+
     // TODO 临时调试加载
     parameter->setDebugData(); // 设置临时数据
 
@@ -151,16 +153,40 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Project.List")) {
         onOpenCurrentFolder(); // read current List
     }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Delete")) {
+        onDelete(); // delete item
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Insert")) {
+        onInsert(); // insert item
+    }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Move.Down")) {
         onMoveTableItems(1); // move table items
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Move.Up")) {
         onMoveTableItems(0); // move table items
     }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Sort")) {
+        onSort(); // sort the ID
+    }
     else {
         KT_DEBUG_FUNCTION_NAME_QT() << "Error: No Action for " << iid;
         return KT_E_INVALIDARG;
     }
+    return 0;
+}
+//---------------------------------------------------------------
+int KtdAutoCodeCmd::onDelete() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    if (!parameter) return KT_E_POINTER;
+    if (!core) return KT_E_POINTER;
+    core->deleteItem(parameter->selectedRow);
+    return 0;
+}
+//---------------------------------------------------------------
+int KtdAutoCodeCmd::onInsert() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    if (!core) return KT_E_POINTER;
+    emit sendInsertItem();
     return 0;
 }
 //------------------------------------------------
@@ -280,6 +306,13 @@ int KtdAutoCodeCmd::onSave() {
 //--------------------------------------------------
 void KtdAutoCodeCmd::onShowPrimarySideBar() {
     dialog->togglePrimarySideBar();
+}
+//---------------------------------------------------------------
+int KtdAutoCodeCmd::onSort() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    if (!core) return KT_E_POINTER;
+
+    return core->sort();
 }
 //------------------------------------------------
 void KtdAutoCodeCmd::onUpdateModel() {
