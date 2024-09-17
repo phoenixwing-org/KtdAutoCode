@@ -76,6 +76,13 @@ public:
     KtCode checkoutFileList();
 
     /**
+     * @brief copy item
+     * @param row copy line
+     * @return error code
+     */
+    KtCode copyItem(int row);
+
+    /**
      * @brief delete item
      * @param row delete line
      * @return error code
@@ -94,6 +101,13 @@ public:
      * @return error code
      */
     KtCode insert(int row = 0);
+
+    /**
+     * @brief paste item
+     * @param row paste line
+     * @return error code
+     */
+    KtCode pasteItem(int row);
 
     /**
      * @brief pretreat

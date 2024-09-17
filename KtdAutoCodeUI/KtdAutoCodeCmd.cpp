@@ -153,6 +153,12 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Project.List")) {
         onOpenCurrentFolder(); // read current List
     }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Clone")) {
+        onClone(); // paste item
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Copy")) {
+        onCopy(); // copy item
+    }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Delete")) {
         onDelete(); // delete item
     }
@@ -172,6 +178,26 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
         KT_DEBUG_FUNCTION_NAME_QT() << "Error: No Action for " << iid;
         return KT_E_INVALIDARG;
     }
+    return 0;
+}
+//---------------------------------------------------------------
+int KtdAutoCodeCmd::onClone() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    if (!parameter) return KT_E_POINTER;
+    if (!core) return KT_E_POINTER;
+    if (parameter->selectedRow < 0 || parameter->selectedRow >= parameter->spModelMain->rowCount())
+        return 0;
+    core->pasteItem(parameter->selectedRow);
+    return 0;
+}
+//---------------------------------------------------------------
+int KtdAutoCodeCmd::onCopy() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    if (!parameter) return KT_E_POINTER;
+    if (!core) return KT_E_POINTER;
+    if (parameter->selectedRow < 0 || parameter->selectedRow >= parameter->spModelMain->rowCount())
+        return 0;
+    core->copyItem(parameter->selectedRow);
     return 0;
 }
 //---------------------------------------------------------------

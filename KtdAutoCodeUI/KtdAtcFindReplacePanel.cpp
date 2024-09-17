@@ -128,6 +128,8 @@ int KtdAtcFindReplacePanel::UpdateDialog() {
 
     // // 13, selectedRow, ,NO ACTION, ,0
 
+    // // 14, tempItem, ,NO ACTION, ,0
+
     // // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
     // // 101, fileList, ,NO ACTION, ,0

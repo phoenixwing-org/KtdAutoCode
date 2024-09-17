@@ -381,6 +381,20 @@ KtCode KtdAutoCodeCore::checkoutFileList() {
     return 0;
 }
 //------------------------------------------------
+KtCode KtdAutoCodeCore::copyItem(int row) {
+    if (!parameter) return KT_E_POINTER;
+    KT_DEBUG_FUNCTION_NAME_QT();
+
+    if (row < 0 || row >= parameter->spModelMain->rowCount()) return 0;
+
+    KtdAutoCodeModelBackend& tempList = parameter->spModelMain->getModelBackend();
+    // 复制原始对象，防止move时清空
+    std::unique_ptr<KtdAutoCodeItem>& item = std::make_unique<KtdAutoCodeItem>(*tempList[ row ]);
+    parameter->tempItem                    = move(item);
+
+    return 0;
+}
+//------------------------------------------------
 KtCode KtdAutoCodeCore::deleteItem(int row) {
     if (!parameter) return KT_E_POINTER;
     KT_DEBUG_FUNCTION_NAME_QT();
@@ -449,6 +463,24 @@ KtCode KtdAutoCodeCore::insert(int row) {
 
     parameter->spModelMain->setModelBackend(itemsSwap);
 
+    return 0;
+}
+//------------------------------------------------
+KtCode KtdAutoCodeCore::pasteItem(int row) {
+    if (!parameter) return KT_E_POINTER;
+    KT_DEBUG_FUNCTION_NAME_QT();
+
+    if (row < 0 || row >= parameter->spModelMain->rowCount()) return 0;
+
+    KtdAutoCodeModelBackend& tempList = parameter->spModelMain->getModelBackend();
+
+    if (parameter->tempItem == nullptr) return 0;
+    // 复制原始对象，防止move时清空
+    std::unique_ptr<KtdAutoCodeItem>& item =
+        std::make_unique<KtdAutoCodeItem>(*parameter->tempItem);
+    tempList[ row ] = move(item);
+
+    parameter->spModelMain->updateModel();
     return 0;
 }
 //------------------------------------------------

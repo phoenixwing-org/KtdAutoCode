@@ -122,6 +122,12 @@ public:
      */
     void setModelBackend(KtdAutoCodeModelBackend& tempList);
 
+    /**
+     * @brief update model
+     * @return void
+     */
+    void updateModel();
+
 private:
     /**
      * @brief holding all the KtdAutoCodeItems

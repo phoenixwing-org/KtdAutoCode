@@ -227,3 +227,9 @@ bool KtdAutoCodeTableModel::setData(const QModelIndex& index, const QVariant& va
     // emit dataChanged(index, index, {role});
     return true;
 }
+//--------------------------------------------------------------------
+void KtdAutoCodeTableModel::updateModel() {
+    beginResetModel();
+
+    endResetModel();
+}

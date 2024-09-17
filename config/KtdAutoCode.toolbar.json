@@ -85,7 +85,7 @@
         {
             "iid": "cn.kt.doc.AutoCode.Table.Clone",
             "tooltip": "Clone",
-            "iconPath": "cn.kt.doc.AutoCode.Table.Clone.svg"
+            "iconPath": "cn.kt.doc.AutoCode.Table.Paste.svg"
         },
         {
             "iid": "cn.kt.doc.AutoCode.Table.Copy",

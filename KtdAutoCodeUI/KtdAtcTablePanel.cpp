@@ -215,7 +215,7 @@ KtCode KtdAtcTablePanel::onInsertItem() {
     if (parameter->spModelMain->rowCount() == 0) {
         parameter->selectedRow = 0;
     }
-    if ((parameter->selectedRow > (parameter->spModelMain->rowCount() - 1) &&
+    if ((parameter->selectedRow >= parameter->spModelMain->rowCount() &&
          parameter->selectedRow != 0) ||
         parameter->selectedRow < 0)
         return 0;
