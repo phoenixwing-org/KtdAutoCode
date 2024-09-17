@@ -151,9 +151,9 @@ private:
     void initPropertyLayout(QWidget* parent, QBoxLayout* layout);
 
 public:
-    KtdAtcCodePropertyPanel*     _panelCodeProperty;     // Panel Property
-    KtdAtcFindReplacePanel*      _panelFindReplace;      // Panel Control
-    KtdAtcConfigFilesPanel* _panelConfigFiles; // Panel tool check
+    KtdAtcCodePropertyPanel* _panelCodeProperty; // Panel Property
+    KtdAtcFindReplacePanel*  _panelFindReplace;  // Panel Control
+    KtdAtcConfigFilesPanel*  _panelConfigFiles;  // Panel tool check
 
 protected:
     QVBoxLayout* _mainExpandVLayout; // layout for primary side bar

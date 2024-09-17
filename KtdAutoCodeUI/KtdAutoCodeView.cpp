@@ -23,6 +23,7 @@
 
 // Ktd
 #include "KtdAtcCodePropertyPanel.h"
+#include "KtdAtcFindReplacePanel.h"
 #include "KtdAtcPrimarySideBar.h"
 #include "KtdAtcTablePanel.h"
 #include "KtdAutoCodeView.h"
@@ -263,10 +264,14 @@ void KtdAutoCodeView::toggleActionExtendPanel(QString iid) {
     // sub panel is visible, then hide main panel
     // QString iid = "cn.kt.doc.AutoCode.Panel.Project";
     if (_primarySideBar->isPanelActionExtendIsVisible()) {
-        _primarySideBar->hide();
+        _panelConfigFiles->hide();
+        if (_primarySideBar->countVisibleFrames() == 0) {
+            _primarySideBar->hide();
+        }
         emit sendPrimarySideBarHide(true, iid);
     }
     else {
+        _panelConfigFiles->show();
         _primarySideBar->showPanelActionExtend(); // show sub panel
         _primarySideBar->show();                  // show main panel
         emit sendPrimarySideBarHide(false, iid);
@@ -279,10 +284,14 @@ void KtdAutoCodeView::toggleControlPanel(QString iid) {
 
     // sub panel is visible, then hide main panel
     if (_primarySideBar->isPanelControlIsVisible()) {
-        _primarySideBar->hide();
+        _panelFindReplace->hide();
+        if (_primarySideBar->countVisibleFrames() == 0) {
+            _primarySideBar->hide();
+        }
         emit sendPrimarySideBarHide(true, iid);
     }
     else {
+        _panelFindReplace->show();
         _primarySideBar->showPanelControl(); // show sub panel
         _primarySideBar->show();             // show main panel
         emit sendPrimarySideBarHide(false, iid);
@@ -329,10 +338,14 @@ void KtdAutoCodeView::togglePropertyPanel(QString iid) {
     if (_primarySideBar->isPanelPropertyNull()) return;
     // sub panel is visible, then hide main panel
     if (_primarySideBar->isPanelPropertyIsVisible()) {
-        _primarySideBar->hide();
+        _panelCodeProperty->hide();
+        if (_primarySideBar->countVisibleFrames() == 0) {
+            _primarySideBar->hide();
+        }
         emit sendPrimarySideBarHide(true, iid);
     }
     else {
+        _panelCodeProperty->show();
         _primarySideBar->showPanelProperty(); // show sub panel
         _primarySideBar->show();              // show main panel
         emit sendPrimarySideBarHide(false, iid);
