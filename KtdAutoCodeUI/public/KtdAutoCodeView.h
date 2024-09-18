@@ -78,6 +78,27 @@ signals:
     void sendInsertItem();
 
     /**
+     * @brief send output clear
+     *
+     * @return void
+     */
+    void sendOutputClear();
+
+    /**
+     * @brief send output copy
+     *
+     * @return void
+     */
+    void sendOutputCopy();
+
+    /**
+     * @brief send output paste
+     *
+     * @return void
+     */
+    void sendOutputPaste();
+
+    /**
      * @brief signal for primarySideBar hide
      *
      */
@@ -183,6 +204,21 @@ public slots:
      * @return void
      */
     void onFooterMessage(const QString& footerStr);
+
+    /**
+     * @brief on output clear
+     */
+    void onOutputClear();
+
+    /**
+     * @brief on output copy
+     */
+    void onOutputCopy();
+
+    /**
+     * @brief on output copy
+     */
+    void onOutputPaste();
 
     /**
      * @brief on Panel Panel Property Changed

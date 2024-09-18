@@ -38,6 +38,14 @@ signals:
     void errorDetected(const QString& errString);
 
     /**
+     * @brief send Direction
+     *
+     * @param direction 0:up -1:down
+     * @return void
+     */
+    void sendDirection(int direction);
+
+    /**
      * @brief send insert item
      *
      * @return void
@@ -45,19 +53,32 @@ signals:
     void sendInsertItem();
 
     /**
+     * @brief send output clear
+     *
+     * @return void
+     */
+    void sendOutputClear();
+
+    /**
+     * @brief send output copy
+     *
+     * @return void
+     */
+    void sendOutputCopy();
+
+    /**
+     * @brief send output paste
+     *
+     * @return void
+     */
+    void sendOutputPaste();
+
+    /**
      * @brief Emit when footer is need to update
      * @param footerStr footer information
      * @return void
      */
     void sendUpdateFooter(const QString& footerStr);
-
-    /**
-     * @brief send Direction
-     *
-     * @param direction 0:up -1:down
-     * @return void
-     */
-    void sendDirection(int direction);
 
 public:
     /**
@@ -156,6 +177,27 @@ public slots:
      * @return int error code
      */
     int onOpen();
+
+    /**
+     * @brief open config file
+     *
+     * @return int error code
+     */
+    int onOutputClear();
+
+    /**
+     * @brief open config file
+     *
+     * @return int error code
+     */
+    int onOutputCopy();
+
+    /**
+     * @brief open config file
+     *
+     * @return int error code
+     */
+    int onOutputPaste();
 
     /**
      * @brief save class config

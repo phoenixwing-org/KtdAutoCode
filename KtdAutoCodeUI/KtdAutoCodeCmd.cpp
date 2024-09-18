@@ -97,6 +97,12 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
 
     connect(this, SIGNAL(sendInsertItem()), dialog, SIGNAL(sendInsertItem()));
 
+    connect(this, SIGNAL(sendOutputCopy()), dialog, SIGNAL(sendOutputCopy()));
+
+    connect(this, SIGNAL(sendOutputPaste()), dialog, SIGNAL(sendOutputPaste()));
+
+    connect(this, SIGNAL(sendOutputClear()), dialog, SIGNAL(sendOutputClear()));
+
     // TODO 临时调试加载
     parameter->setDebugData(); // 设置临时数据
 
@@ -173,6 +179,15 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Sort")) {
         onSort(); // sort the ID
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Output.Copy")) {
+        onOutputCopy(); // copy output
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Output.Paste")) {
+        onOutputPaste(); // Paste output
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Output.Clear")) {
+        onOutputClear(); // Paste output
     }
     else {
         KT_DEBUG_FUNCTION_NAME_QT() << "Error: No Action for " << iid;
@@ -318,6 +333,24 @@ int KtdAutoCodeCmd::onOpen() {
         return KT_E_INVALIDARG;
     }
     return onOpenCurrentFolder();
+}
+//---------------------------------------------------------------
+int KtdAutoCodeCmd::onOutputClear() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    emit sendOutputClear();
+    return 0;
+}
+//---------------------------------------------------------------
+int KtdAutoCodeCmd::onOutputCopy() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    emit sendOutputCopy();
+    return 0;
+}
+//---------------------------------------------------------------
+int KtdAutoCodeCmd::onOutputPaste() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    emit sendOutputPaste();
+    return 0;
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onSave() {

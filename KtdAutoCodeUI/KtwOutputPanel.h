@@ -15,6 +15,7 @@
 
 class QVBoxLayout;
 class QLabel;
+class QTextEdit;
 
 /**
  * @brief Ktd Panel Output
@@ -38,10 +39,21 @@ public:
      */
     virtual KtCode build() override;
 
+    /**
+     * @brief get text box
+     */
+    QString getTextBox();
+
+    /**
+     * @brief set text box
+     */
+    void setTextBox(QString text);
+
 protected:
     QLabel*      _labelTitle; // title for panel
     QVBoxLayout* _layout;     // layout for window
     QString      _title1;     // panel title string
+    QTextEdit*   _textBox;    // text for output
 };
 
 #endif

@@ -7,6 +7,8 @@
  */
 
 // qt
+#include <QApplication>
+#include <QClipboard>
 #include <QDebug>
 #include <QDir>
 #include <QFileDialog>
@@ -232,10 +234,18 @@ void KtdAutoCodeView::initTableLayout(QWidget* parent, QBoxLayout* parentLayout)
 }
 //-------------------------------------------------------
 void KtdAutoCodeView::initOutputLayout(QWidget* parent, QBoxLayout* parentLayout) {
-    if (_panelOutput) return;                // only create once
-    _panelOutput = new KtwOutputPanel(this); // new one
-    _panelOutput->build();                   // build
-    parentLayout->addWidget(_panelOutput);   // add to parent layout
+    if (_panelOutput) return;                                   // only create once
+    _panelOutput = new KtwOutputPanel(this);                    // new one
+    _panelOutput->build();                                      // build
+    parentLayout->addWidget(_panelOutput);                      // add to parent layout
+    connect(_panelOutput, SIGNAL(sendAction(QString, QString)), // br
+            this, SIGNAL(sendAction(QString, QString)));
+    connect(this, SIGNAL(sendOutputCopy()), // br
+            this, SLOT(onOutputCopy()));
+    connect(this, SIGNAL(sendOutputPaste()), // br
+            this, SLOT(onOutputPaste()));
+    connect(this, SIGNAL(sendOutputClear()), // br
+            this, SLOT(onOutputClear()));
 }
 // -----------------------------------------------------------------
 void KtdAutoCodeView::onErrorDetected(const QString& errStr) {
@@ -244,6 +254,22 @@ void KtdAutoCodeView::onErrorDetected(const QString& errStr) {
 //----------------------------------------------------------------
 void KtdAutoCodeView::onFooterMessage(const QString& footerStr) {
     _footer->setMessage(footerStr);
+}
+//-------------------------------------------
+void KtdAutoCodeView::onOutputClear() {
+    _panelOutput->setTextBox("");
+}
+//-------------------------------------------
+void KtdAutoCodeView::onOutputCopy() {
+    QString     text      = _panelOutput->getTextBox();
+    QClipboard* clipboard = QApplication::clipboard();
+    clipboard->setText(text);
+}
+//-------------------------------------------
+void KtdAutoCodeView::onOutputPaste() {
+    QClipboard* clipboard = QApplication::clipboard();
+    QString     text      = clipboard->text();
+    _panelOutput->setTextBox(text);
 }
 //-------------------------------------------
 void KtdAutoCodeView::onPanelPropertyChanged() {
