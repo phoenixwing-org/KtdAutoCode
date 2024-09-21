@@ -52,6 +52,16 @@ KtCode KtdAtcFindReplacePanel::build() {
     KtwBasePanel::addWidget(center, 1);  // add to layout
     ui->setupUi(center);                 // initial ui
 
+    // pass action signal
+    connect(ui->toolButtonSearch, &QToolButton::clicked, [ = ]() {
+        onValueChanged();
+        emit sendAction("cn.kt.doc.AutoCode.Search.Search", "");
+    });
+    connect(ui->toolButtonReplace, &QToolButton::clicked, [ = ]() {
+        onValueChanged();
+        emit sendAction("cn.kt.doc.AutoCode.Search.Replace", "");
+    });
+
     // TODO set default value
     ui->lineEditSearchStr->setText("SourceFolder");
     ui->lineEditReplaceStr->setText("CurrentFolder");
@@ -96,29 +106,29 @@ int KtdAtcFindReplacePanel::UpdateDialog() {
 
     // // 2, CurrentFile, ,NO ACTION, ,0
 
-    // // 3, NamePrefix,
+    // // 3, NamePrefix, 
     // ui->lineEditNamePrefix->setText( parameter->NamePrefix);
 
-    // // 4, NameMiddle,
+    // // 4, NameMiddle, 
     // ui->lineEditNameMiddle->setText( parameter->NameMiddle);
 
-    // // 5, NameSpace,
+    // // 5, NameSpace, 
     // ui->lineEditNameSpace->setText( parameter->NameSpace);
 
-    // // 6, AppendFunction,
+    // // 6, AppendFunction, 
     // ui->comboBoxAppendFunction->setEditText(parameter->AppendFunction);
 
     // // 7, suffixList, ,NO ACTION, ,0
 
-    // // 8, SearchStr,
+    // // 8, SearchStr, 
     // ui->lineEditSearchStr->setText( parameter->SearchStr);
 
-    // // 9, ReplaceStr,
+    // // 9, ReplaceStr, 
     // ui->lineEditReplaceStr->setText( parameter->ReplaceStr);
 
     // // 10, IsSingleSuffix, ,NO ACTION, QCheckBox,0
 
-    // // 11, ControlReplace,
+    // // 11, ControlReplace, 
     // ui->checkBoxControlReplace0->setChecked( parameter->ControlReplace & (1<<0));
     // ui->checkBoxControlReplace1->setChecked( parameter->ControlReplace & (1<<1));
     // ui->checkBoxControlReplace2->setChecked( parameter->ControlReplace & (1<<2));
@@ -129,6 +139,22 @@ int KtdAtcFindReplacePanel::UpdateDialog() {
     // // 13, selectedRow, ,NO ACTION, ,0
 
     // // 14, tempItem, ,NO ACTION, ,0
+
+    // // 15, folderCount, ,NO ACTION, ,0
+
+    // // 16, fileCount, ,NO ACTION, ,0
+
+    // // 17, textCount, ,NO ACTION, ,0
+
+    // // 18, textCounts, ,NO ACTION, ,0
+
+    // // 19, stringOutput, ,NO ACTION, ,0
+
+    // // 20, stringOutputFolder, ,NO ACTION, ,0
+
+    // // 21, stringOutputFile, ,NO ACTION, ,0
+
+    // // 22, stringOutputText, ,NO ACTION, ,0
 
     // // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
@@ -204,6 +230,24 @@ int KtdAtcFindReplacePanel::UpdateInfos() {
     // 12, spModelMain, ,NO ACTION, ,0
 
     // 13, selectedRow, ,NO ACTION, ,0
+
+    // 14, tempItem, ,NO ACTION, ,0
+
+    // 15, folderCount, ,NO ACTION, ,0
+
+    // 16, fileCount, ,NO ACTION, ,0
+
+    // 17, textCount, ,NO ACTION, ,0
+
+    // 18, textCounts, ,NO ACTION, ,0
+
+    // 19, stringOutput, ,NO ACTION, ,0
+
+    // 20, stringOutputFolder, ,NO ACTION, ,0
+
+    // 21, stringOutputFile, ,NO ACTION, ,0
+
+    // 22, stringOutputText, ,NO ACTION, ,0
 
     // 100, RecentFolders, ,NO ACTION, QComboBox,0
 

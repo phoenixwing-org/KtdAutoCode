@@ -168,6 +168,24 @@ int KtdAtcCodePropertyPanel::UpdateDialog() {
 
     // 13, selectedRow, ,NO ACTION, ,0
 
+    // 14, tempItem, ,NO ACTION, ,0
+
+    // 15, folderCount, ,NO ACTION, ,0
+
+    // 16, fileCount, ,NO ACTION, ,0
+
+    // 17, textCount, ,NO ACTION, ,0
+
+    // 18, textCounts, ,NO ACTION, ,0
+
+    // 19, stringOutput, ,NO ACTION, ,0
+
+    // 20, stringOutputFolder, ,NO ACTION, ,0
+
+    // 21, stringOutputFile, ,NO ACTION, ,0
+
+    // 22, stringOutputText, ,NO ACTION, ,0
+
     // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
     // 101, fileList, ,NO ACTION, ,0
@@ -232,6 +250,24 @@ int KtdAtcCodePropertyPanel::UpdateInfos() {
     // 12, spModelMain, ,NO ACTION, ,0
 
     // 13, selectedRow, ,NO ACTION, ,0
+
+    // 14, tempItem, ,NO ACTION, ,0
+
+    // 15, folderCount, ,NO ACTION, ,0
+
+    // 16, fileCount, ,NO ACTION, ,0
+
+    // 17, textCount, ,NO ACTION, ,0
+
+    // 18, textCounts, ,NO ACTION, ,0
+
+    // 19, stringOutput, ,NO ACTION, ,0
+
+    // 20, stringOutputFolder, ,NO ACTION, ,0
+
+    // 21, stringOutputFile, ,NO ACTION, ,0
+
+    // 22, stringOutputText, ,NO ACTION, ,0
 
     // 100, RecentFolders, ,NO ACTION, QComboBox,0
 

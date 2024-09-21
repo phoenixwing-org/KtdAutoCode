@@ -499,6 +499,62 @@ void KtdAutoCodeCore::start(const std::unique_ptr<KtdAutoCodeItem>& lch, KtinErr
     // TODO start
 }
 //------------------------------------------------
+KtCode KtdAutoCodeCore::searchStr(const QString& searchPath, const QString& searchString) {
+    QDir          dir(searchPath);
+    QFileInfoList entries = dir.entryInfoList(QDir::NoDotAndDotDot | QDir::AllDirs | QDir::Files);
+
+    for (const QFileInfo& entry : entries) {
+        if (entry.isFile()) { // 文件
+
+            // 检查文件名
+            if ((parameter->ControlReplace & (1 << 1)) == (1 << 1)) {
+                if (entry.fileName().contains(searchString)) {
+                    parameter->stringOutputFile = parameter->stringOutputFile + ":..Find. File==>" +
+                                                  entry.absoluteFilePath() + "\n";
+                    parameter->fileCount++;
+                }
+            }
+
+            // 检查文件内容
+            if ((parameter->ControlReplace & (1 << 2)) == (1 << 2)) {
+                parameter->textCount = 0; // 每个文件均重置
+                QFile file(entry.absoluteFilePath());
+                if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+                    QTextStream in(&file);
+                    while (!in.atEnd()) {
+                        QString line = in.readLine();
+                        if (line.contains(searchString)) {
+                            parameter->textCount++;
+                            // break;
+                        }
+                    }
+                    file.close();
+                }
+                parameter->textCounts = parameter->textCounts + parameter->textCount;
+                if (parameter->textCount != 0) {
+                    parameter->stringOutputText =
+                        parameter->stringOutputText + QString::number(parameter->textCount) +
+                        " matches found in the file==>" + entry.absoluteFilePath() + "\n";
+                }
+            }
+        }
+        else if (entry.isDir()) { // 文件夹
+            if ((parameter->ControlReplace & (1 << 0)) == (1 << 0)) {
+                if (entry.fileName().contains(searchString)) {
+                    parameter->stringOutputFolder = parameter->stringOutputFolder +
+                                                    ":..Find. Folder==>" +
+                                                    entry.absoluteFilePath() + "\n";
+                    parameter->folderCount++;
+                }
+            }
+            // 递归遍历子目录
+            searchStr(entry.absoluteFilePath(), searchString);
+        }
+    }
+
+    return 0;
+}
+//------------------------------------------------
 KtCode KtdAutoCodeCore::sort() {
     if (!parameter) return KT_E_POINTER;
     KT_DEBUG_FUNCTION_NAME_QT();

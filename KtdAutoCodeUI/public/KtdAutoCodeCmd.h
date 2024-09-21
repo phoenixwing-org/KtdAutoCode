@@ -74,6 +74,13 @@ signals:
     void sendOutputPaste();
 
     /**
+     * @brief send output string
+     *
+     * @return void
+     */
+    void sendOutputStr(const QString& outputStr);
+
+    /**
      * @brief Emit when footer is need to update
      * @param footerStr footer information
      * @return void
@@ -200,11 +207,25 @@ public slots:
     int onOutputPaste();
 
     /**
+     * @brief replace string
+     *
+     * @return int error code
+     */
+    int onReplace();
+
+    /**
      * @brief save class config
      *
      * @return int error code
      */
     int onSave();
+
+    /**
+     * @brief search string
+     *
+     * @return int error code
+     */
+    int onSearch();
 
     /**
      * @brief

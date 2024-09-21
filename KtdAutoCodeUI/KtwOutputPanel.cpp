@@ -80,17 +80,7 @@ KtCode KtwOutputPanel::build() {
     layout->addWidget(_textBox);
 
     _textBox->setStyleSheet("background-color:#FFFFFF;border:none");
-    _textBox->setPlainText("==>\n\
-Delete E:\\workspace\\KTCTestSample\\KTCTestSampleFrm\\IdentityCard\\Objects OK\n\
-Delete E:\\workspace\\KTCTestSample\\KTCTestSampleFrm\\KTCTestSampleCatalog.m\\Objects OK\n\
-Delete E:\\workspace\\KTCTestSample\\KTCTestSampleFrm\\KTCTestSampleUI.m\\Objects OK\n\
-Delete E:\\workspace\\KTCTestSample\\KTCTestSampleInterfaces\\IdentityCard\\Objects OK\n\
-Delete E:\\workspace\\KTCTestSample\\KTCTestSampleInterfaces\\KTCTestSampleItf.m\\Objects OK\n\
-Delete E:\\workspace\\KTCTestSample\\KTCTestSampleTlb\\IdentityCard\\Objects OK\n\
-Delete E:\\workspace\\KTCTestSample\\KTCTestSampleTlb\\KTCTestSampleAdn.m\\Objects\n\
- <=  Delete complete.A total of 7 Objects folders were deleted.\n\
- ==> \n\
- <= Delete complete.A total of 0 OBJ files were deleted.");
+    _textBox->setPlainText("");
 
     // text_edit->setWordWrap(true);
 

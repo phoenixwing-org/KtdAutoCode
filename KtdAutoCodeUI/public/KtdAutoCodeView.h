@@ -99,6 +99,13 @@ signals:
     void sendOutputPaste();
 
     /**
+     * @brief send output string
+     *
+     * @return void
+     */
+    void sendOutputStr(const QString& outputStr);
+
+    /**
      * @brief signal for primarySideBar hide
      *
      */
@@ -209,6 +216,11 @@ public slots:
      * @brief on output clear
      */
     void onOutputClear();
+
+    /**
+     * @brief on output string
+     */
+    void onOutputStr(const QString& outputStr);
 
     /**
      * @brief on output copy
