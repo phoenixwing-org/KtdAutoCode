@@ -63,6 +63,13 @@ signals:
     void loadModelFile(QString path);
 
     /**
+     * @brief send searchReplace
+     * @param
+     * @return void
+     */
+    void searchReplace();
+
+    /**
      * @brief send Direction
      *
      * @param direction 0:up -1:down

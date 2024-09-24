@@ -108,6 +108,9 @@ public:
 public slots:
 
     /** @brief Update parameter and send out value changed signal */
+    void onCurrentIndexChanged();
+
+    /** @brief Update parameter and send out value changed signal */
     void onValueChanged();
 
 private:

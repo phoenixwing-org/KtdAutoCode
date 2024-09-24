@@ -244,6 +244,14 @@ public:
     QString stringOutputText;
 
     /**
+     * @brief flag table changed
+     * @author LinLZ
+     * @date 2024-9-24
+     * @id 23
+     */
+    int flagTableChanged;
+
+    /**
      * @brief Recent Folders
      * @author Kuntai
      * @date 2023-12-02

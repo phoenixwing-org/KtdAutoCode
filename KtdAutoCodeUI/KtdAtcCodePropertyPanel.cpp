@@ -186,6 +186,8 @@ int KtdAtcCodePropertyPanel::UpdateDialog() {
 
     // 22, stringOutputText, ,NO ACTION, ,0
 
+    // 23, flagTableChanged, ,NO ACTION, ,0
+
     // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
     // 101, fileList, ,NO ACTION, ,0
@@ -268,6 +270,8 @@ int KtdAtcCodePropertyPanel::UpdateInfos() {
     // 21, stringOutputFile, ,NO ACTION, ,0
 
     // 22, stringOutputText, ,NO ACTION, ,0
+
+    // 23, flagTableChanged, ,NO ACTION, ,0
 
     // 100, RecentFolders, ,NO ACTION, QComboBox,0
 

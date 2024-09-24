@@ -138,6 +138,8 @@ int KtdAutoCodeView::build() {
         connect(_primarySideBar, SIGNAL(panelPropertyChanged()), this,
                 SLOT(onPanelPropertyChanged()));
 
+        connect(this, SIGNAL(searchReplace()), _primarySideBar, SIGNAL(searchReplace()));
+
         splitter->addWidget(_primarySideBar);
 
         QWidget*     rightWidget = new QWidget(this);            // right widget

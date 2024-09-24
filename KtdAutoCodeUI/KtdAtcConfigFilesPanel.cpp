@@ -78,6 +78,11 @@ KtCode KtdAtcConfigFilesPanel::build() {
     ui->listViewConfigFiles->setVisible(true);
     ui->listViewConfigFiles->setContentsMargins(10, 10, 10, 10);
 
+    // 无法连接，连接后会产生无限循环调用（comboBoxRecentFolders索引发生变更）
+    //  SetAcceptOnNotifyOfValueChange(true);
+    //  connect(ui->comboBoxRecentFolders, SIGNAL(currentIndexChanged(int)), this,
+    //          SLOT(onCurrentIndexChanged()), Qt::UniqueConnection); // connect unique
+
     return 0;
 }
 //----------------------------------------
@@ -98,12 +103,20 @@ void KtdAtcConfigFilesPanel::onAction(const QString& iid, const QString& value) 
     emit sendAction(iid, value);
 }
 //----------------------------------------
+void KtdAtcConfigFilesPanel::onCurrentIndexChanged() {
+    // onAction("cn.kt.doc.AutoCode.Project.List", "");
+    parameter->CurrentFolder = ui->comboBoxRecentFolders->currentText();
+    emit sendAction("cn.kt.doc.AutoCode.Project.List", "");
+}
+//----------------------------------------
 void KtdAtcConfigFilesPanel::onValueChanged() {
     if (nullptr == parameter) return; // check
-    this->UpdateInfos();              // get values
-    this->UpdateDialog();             // refresh dialog
-    emit valueChanged();              // send signal
-
+    // SetAcceptOnNotifyOfValueChange(false); // disconnect
+    this->UpdateInfos();  // get values
+    this->UpdateDialog(); // refresh dialog
+    emit valueChanged();  // send signal
+    // onAction("cn.kt.doc.AutoCode.Project.List", ""); // 自动更新列表
+    //  SetAcceptOnNotifyOfValueChange(true);            // reconnect
     qDebug() << parameter->json(); // for debug values
 }
 //----------------------------------------
@@ -143,29 +156,29 @@ int KtdAtcConfigFilesPanel::UpdateDialog() {
 
     // // 2, CurrentFile, ,NO ACTION, ,0
 
-    // // 3, NamePrefix, 
+    // // 3, NamePrefix,
     // ui->lineEditNamePrefix->setText( parameter->NamePrefix);
 
-    // // 4, NameMiddle, 
+    // // 4, NameMiddle,
     // ui->lineEditNameMiddle->setText( parameter->NameMiddle);
 
-    // // 5, NameSpace, 
+    // // 5, NameSpace,
     // ui->lineEditNameSpace->setText( parameter->NameSpace);
 
-    // // 6, AppendFunction, 
+    // // 6, AppendFunction,
     // ui->comboBoxAppendFunction->setEditText(parameter->AppendFunction);
 
     // // 7, suffixList, ,NO ACTION, ,0
 
-    // // 8, SearchStr, 
+    // // 8, SearchStr,
     // ui->lineEditSearchStr->setText( parameter->SearchStr);
 
-    // // 9, ReplaceStr, 
+    // // 9, ReplaceStr,
     // ui->lineEditReplaceStr->setText( parameter->ReplaceStr);
 
     // // 10, IsSingleSuffix, ,NO ACTION, QCheckBox,0
 
-    // // 11, ControlReplace, 
+    // // 11, ControlReplace,
     // ui->checkBoxControlReplace0->setChecked( parameter->ControlReplace & (1<<0));
     // ui->checkBoxControlReplace1->setChecked( parameter->ControlReplace & (1<<1));
     // ui->checkBoxControlReplace2->setChecked( parameter->ControlReplace & (1<<2));
@@ -192,6 +205,8 @@ int KtdAtcConfigFilesPanel::UpdateDialog() {
     // // 21, stringOutputFile, ,NO ACTION, ,0
 
     // // 22, stringOutputText, ,NO ACTION, ,0
+
+    // // 23, flagTableChanged, ,NO ACTION, ,0
 
     // // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
@@ -305,6 +320,8 @@ int KtdAtcConfigFilesPanel::UpdateInfos() {
     // 21, stringOutputFile, ,NO ACTION, ,0
 
     // 22, stringOutputText, ,NO ACTION, ,0
+
+    // 23, flagTableChanged, ,NO ACTION, ,0
 
     // 100, RecentFolders, ,NO ACTION, QComboBox,0
 

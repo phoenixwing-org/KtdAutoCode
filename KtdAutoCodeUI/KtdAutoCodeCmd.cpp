@@ -11,6 +11,7 @@
 #include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QMessageBox>
 
 // Kt
 #include "KtLicense.h"
@@ -105,6 +106,8 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
 
     connect(this, SIGNAL(sendOutputStr(QString)), dialog, SIGNAL(sendOutputStr(QString)));
 
+    connect(this, SIGNAL(searchReplace()), dialog, SIGNAL(searchReplace()));
+
     // TODO 临时调试加载
     parameter->setDebugData(); // 设置临时数据
 
@@ -119,6 +122,30 @@ QString KtdAutoCodeCmd::getIID() const {
     return IID_CMD_KtdAutoCodeCmd;
 }
 //------------------------------------------------
+KtCode KtdAutoCodeCmd::judgeIfSave() {
+    if (parameter->flagTableChanged == 1) {
+        // 创建QMessageBox对象
+        QMessageBox::StandardButton reply;
+        reply = QMessageBox::question(dialog, "Confirm", "Do you want to save file changes?",
+                                      QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel);
+        if (reply == QMessageBox::Yes) {
+            // 点击"Yes"：先保存文件
+            qDebug() << "Yes";
+            onSave();
+        }
+        else if (reply == QMessageBox::No) {
+            // 点击"No"：继续操作
+            qDebug() << "No";
+        }
+        else {
+            // 点击"Cancel"、关闭对话框：退出
+            qDebug() << "Cancel";
+            return 1;
+        }
+    }
+    return 0;
+}
+//------------------------------------------------
 int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     if (nullptr == dialog) return 123456;
 
@@ -128,8 +155,16 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     else if (0 == iid.compare("cn.kt.doc.AutoCode.View.Save")) {
         return onSave();
     }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.View.Search")) {
+        emit searchReplace();
+        return onSearch();
+    }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.View.Refresh")) {
         return dialog->UpdateDialog();
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.View.Replace")) {
+        emit searchReplace();
+        return onReplace();
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Panel.Toggle.Primary")) {
         onShowPrimarySideBar();
@@ -156,9 +191,11 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
         if (dialog) dialog->closePrimarySideBar(); // close PrimarySideBar
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Project.Read")) {
+        if (judgeIfSave() != 0) return 0;
         onOpenCurrentFile(); // read current File
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Project.List")) {
+        if (judgeIfSave() != 0) return 0;
         onOpenCurrentFolder(); // read current List
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Search.Replace")) {
@@ -375,7 +412,8 @@ int KtdAutoCodeCmd::onSave() {
     KT_DEBUG_FUNCTION_NAME_QT();
     if (!core) return KT_E_POINTER;
 
-    core->calculate(); // 仅供测试CLI调用VB
+    // core->calculate(); // 仅供测试CLI调用VB
+    parameter->flagTableChanged = 0;
 
     QString filePath = parameter->CurrentFolder + "/" + parameter->CurrentFile;
     return core->configOfClassSave(filePath);

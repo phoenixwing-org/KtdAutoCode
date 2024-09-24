@@ -73,6 +73,7 @@ KtCode KtdAtcTablePanel::build() {
                 [ = ](const QString& iid, const QString& value) {
                     // debug
                     qDebug() << iid << "," << value;
+                    onDataChanged();
                     emit sendAction(iid, value);
                 });
 
@@ -178,11 +179,24 @@ KtCode KtdAtcTablePanel::build() {
         //      }
         //  });
 
+        connect(_tableView->model(), &QAbstractTableModel::dataChanged, this,
+                &KtdAtcTablePanel::onDataChanged);
+
         vLayout->addWidget(_tableView);
     }
 
     connect(this, SIGNAL(sendDirection(int)), this, SLOT(onDirection(int)), Qt::QueuedConnection);
     connect(this, SIGNAL(sendInsertItem()), this, SLOT(onInsertItem()), Qt::QueuedConnection);
+
+    return 0;
+}
+//--------------------------------------------------------------------
+KtCode KtdAtcTablePanel::onDataChanged() {
+    if (!parameter) return KT_E_POINTER;
+    KT_DEBUG_FUNCTION_NAME_QT();
+
+    parameter->flagTableChanged = 1;
+    UpdateDialog();
 
     return 0;
 }

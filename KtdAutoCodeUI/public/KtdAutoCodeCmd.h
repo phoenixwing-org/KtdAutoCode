@@ -38,6 +38,13 @@ signals:
     void errorDetected(const QString& errString);
 
     /**
+     * @brief send searchReplace
+     * @param
+     * @return void
+     */
+    void searchReplace();
+
+    /**
      * @brief send Direction
      *
      * @param direction 0:up -1:down
@@ -102,6 +109,13 @@ public:
      * @return QString
      */
     QString getIID() const override;
+
+    /**
+     * @brief judge If Save
+     *
+     * @return void
+     */
+    KtCode judgeIfSave();
 
 public slots:
 

@@ -103,6 +103,14 @@ public:
 
 public slots:
     /**
+     * @brief slot onDataChanged
+     *
+     * @param
+     * @return KtCode
+     */
+    KtCode onDataChanged();
+
+    /**
      * @brief slot onDirection
      *
      * @param direction 0:up -1:down

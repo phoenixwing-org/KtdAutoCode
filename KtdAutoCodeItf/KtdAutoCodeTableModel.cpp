@@ -224,7 +224,7 @@ bool KtdAutoCodeTableModel::setData(const QModelIndex& index, const QVariant& va
     }
 
     // 发出数据更改信号
-    // emit dataChanged(index, index, {role});
+    emit dataChanged(index, index, {role});
     return true;
 }
 //--------------------------------------------------------------------

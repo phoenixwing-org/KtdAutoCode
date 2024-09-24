@@ -62,6 +62,8 @@ KtCode KtdAtcFindReplacePanel::build() {
         emit sendAction("cn.kt.doc.AutoCode.Search.Replace", "");
     });
 
+    connect(this, SIGNAL(searchReplace()), this, SLOT(onValueChanged()));
+
     // TODO set default value
     ui->lineEditSearchStr->setText("SourceFolder");
     ui->lineEditReplaceStr->setText("CurrentFolder");
@@ -73,7 +75,7 @@ void KtdAtcFindReplacePanel::onValueChanged() {
     if (nullptr == parameter) return; // check
     this->UpdateInfos();              // get values
     this->UpdateDialog();             // refresh dialog
-    emit valueChanged();              // send signal
+    // emit valueChanged();              // send signal
 
     qDebug() << parameter->json(); // for debug values
 }
@@ -155,6 +157,8 @@ int KtdAtcFindReplacePanel::UpdateDialog() {
     // // 21, stringOutputFile, ,NO ACTION, ,0
 
     // // 22, stringOutputText, ,NO ACTION, ,0
+
+    // // 23, flagTableChanged, ,NO ACTION, ,0
 
     // // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
@@ -248,6 +252,8 @@ int KtdAtcFindReplacePanel::UpdateInfos() {
     // 21, stringOutputFile, ,NO ACTION, ,0
 
     // 22, stringOutputText, ,NO ACTION, ,0
+
+    // 23, flagTableChanged, ,NO ACTION, ,0
 
     // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
