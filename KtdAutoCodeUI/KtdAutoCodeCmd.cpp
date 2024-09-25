@@ -108,6 +108,8 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
 
     connect(this, SIGNAL(searchReplace()), dialog, SIGNAL(searchReplace()));
 
+    connect(this, SIGNAL(dataTableChanged()), dialog, SIGNAL(dataTableChanged()));
+
     // TODO 临时调试加载
     parameter->setDebugData(); // 设置临时数据
 
@@ -478,7 +480,9 @@ int KtdAutoCodeCmd::onSort() {
     KT_DEBUG_FUNCTION_NAME_QT();
     if (!core) return KT_E_POINTER;
 
-    return core->sort();
+    KtCode err = core->sort();
+    emit   dataTableChanged();
+    return err;
 }
 //------------------------------------------------
 void KtdAutoCodeCmd::onUpdateModel() {

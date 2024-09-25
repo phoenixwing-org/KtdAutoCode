@@ -73,8 +73,8 @@ KtCode KtdAtcTablePanel::build() {
                 [ = ](const QString& iid, const QString& value) {
                     // debug
                     qDebug() << iid << "," << value;
-                    onDataChanged();
                     emit sendAction(iid, value);
+                    // onDataChanged();
                 });
 
         // check box
@@ -187,6 +187,7 @@ KtCode KtdAtcTablePanel::build() {
 
     connect(this, SIGNAL(sendDirection(int)), this, SLOT(onDirection(int)), Qt::QueuedConnection);
     connect(this, SIGNAL(sendInsertItem()), this, SLOT(onInsertItem()), Qt::QueuedConnection);
+    connect(this, SIGNAL(dataTableChanged()), this, SLOT(onDataChanged()), Qt::QueuedConnection);
 
     return 0;
 }

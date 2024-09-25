@@ -227,11 +227,11 @@ void KtdAutoCodeView::initTableLayout(QWidget* parent, QBoxLayout* parentLayout)
     connect(_panelTable, SIGNAL(sendAction(QString, QString)), // br
             this, SIGNAL(sendAction(QString, QString)));
 
-    connect(this, SIGNAL(sendDirection(int)), // br
-            _panelTable, SIGNAL(sendDirection(int)));
+    connect(this, SIGNAL(sendDirection(int)), _panelTable, SIGNAL(sendDirection(int)));
 
-    connect(this, SIGNAL(sendInsertItem()), // br
-            _panelTable, SIGNAL(sendInsertItem()));
+    connect(this, SIGNAL(sendInsertItem()), _panelTable, SIGNAL(sendInsertItem()));
+
+    connect(this, SIGNAL(dataTableChanged()), _panelTable, SIGNAL(dataTableChanged()));
 
     parentLayout->addWidget(_panelTable); // add to parent layout
 }

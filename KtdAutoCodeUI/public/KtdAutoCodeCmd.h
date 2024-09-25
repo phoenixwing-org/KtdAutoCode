@@ -31,6 +31,13 @@ public:
 
 signals:
     /**
+     * @brief data changed
+     * @param
+     * @return void
+     */
+    void dataTableChanged();
+
+    /**
      * @brief Emit when error is detected
      * @param errString error information
      * @return void

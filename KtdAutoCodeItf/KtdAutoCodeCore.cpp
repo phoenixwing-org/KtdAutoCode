@@ -328,8 +328,12 @@ KtCode KtdAutoCodeCore::configOfClassSave(const QString& filePath, KtinError* er
     }
 
     QJsonDocument doc(jsRoot); // doc
-    QByteArray    data = doc.toJson(QJsonDocument::Indented);
-    if (0 > fileToWrite.write(data)) {
+
+    QString jsonString = doc.toJson(QJsonDocument::Compact); // 紧凑格式json字符串
+
+    // QByteArray data = doc.toJson(QJsonDocument::Indented); // 非紧凑格式json
+    //  if (0 > fileToWrite.write(data)) {
+    if (0 > fileToWrite.write(jsonString.toUtf8())) {
         KT_ERROR(err, KtinError::IOError, "Error writing to file " + filePathTarget);
         if (fileToWrite.isOpen()) fileToWrite.close();
         return KT_E_FAIL;
@@ -560,12 +564,56 @@ KtCode KtdAutoCodeCore::sort() {
     KT_DEBUG_FUNCTION_NAME_QT();
 
     KtdAutoCodeModelBackend& tempList = parameter->spModelMain->getModelBackend();
-
     std::vector<std::unique_ptr<KtdAutoCodeItem>> itemsSwap{};
-    for (size_t i = 0; i < tempList.size(); i++) {
+    // 组别group由前缀NameSuffix和序号ID范围(ID/100)决定,只要一个有区别，就判定为不同组别
+    int     oldID    = tempList[ 0 ]->ID;
+    int     oldGroup = oldID / 100;
+    QString oldNameSuffix;
+    // 初始化oldNameSuffix，如果为空，设置为Unknown
+    if (tempList[ 0 ]->NameSuffix != "") {
+        oldNameSuffix = tempList[ 0 ]->NameSuffix;
+    }
+    else {
+        oldNameSuffix = "Unknown";
+    }
+
+    std::unique_ptr<KtdAutoCodeItem>& item = tempList[ 0 ];
+    // 检查前缀，如果为空，设置为Unknown
+    if (item->NameSuffix == "") {
+        item->NameSuffix = "Unknown";
+    }
+    itemsSwap.emplace_back(move(item));
+
+    for (size_t i = 1; i < tempList.size(); i++) {
         std::unique_ptr<KtdAutoCodeItem>& item = tempList[ i ];
-        item->ID                               = int(i + 1);
-        item->NameSuffix                       = "Item";
+        // 检查前缀，如果为空，设置为前一个
+        if (item->NameSuffix == "") {
+            item->NameSuffix = oldNameSuffix;
+        }
+        // 如果不相等，判定为组别发生变化，则重新初始化oldNameSuffix，设置为重新排序(该行不排序)
+        else if (item->NameSuffix != oldNameSuffix) {
+            oldNameSuffix = item->NameSuffix;
+            oldGroup      = -1;
+        }
+        else {
+        }
+
+        // 检查ID，≤0时设置为重新排序(该行不排序)
+        if (item->ID <= 0) {
+            oldGroup = -1;
+            itemsSwap.emplace_back(move(item));
+            continue;
+        }
+
+        // 因为ID≤0时不排序，即使这里ID>0，如果oldGroup被设置为-1，那么也不满足条件，为重新排序(该行不排序)
+        if (oldGroup == item->ID / 100) {
+            item->ID = oldID + 1;
+            oldID++;
+        }
+        else {
+            oldGroup = item->ID / 100;
+            oldID    = item->ID;
+        }
         itemsSwap.emplace_back(move(item));
     }
 

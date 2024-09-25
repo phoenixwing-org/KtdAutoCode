@@ -57,6 +57,13 @@ signals:
     void contentChange(QVariant text);
 
     /**
+     * @brief data changed
+     * @param
+     * @return void
+     */
+    void dataTableChanged();
+
+    /**
      * @brief
      *
      */

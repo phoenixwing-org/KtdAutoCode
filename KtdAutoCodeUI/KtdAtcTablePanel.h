@@ -45,6 +45,13 @@ public:
 
 signals:
     /**
+     * @brief data changed
+     * @param
+     * @return void
+     */
+    void dataTableChanged();
+
+    /**
      * @brief send Direction
      *
      * @param direction 0:up -1:down
