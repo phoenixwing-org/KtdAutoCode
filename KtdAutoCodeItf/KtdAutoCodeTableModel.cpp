@@ -114,9 +114,9 @@ QVariant KtdAutoCodeTableModel::headerData(int section, Qt::Orientation orientat
         case 5:
             return QString(tr("TCKind"));
         case 6:
-            return QString(tr("DefaultValue"));
+            return QString(tr("DefVal"));
         case 7:
-            return QString(tr("CATAttrInOut"));
+            return QString(tr("CATAttrIO"));
         case 8:
             return QString(tr("IsList"));
         case 9:
@@ -124,9 +124,9 @@ QVariant KtdAutoCodeTableModel::headerData(int section, Qt::Orientation orientat
         case 10:
             return QString(tr("Component")); // String = ""
         case 11:
-            return QString(tr("ComponentCount")); // Integer = 0
+            return QString(tr("CompCnt")); // Integer = 0
         case 12:
-            return QString(tr("IsParamDlg")); // Boolean = False
+            return QString(tr("IsParaDlg")); // Boolean = False
         case 13:
             return QString(tr("Unit")); // String = ""
         case 14:
@@ -224,7 +224,7 @@ bool KtdAutoCodeTableModel::setData(const QModelIndex& index, const QVariant& va
     }
 
     // 发出数据更改信号
-    // emit dataChanged(index, index, {role});
+    emit dataChanged(index, index, {role});
     return true;
 }
 //--------------------------------------------------------------------

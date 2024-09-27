@@ -57,10 +57,24 @@ signals:
     void contentChange(QVariant text);
 
     /**
+     * @brief data changed
+     * @param
+     * @return void
+     */
+    void dataTableChanged();
+
+    /**
      * @brief
      *
      */
     void loadModelFile(QString path);
+
+    /**
+     * @brief send searchReplace
+     * @param
+     * @return void
+     */
+    void searchReplace();
 
     /**
      * @brief send Direction
@@ -97,6 +111,13 @@ signals:
      * @return void
      */
     void sendOutputPaste();
+
+    /**
+     * @brief send output string
+     *
+     * @return void
+     */
+    void sendOutputStr(const QString& outputStr);
 
     /**
      * @brief signal for primarySideBar hide
@@ -209,6 +230,11 @@ public slots:
      * @brief on output clear
      */
     void onOutputClear();
+
+    /**
+     * @brief on output string
+     */
+    void onOutputStr(const QString& outputStr);
 
     /**
      * @brief on output copy

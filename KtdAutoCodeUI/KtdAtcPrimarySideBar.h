@@ -39,6 +39,13 @@ signals:
     void panelPropertyChanged();
 
     /**
+     * @brief send searchReplace
+     * @param
+     * @return void
+     */
+    void searchReplace();
+
+    /**
      * @brief emit action signal
      * @param iid action iid
      * @param value extend value

@@ -11,10 +11,10 @@
 #include <QVBoxLayout>
 
 // Kt
+#include "KtdAtcCodePropertyPanel.h"
 #include "KtdAtcConfigFilesPanel.h"
 #include "KtdAtcFindReplacePanel.h"
 #include "KtdAtcPrimarySideBar.h"
-#include "KtdAtcCodePropertyPanel.h"
 #include "KtwActionToolbar.h"
 
 // inside
@@ -31,9 +31,9 @@ KtdAtcPrimarySideBar::KtdAtcPrimarySideBar(QWidget* parent)
 //--------------------------------------------------------
 KtdAtcPrimarySideBar::~KtdAtcPrimarySideBar() {
     _mainExpandVLayout = nullptr;
-    _panelConfigFiles = nullptr;
-    _panelFindReplace      = nullptr;
-    _panelCodeProperty     = nullptr;
+    _panelConfigFiles  = nullptr;
+    _panelFindReplace  = nullptr;
+    _panelCodeProperty = nullptr;
 }
 //--------------------------------------------------------
 KtCode KtdAtcPrimarySideBar::build() {
@@ -65,9 +65,9 @@ KtCode KtdAtcPrimarySideBar::countVisibleFrames() {
 }
 //-------------------------------------------------------
 void KtdAtcPrimarySideBar::initActionExtendLayout(QWidget* parent, QBoxLayout* parentLayout) {
-    if (_panelConfigFiles) return;                           // only create once
+    if (_panelConfigFiles) return;                          // only create once
     _panelConfigFiles = new KtdAtcConfigFilesPanel(parent); // new one
-    _panelConfigFiles->build();                              // build
+    _panelConfigFiles->build();                             // build
 
     connect(_panelConfigFiles, SIGNAL(sendAction(QString, QString)), // br
             this, SIGNAL(sendAction(QString, QString)));
@@ -76,18 +76,20 @@ void KtdAtcPrimarySideBar::initActionExtendLayout(QWidget* parent, QBoxLayout* p
 }
 //-------------------------------------------------------
 void KtdAtcPrimarySideBar::initControlLayout(QWidget* parent, QBoxLayout* parentLayout) {
-    if (_panelFindReplace) return;                      // only create once
+    if (_panelFindReplace) return;                          // only create once
     _panelFindReplace = new KtdAtcFindReplacePanel(parent); // new one
-    _panelFindReplace->build();                         // build
+    _panelFindReplace->build();                             // build
 
     connect(_panelFindReplace, SIGNAL(sendAction(QString, QString)), // br
             this, SIGNAL(sendAction(QString, QString)));
+
+    connect(this, SIGNAL(searchReplace()), _panelFindReplace, SIGNAL(searchReplace()));
 
     parentLayout->addWidget(_panelFindReplace); // add to parent layout
 }
 //-------------------------------------------------------
 void KtdAtcPrimarySideBar::initPropertyLayout(QWidget* parent, QBoxLayout* parentLayout) {
-    if (_panelCodeProperty) return;                       // only create once
+    if (_panelCodeProperty) return;                           // only create once
     _panelCodeProperty = new KtdAtcCodePropertyPanel(parent); // new one
 
     _panelCodeProperty->build();                 // build

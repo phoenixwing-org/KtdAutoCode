@@ -116,6 +116,14 @@ public:
     KtCode pretreat();
 
     /**
+     * @brief search string from folder/file name/file content
+     * @param searchPath search path
+     * @param searchString search string
+     * @return error code
+     */
+    KtCode searchStr(const QString& searchPath, const QString& searchString);
+
+    /**
      * @brief start the select KtdAutoCodeItem
      * @param pointer to the KtdAutoCodeItem
      * @param error

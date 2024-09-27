@@ -78,6 +78,11 @@ KtCode KtdAtcConfigFilesPanel::build() {
     ui->listViewConfigFiles->setVisible(true);
     ui->listViewConfigFiles->setContentsMargins(10, 10, 10, 10);
 
+    // 无法连接，连接后会产生无限循环调用（comboBoxRecentFolders索引发生变更）
+    //  SetAcceptOnNotifyOfValueChange(true);
+    //  connect(ui->comboBoxRecentFolders, SIGNAL(currentIndexChanged(int)), this,
+    //          SLOT(onCurrentIndexChanged()), Qt::UniqueConnection); // connect unique
+
     return 0;
 }
 //----------------------------------------
@@ -98,12 +103,20 @@ void KtdAtcConfigFilesPanel::onAction(const QString& iid, const QString& value) 
     emit sendAction(iid, value);
 }
 //----------------------------------------
+void KtdAtcConfigFilesPanel::onCurrentIndexChanged() {
+    // onAction("cn.kt.doc.AutoCode.Project.List", "");
+    parameter->CurrentFolder = ui->comboBoxRecentFolders->currentText();
+    emit sendAction("cn.kt.doc.AutoCode.Project.List", "");
+}
+//----------------------------------------
 void KtdAtcConfigFilesPanel::onValueChanged() {
     if (nullptr == parameter) return; // check
-    this->UpdateInfos();              // get values
-    this->UpdateDialog();             // refresh dialog
-    emit valueChanged();              // send signal
-
+    // SetAcceptOnNotifyOfValueChange(false); // disconnect
+    this->UpdateInfos();  // get values
+    this->UpdateDialog(); // refresh dialog
+    emit valueChanged();  // send signal
+    // onAction("cn.kt.doc.AutoCode.Project.List", ""); // 自动更新列表
+    //  SetAcceptOnNotifyOfValueChange(true);            // reconnect
     qDebug() << parameter->json(); // for debug values
 }
 //----------------------------------------
@@ -176,6 +189,24 @@ int KtdAtcConfigFilesPanel::UpdateDialog() {
     // // 13, selectedRow, ,NO ACTION, ,0
 
     // // 14, tempItem, ,NO ACTION, ,0
+
+    // // 15, folderCount, ,NO ACTION, ,0
+
+    // // 16, fileCount, ,NO ACTION, ,0
+
+    // // 17, textCount, ,NO ACTION, ,0
+
+    // // 18, textCounts, ,NO ACTION, ,0
+
+    // // 19, stringOutput, ,NO ACTION, ,0
+
+    // // 20, stringOutputFolder, ,NO ACTION, ,0
+
+    // // 21, stringOutputFile, ,NO ACTION, ,0
+
+    // // 22, stringOutputText, ,NO ACTION, ,0
+
+    // // 23, flagTableChanged, ,NO ACTION, ,0
 
     // // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
@@ -271,6 +302,26 @@ int KtdAtcConfigFilesPanel::UpdateInfos() {
     // 12, spModelMain, ,NO ACTION, ,0
 
     // 13, selectedRow, ,NO ACTION, ,0
+
+    // 14, tempItem, ,NO ACTION, ,0
+
+    // 15, folderCount, ,NO ACTION, ,0
+
+    // 16, fileCount, ,NO ACTION, ,0
+
+    // 17, textCount, ,NO ACTION, ,0
+
+    // 18, textCounts, ,NO ACTION, ,0
+
+    // 19, stringOutput, ,NO ACTION, ,0
+
+    // 20, stringOutputFolder, ,NO ACTION, ,0
+
+    // 21, stringOutputFile, ,NO ACTION, ,0
+
+    // 22, stringOutputText, ,NO ACTION, ,0
+
+    // 23, flagTableChanged, ,NO ACTION, ,0
 
     // 100, RecentFolders, ,NO ACTION, QComboBox,0
 

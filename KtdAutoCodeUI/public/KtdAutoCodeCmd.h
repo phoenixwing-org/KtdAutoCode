@@ -31,11 +31,25 @@ public:
 
 signals:
     /**
+     * @brief data changed
+     * @param
+     * @return void
+     */
+    void dataTableChanged();
+
+    /**
      * @brief Emit when error is detected
      * @param errString error information
      * @return void
      */
     void errorDetected(const QString& errString);
+
+    /**
+     * @brief send searchReplace
+     * @param
+     * @return void
+     */
+    void searchReplace();
 
     /**
      * @brief send Direction
@@ -74,6 +88,13 @@ signals:
     void sendOutputPaste();
 
     /**
+     * @brief send output string
+     *
+     * @return void
+     */
+    void sendOutputStr(const QString& outputStr);
+
+    /**
      * @brief Emit when footer is need to update
      * @param footerStr footer information
      * @return void
@@ -95,6 +116,13 @@ public:
      * @return QString
      */
     QString getIID() const override;
+
+    /**
+     * @brief judge If Save
+     *
+     * @return void
+     */
+    KtCode judgeIfSave();
 
 public slots:
 
@@ -200,11 +228,25 @@ public slots:
     int onOutputPaste();
 
     /**
+     * @brief replace string
+     *
+     * @return int error code
+     */
+    int onReplace();
+
+    /**
      * @brief save class config
      *
      * @return int error code
      */
     int onSave();
+
+    /**
+     * @brief search string
+     *
+     * @return int error code
+     */
+    int onSearch();
 
     /**
      * @brief

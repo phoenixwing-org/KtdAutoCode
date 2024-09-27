@@ -130,12 +130,15 @@ int KtdAutoCodeView::build() {
 
         // 传递指针
         _panelCodeProperty->setParameter(parameter);
+        _panelFindReplace->setParameter(parameter);
 
         connect(_primarySideBar, SIGNAL(sendAction(QString, QString)), // br
                 this, SIGNAL(sendAction(QString, QString)));
 
         connect(_primarySideBar, SIGNAL(panelPropertyChanged()), this,
                 SLOT(onPanelPropertyChanged()));
+
+        connect(this, SIGNAL(searchReplace()), _primarySideBar, SIGNAL(searchReplace()));
 
         splitter->addWidget(_primarySideBar);
 
@@ -224,11 +227,11 @@ void KtdAutoCodeView::initTableLayout(QWidget* parent, QBoxLayout* parentLayout)
     connect(_panelTable, SIGNAL(sendAction(QString, QString)), // br
             this, SIGNAL(sendAction(QString, QString)));
 
-    connect(this, SIGNAL(sendDirection(int)), // br
-            _panelTable, SIGNAL(sendDirection(int)));
+    connect(this, SIGNAL(sendDirection(int)), _panelTable, SIGNAL(sendDirection(int)));
 
-    connect(this, SIGNAL(sendInsertItem()), // br
-            _panelTable, SIGNAL(sendInsertItem()));
+    connect(this, SIGNAL(sendInsertItem()), _panelTable, SIGNAL(sendInsertItem()));
+
+    connect(this, SIGNAL(dataTableChanged()), _panelTable, SIGNAL(dataTableChanged()));
 
     parentLayout->addWidget(_panelTable); // add to parent layout
 }
@@ -240,12 +243,10 @@ void KtdAutoCodeView::initOutputLayout(QWidget* parent, QBoxLayout* parentLayout
     parentLayout->addWidget(_panelOutput);                      // add to parent layout
     connect(_panelOutput, SIGNAL(sendAction(QString, QString)), // br
             this, SIGNAL(sendAction(QString, QString)));
-    connect(this, SIGNAL(sendOutputCopy()), // br
-            this, SLOT(onOutputCopy()));
-    connect(this, SIGNAL(sendOutputPaste()), // br
-            this, SLOT(onOutputPaste()));
-    connect(this, SIGNAL(sendOutputClear()), // br
-            this, SLOT(onOutputClear()));
+    connect(this, SIGNAL(sendOutputCopy()), this, SLOT(onOutputCopy()));
+    connect(this, SIGNAL(sendOutputPaste()), this, SLOT(onOutputPaste()));
+    connect(this, SIGNAL(sendOutputClear()), this, SLOT(onOutputClear()));
+    connect(this, SIGNAL(sendOutputStr(QString)), this, SLOT(onOutputStr(QString)));
 }
 // -----------------------------------------------------------------
 void KtdAutoCodeView::onErrorDetected(const QString& errStr) {
@@ -258,6 +259,10 @@ void KtdAutoCodeView::onFooterMessage(const QString& footerStr) {
 //-------------------------------------------
 void KtdAutoCodeView::onOutputClear() {
     _panelOutput->setTextBox("");
+}
+//-------------------------------------------
+void KtdAutoCodeView::onOutputStr(const QString& outputStr) {
+    _panelOutput->setTextBox(outputStr);
 }
 //-------------------------------------------
 void KtdAutoCodeView::onOutputCopy() {

@@ -74,6 +74,7 @@ KtCode KtdAtcTablePanel::build() {
                     // debug
                     qDebug() << iid << "," << value;
                     emit sendAction(iid, value);
+                    // onDataChanged();
                 });
 
         // check box
@@ -178,11 +179,25 @@ KtCode KtdAtcTablePanel::build() {
         //      }
         //  });
 
+        connect(_tableView->model(), &QAbstractTableModel::dataChanged, this,
+                &KtdAtcTablePanel::onDataChanged);
+
         vLayout->addWidget(_tableView);
     }
 
     connect(this, SIGNAL(sendDirection(int)), this, SLOT(onDirection(int)), Qt::QueuedConnection);
     connect(this, SIGNAL(sendInsertItem()), this, SLOT(onInsertItem()), Qt::QueuedConnection);
+    connect(this, SIGNAL(dataTableChanged()), this, SLOT(onDataChanged()), Qt::QueuedConnection);
+
+    return 0;
+}
+//--------------------------------------------------------------------
+KtCode KtdAtcTablePanel::onDataChanged() {
+    if (!parameter) return KT_E_POINTER;
+    KT_DEBUG_FUNCTION_NAME_QT();
+
+    parameter->flagTableChanged = 1;
+    UpdateDialog();
 
     return 0;
 }
