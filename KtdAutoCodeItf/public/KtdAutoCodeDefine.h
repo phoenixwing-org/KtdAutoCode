@@ -15,6 +15,7 @@ class KtdAutoCodeParam;
 class KtdAutoCodeCore;
 class KtdAutoCodeView;
 class KtdAutoCodeTableModel;
+class KtdAutoCodeItem;
 
 // shared pointer of KtdAutoCodeParam
 using KtdAutoCodeParam_spr = std::shared_ptr<KtdAutoCodeParam>;
@@ -23,6 +24,8 @@ using KtdAutoCodeParam_spr = std::shared_ptr<KtdAutoCodeParam>;
 using KtdAutoCodeCore_spr = std::shared_ptr<KtdAutoCodeCore>;
 
 using KtdAutoCodeTableModel_spr = std::shared_ptr<KtdAutoCodeTableModel>;
+
+using KtdAutoCodeItem_spr = std::shared_ptr<KtdAutoCodeItem>;
 
 /** @brief define IID of command */
 #define IID_CMD_KtdAutoCodeCmd "cn.kt.cmd.KtdAutoCodeCmd"

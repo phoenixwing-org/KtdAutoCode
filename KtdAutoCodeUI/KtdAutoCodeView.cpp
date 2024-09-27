@@ -7,6 +7,8 @@
  */
 
 // qt
+#include <QApplication>
+#include <QClipboard>
 #include <QDebug>
 #include <QDir>
 #include <QFileDialog>
@@ -23,6 +25,7 @@
 
 // Ktd
 #include "KtdAtcCodePropertyPanel.h"
+#include "KtdAtcFindReplacePanel.h"
 #include "KtdAtcPrimarySideBar.h"
 #include "KtdAtcTablePanel.h"
 #include "KtdAutoCodeView.h"
@@ -218,14 +221,31 @@ void KtdAutoCodeView::initTableLayout(QWidget* parent, QBoxLayout* parentLayout)
     _panelTable->setParameter(core);            // main params
     _panelTable->build();                       // build
     _panelTable->setSizePolicy(sizePolicy1);
+    connect(_panelTable, SIGNAL(sendAction(QString, QString)), // br
+            this, SIGNAL(sendAction(QString, QString)));
+
+    connect(this, SIGNAL(sendDirection(int)), // br
+            _panelTable, SIGNAL(sendDirection(int)));
+
+    connect(this, SIGNAL(sendInsertItem()), // br
+            _panelTable, SIGNAL(sendInsertItem()));
+
     parentLayout->addWidget(_panelTable); // add to parent layout
 }
 //-------------------------------------------------------
 void KtdAutoCodeView::initOutputLayout(QWidget* parent, QBoxLayout* parentLayout) {
-    if (_panelOutput) return;                // only create once
-    _panelOutput = new KtwOutputPanel(this); // new one
-    _panelOutput->build();                   // build
-    parentLayout->addWidget(_panelOutput);   // add to parent layout
+    if (_panelOutput) return;                                   // only create once
+    _panelOutput = new KtwOutputPanel(this);                    // new one
+    _panelOutput->build();                                      // build
+    parentLayout->addWidget(_panelOutput);                      // add to parent layout
+    connect(_panelOutput, SIGNAL(sendAction(QString, QString)), // br
+            this, SIGNAL(sendAction(QString, QString)));
+    connect(this, SIGNAL(sendOutputCopy()), // br
+            this, SLOT(onOutputCopy()));
+    connect(this, SIGNAL(sendOutputPaste()), // br
+            this, SLOT(onOutputPaste()));
+    connect(this, SIGNAL(sendOutputClear()), // br
+            this, SLOT(onOutputClear()));
 }
 // -----------------------------------------------------------------
 void KtdAutoCodeView::onErrorDetected(const QString& errStr) {
@@ -234,6 +254,22 @@ void KtdAutoCodeView::onErrorDetected(const QString& errStr) {
 //----------------------------------------------------------------
 void KtdAutoCodeView::onFooterMessage(const QString& footerStr) {
     _footer->setMessage(footerStr);
+}
+//-------------------------------------------
+void KtdAutoCodeView::onOutputClear() {
+    _panelOutput->setTextBox("");
+}
+//-------------------------------------------
+void KtdAutoCodeView::onOutputCopy() {
+    QString     text      = _panelOutput->getTextBox();
+    QClipboard* clipboard = QApplication::clipboard();
+    clipboard->setText(text);
+}
+//-------------------------------------------
+void KtdAutoCodeView::onOutputPaste() {
+    QClipboard* clipboard = QApplication::clipboard();
+    QString     text      = clipboard->text();
+    _panelOutput->setTextBox(text);
 }
 //-------------------------------------------
 void KtdAutoCodeView::onPanelPropertyChanged() {
@@ -254,10 +290,14 @@ void KtdAutoCodeView::toggleActionExtendPanel(QString iid) {
     // sub panel is visible, then hide main panel
     // QString iid = "cn.kt.doc.AutoCode.Panel.Project";
     if (_primarySideBar->isPanelActionExtendIsVisible()) {
-        _primarySideBar->hide();
+        _panelConfigFiles->hide();
+        if (_primarySideBar->countVisibleFrames() == 0) {
+            _primarySideBar->hide();
+        }
         emit sendPrimarySideBarHide(true, iid);
     }
     else {
+        _panelConfigFiles->show();
         _primarySideBar->showPanelActionExtend(); // show sub panel
         _primarySideBar->show();                  // show main panel
         emit sendPrimarySideBarHide(false, iid);
@@ -270,10 +310,14 @@ void KtdAutoCodeView::toggleControlPanel(QString iid) {
 
     // sub panel is visible, then hide main panel
     if (_primarySideBar->isPanelControlIsVisible()) {
-        _primarySideBar->hide();
+        _panelFindReplace->hide();
+        if (_primarySideBar->countVisibleFrames() == 0) {
+            _primarySideBar->hide();
+        }
         emit sendPrimarySideBarHide(true, iid);
     }
     else {
+        _panelFindReplace->show();
         _primarySideBar->showPanelControl(); // show sub panel
         _primarySideBar->show();             // show main panel
         emit sendPrimarySideBarHide(false, iid);
@@ -320,10 +364,14 @@ void KtdAutoCodeView::togglePropertyPanel(QString iid) {
     if (_primarySideBar->isPanelPropertyNull()) return;
     // sub panel is visible, then hide main panel
     if (_primarySideBar->isPanelPropertyIsVisible()) {
-        _primarySideBar->hide();
+        _panelCodeProperty->hide();
+        if (_primarySideBar->countVisibleFrames() == 0) {
+            _primarySideBar->hide();
+        }
         emit sendPrimarySideBarHide(true, iid);
     }
     else {
+        _panelCodeProperty->show();
         _primarySideBar->showPanelProperty(); // show sub panel
         _primarySideBar->show();              // show main panel
         emit sendPrimarySideBarHide(false, iid);

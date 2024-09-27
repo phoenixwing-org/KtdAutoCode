@@ -17,6 +17,7 @@
 // Kt
 #include "KtdActionParam.h"
 #include "KtdAtcTablePanel.h"
+#include "KtdAutoCodeCheckBoxDelegate.h"
 #include "KtdAutoCodeComboBoxDelegate.h"
 #include "KtwActionToolbar.h"
 
@@ -100,12 +101,13 @@ KtCode KtdAtcTablePanel::build() {
             _tableView->setModel(parameter->spModelMain.get());
         }
 
+        // 设置ComboBoxDelegate
         KtdAutoCodeComboBoxDelegate* delegateTCKind =
             new KtdAutoCodeComboBoxDelegate({"",
                                              "tk_boolean",
                                              "tk_double",
                                              "tk_string",
-                                             "tk_specobject",
+                                             "tk_specObject",
                                              "tk_integer",
                                              "tk_null",
                                              "tk_void",
@@ -120,7 +122,7 @@ KtCode KtdAtcTablePanel::build() {
                                              "tk_except",
                                              "tk_enum",
                                              "tk_sequence",
-                                             "tk_objref",
+                                             "tk_objRef",
                                              "tk_TypeCode",
                                              "tk_Principal",
                                              "tk_struct",
@@ -135,14 +137,116 @@ KtCode KtdAtcTablePanel::build() {
                                             _tableView);
         _tableView->setItemDelegateForColumn(5, delegateTCKind);
 
+        KtdAutoCodeComboBoxDelegate* delegateCATAttrInOut =
+            new KtdAutoCodeComboBoxDelegate({"", "sp_IN", "sp_NEUTRAL", "sp_OUT"}, _tableView);
+        _tableView->setItemDelegateForColumn(7, delegateCATAttrInOut);
+
+        KtdAutoCodeComboBoxDelegate* delegateComponent = new KtdAutoCodeComboBoxDelegate(
+            {"",          "-CAA Component-", "SelectorList", "CheckButton",    "RadioButton",
+             "Spinner",   "Combo",           "PushButton",   "Editor",         "Label",
+             "MultiList", "-QT Component-",  "QListWidget",  "QDoubleSpinBox", "QSpinBox",
+             "QLineEdit", "QComboBox",       "QRadioButton", "QCheckBox",      "QTableWidget",
+             "QTableView"},
+            _tableView);
+        _tableView->setItemDelegateForColumn(10, delegateComponent);
+
+        // 设置CheckBoxDelegate
+        KtdAutoCodeCheckBoxDelegate* delegateIsList = new KtdAutoCodeCheckBoxDelegate(_tableView);
+        _tableView->setItemDelegateForColumn(8, delegateIsList);
+
+        KtdAutoCodeCheckBoxDelegate* delegateIsOnTree = new KtdAutoCodeCheckBoxDelegate(_tableView);
+        _tableView->setItemDelegateForColumn(9, delegateIsOnTree);
+
+        KtdAutoCodeCheckBoxDelegate* delegateIsParamDlg =
+            new KtdAutoCodeCheckBoxDelegate(_tableView);
+        _tableView->setItemDelegateForColumn(12, delegateIsParamDlg);
+
         _tableView->horizontalHeader()->setStretchLastSection(true);
         _tableView->setEditTriggers(QAbstractItemView::AllEditTriggers);
         _tableView->setSelectionBehavior(QAbstractItemView::SelectItems);
         _tableView->resizeColumnsToContents(); // 设置所有列宽度自适应内容
+
+        SetAcceptOnNotifyOfSelectionChanged(true); // 插入前，没有使用false，但是解决了下述问题
+        // 使用下述Lambda函数，会造成model更新后自动选中首行，导致无法正常连续插入多行
+        //  connect(_tableView->selectionModel(), &QItemSelectionModel::selectionChanged, [ this
+        //  ]() {
+        //      QModelIndexList selectedIndexes =
+        //      _tableView->selectionModel()->selectedIndexes(); if (!selectedIndexes.isEmpty())
+        //      {
+        //          _selectedRow           = selectedIndexes.first().row();
+        //          parameter->selectedRow = _selectedRow;
+        //      }
+        //  });
+
         vLayout->addWidget(_tableView);
     }
 
+    connect(this, SIGNAL(sendDirection(int)), this, SLOT(onDirection(int)), Qt::QueuedConnection);
+    connect(this, SIGNAL(sendInsertItem()), this, SLOT(onInsertItem()), Qt::QueuedConnection);
+
     return 0;
+}
+//--------------------------------------------------------------------
+KtCode KtdAtcTablePanel::onDirection(int direction) {
+    if (!parameter) return KT_E_POINTER;
+    KT_DEBUG_FUNCTION_NAME_QT();
+    if (_selectedRow > (parameter->spModelMain->rowCount() - 1) || _selectedRow < 0) return 0;
+    if (0 == direction && 0 == _selectedRow) return 0;
+    if (1 == direction && _selectedRow == (parameter->spModelMain->rowCount() - 1)) return 0;
+    if (0 == direction) {
+        if (core) {
+            core->exchangeData(_selectedRow, _selectedRow - 1);
+            _selectedRow--;
+        }
+    }
+    else if (1 == direction) {
+        if (core) {
+            core->exchangeData(_selectedRow, _selectedRow + 1);
+            _selectedRow++;
+        }
+    }
+
+    return 0;
+}
+//--------------------------------------------------------------------
+KtCode KtdAtcTablePanel::onInsertItem() {
+    if (!parameter) return KT_E_POINTER;
+    KT_DEBUG_FUNCTION_NAME_QT();
+    if (parameter->spModelMain->rowCount() == 0) {
+        parameter->selectedRow = 0;
+    }
+    if ((parameter->selectedRow >= parameter->spModelMain->rowCount() &&
+         parameter->selectedRow != 0) ||
+        parameter->selectedRow < 0)
+        return 0;
+    if (core) {
+        core->insert(parameter->selectedRow);
+        parameter->selectedRow++;
+    }
+    return 0;
+}
+//--------------------------------------------------------------------
+KtCode KtdAtcTablePanel::onSelectionChanged() {
+    QModelIndexList selectedIndexes = _tableView->selectionModel()->selectedIndexes();
+    if (!selectedIndexes.isEmpty()) {
+        _selectedRow           = selectedIndexes.first().row();
+        parameter->selectedRow = _selectedRow;
+    }
+    return 0;
+}
+//--------------------------------------------------------------------
+void KtdAtcTablePanel::SetAcceptOnNotifyOfSelectionChanged(bool isConnect) {
+    KT_DEBUG_FUNCTION_NAME_QT();
+
+    if (isConnect) {
+        connect(_tableView->selectionModel(), &QItemSelectionModel::selectionChanged, this,
+                &KtdAtcTablePanel::onSelectionChanged, Qt::QueuedConnection);
+    }
+    else {
+        // disconnect(_tableView->selectionModel(), 0, 0, 0); // disconnect all
+        disconnect(_tableView->selectionModel(), &QItemSelectionModel::selectionChanged, this,
+                   &KtdAtcTablePanel::onSelectionChanged);
+    }
 }
 //--------------------------------------------------------------------
 void KtdAtcTablePanel::setParameter(const KtdAutoCodeCore_spr& core0) {

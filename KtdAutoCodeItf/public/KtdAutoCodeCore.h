@@ -76,6 +76,40 @@ public:
     KtCode checkoutFileList();
 
     /**
+     * @brief copy item
+     * @param row copy line
+     * @return error code
+     */
+    KtCode copyItem(int row);
+
+    /**
+     * @brief delete item
+     * @param row delete line
+     * @return error code
+     */
+    KtCode deleteItem(int row);
+
+    /**
+     * @brief Exchange the data of rows and then reset the model
+     * @return void
+     */
+    KtCode exchangeData(int row1 = 0, int row2 = 0);
+
+    /**
+     * @brief insert item
+     * @param row insert a line after this line
+     * @return error code
+     */
+    KtCode insert(int row = 0);
+
+    /**
+     * @brief paste item
+     * @param row paste line
+     * @return error code
+     */
+    KtCode pasteItem(int row);
+
+    /**
      * @brief pretreat
      * @return error code
      */
@@ -88,6 +122,12 @@ public:
      * @return void
      */
     void start(const std::unique_ptr<KtdAutoCodeItem>&, KtinError*);
+
+    /**
+     * @brief sort the ID
+     * @return error code
+     */
+    KtCode sort();
 
 public:
     KtdAutoCodeParam_spr parameter; // parameter pointer

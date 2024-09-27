@@ -24,12 +24,14 @@ KtwOutputPanel::KtwOutputPanel(QWidget* parent)
     : KtwBasePanel(parent)
     , _layout(nullptr)
     , _labelTitle(nullptr)
-    , _title1() {
+    , _title1()
+    , _textBox(nullptr) {
 }
 //--------------------------------------------------------
 KtwOutputPanel::~KtwOutputPanel() {
     _layout     = nullptr;
     _labelTitle = nullptr;
+    _textBox    = nullptr;
 }
 //--------------------------------------------------------
 KtCode KtwOutputPanel::build() {
@@ -73,12 +75,12 @@ KtCode KtwOutputPanel::build() {
     // 创建一个 QVBoxLayout 作为窗口的布局
     QVBoxLayout* layout = new QVBoxLayout(center);
     // 创建一个 QTextEdit 控件
-    QTextEdit* text_edit = new QTextEdit(center);
+    _textBox = new QTextEdit(center);
     // 将 QTextEdit 控件添加到布局中
-    layout->addWidget(text_edit);
+    layout->addWidget(_textBox);
 
-    text_edit->setStyleSheet("background-color:#FFFFFF;border:none");
-    text_edit->setPlainText("==>\n\
+    _textBox->setStyleSheet("background-color:#FFFFFF;border:none");
+    _textBox->setPlainText("==>\n\
 Delete E:\\workspace\\KTCTestSample\\KTCTestSampleFrm\\IdentityCard\\Objects OK\n\
 Delete E:\\workspace\\KTCTestSample\\KTCTestSampleFrm\\KTCTestSampleCatalog.m\\Objects OK\n\
 Delete E:\\workspace\\KTCTestSample\\KTCTestSampleFrm\\KTCTestSampleUI.m\\Objects OK\n\
@@ -93,4 +95,14 @@ Delete E:\\workspace\\KTCTestSample\\KTCTestSampleTlb\\KTCTestSampleAdn.m\\Objec
     // text_edit->setWordWrap(true);
 
     return 0;
+}
+//--------------------------------------------------------
+QString KtwOutputPanel::getTextBox() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    return _textBox->toPlainText();
+}
+//--------------------------------------------------------
+void KtwOutputPanel::setTextBox(QString text) {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    _textBox->setPlainText(text);
 }

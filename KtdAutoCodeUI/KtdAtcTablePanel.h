@@ -43,11 +43,41 @@ public:
     explicit KtdAtcTablePanel(QWidget* parent);
     virtual ~KtdAtcTablePanel(); // @nodoc
 
+signals:
+    /**
+     * @brief send Direction
+     *
+     * @param direction 0:up -1:down
+     * @return void
+     */
+    void sendDirection(int direction);
+
+    /**
+     * @brief send insert item
+     *
+     * @return void
+     */
+    void sendInsertItem();
+
 public:
     /**
      * @brief initial
      */
     virtual KtCode build() override;
+
+    /**
+     * @brief slot onSelectionChanged
+     *
+     *
+     * @return KtCode
+     */
+    KtCode onSelectionChanged();
+
+    /**
+     * @brief Set Accept On Notify Of Selection Change
+     * @param[in] isConnect is Connect or not
+     */
+    void SetAcceptOnNotifyOfSelectionChanged(bool isConnect = true);
 
     /**
      * @brief set Parameter
@@ -71,6 +101,23 @@ public:
     /** @brief Update dialog Sensitivity */
     virtual void UpdateSensitivity() override;
 
+public slots:
+    /**
+     * @brief slot onDirection
+     *
+     * @param direction 0:up -1:down
+     * @return KtCode
+     */
+    KtCode onDirection(int direction);
+
+    /**
+     * @brief slot onInsertItem
+     *
+     *
+     * @return KtCode
+     */
+    KtCode onInsertItem();
+
 public:
     KtdAutoCodeCore_spr core; // core
 
@@ -78,6 +125,7 @@ protected:
     QVBoxLayout*         _layout{nullptr};      // layout for window
     QLabel*              _labelTitle{nullptr};  // title for panel
     QFrame*              _centerFrame{nullptr}; // center widget
+    int                  _selectedRow{-1};      // selected row
     QTableView*          _tableView{nullptr};   // table
     KtdAutoCodeParam_spr parameter;             // parameter
 };

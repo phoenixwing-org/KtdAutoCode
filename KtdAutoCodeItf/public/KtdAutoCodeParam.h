@@ -164,6 +164,22 @@ public:
     KtdAutoCodeTableModel_spr spModelMain;
 
     /**
+     * @brief Selected Row
+     * @author LinLZ
+     * @date 2024-9-16
+     * @id 13
+     */
+    int selectedRow;
+
+    /**
+     * @brief Temp Item
+     * @author LinLZ
+     * @date 2024-9-17
+     * @id 14
+     */
+    KtdAutoCodeItem_spr tempItem;
+
+    /**
      * @brief Recent Folders
      * @author Kuntai
      * @date 2023-12-02

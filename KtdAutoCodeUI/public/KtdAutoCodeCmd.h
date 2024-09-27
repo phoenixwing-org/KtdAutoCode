@@ -38,6 +38,42 @@ signals:
     void errorDetected(const QString& errString);
 
     /**
+     * @brief send Direction
+     *
+     * @param direction 0:up -1:down
+     * @return void
+     */
+    void sendDirection(int direction);
+
+    /**
+     * @brief send insert item
+     *
+     * @return void
+     */
+    void sendInsertItem();
+
+    /**
+     * @brief send output clear
+     *
+     * @return void
+     */
+    void sendOutputClear();
+
+    /**
+     * @brief send output copy
+     *
+     * @return void
+     */
+    void sendOutputCopy();
+
+    /**
+     * @brief send output paste
+     *
+     * @return void
+     */
+    void sendOutputPaste();
+
+    /**
      * @brief Emit when footer is need to update
      * @param footerStr footer information
      * @return void
@@ -71,6 +107,34 @@ public slots:
     virtual int onAction(const QString& iid, const QString& value = "") override;
 
     /**
+     * @brief paste item
+     *
+     * @return int error code
+     */
+    int onClone();
+
+    /**
+     * @brief copy item
+     *
+     * @return int error code
+     */
+    int onCopy();
+
+    /**
+     * @brief delete item
+     *
+     * @return int error code
+     */
+    int onDelete();
+
+    /**
+     * @brief insert item
+     *
+     * @return int error code
+     */
+    int onInsert();
+
+    /**
      * @brief load config file
      *
      * @return int 0:load success -1:load failed
@@ -84,6 +148,14 @@ public slots:
      * @return int 0:load success -1:load failed
      */
     int onLoadModelFile(const QString& filePath);
+
+    /**
+     * @brief move Table Items
+     *
+     * @param direction 0:up -1:down
+     * @return int 0:success -1:failed
+     */
+    int onMoveTableItems(int direction);
 
     /**
      * @brief on Open Folder
@@ -107,6 +179,27 @@ public slots:
     int onOpen();
 
     /**
+     * @brief open config file
+     *
+     * @return int error code
+     */
+    int onOutputClear();
+
+    /**
+     * @brief open config file
+     *
+     * @return int error code
+     */
+    int onOutputCopy();
+
+    /**
+     * @brief open config file
+     *
+     * @return int error code
+     */
+    int onOutputPaste();
+
+    /**
      * @brief save class config
      *
      * @return int error code
@@ -119,6 +212,13 @@ public slots:
      * @return show or hide activity bar
      */
     void onShowPrimarySideBar();
+
+    /**
+     * @brief sort the ID
+     *
+     * @return int error code
+     */
+    int onSort();
 
     /**
      * @brief update the model contents after receiving the 'done' signal from the load delegate

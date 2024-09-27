@@ -40,6 +40,12 @@ public:
                           const QModelIndex& index) const override;
 
     /**
+     * @brief override paint
+     */
+    // void paint(QPainter* painter, const QStyleOptionViewItem& option,
+    //            const QModelIndex& index) const override;
+
+    /**
      * @brief override setEditorData
      */
     void setEditorData(QWidget* editor, const QModelIndex& index) const override;

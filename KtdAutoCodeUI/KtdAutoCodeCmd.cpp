@@ -93,6 +93,16 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
     connect(KtinLoadDelegate::getInstance().get(), SIGNAL(done()), this, SLOT(onUpdateModel()),
             Qt::QueuedConnection);
 
+    connect(this, SIGNAL(sendDirection(int)), dialog, SIGNAL(sendDirection(int)));
+
+    connect(this, SIGNAL(sendInsertItem()), dialog, SIGNAL(sendInsertItem()));
+
+    connect(this, SIGNAL(sendOutputCopy()), dialog, SIGNAL(sendOutputCopy()));
+
+    connect(this, SIGNAL(sendOutputPaste()), dialog, SIGNAL(sendOutputPaste()));
+
+    connect(this, SIGNAL(sendOutputClear()), dialog, SIGNAL(sendOutputClear()));
+
     // TODO 临时调试加载
     parameter->setDebugData(); // 设置临时数据
 
@@ -149,10 +159,75 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Project.List")) {
         onOpenCurrentFolder(); // read current List
     }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Clone")) {
+        onClone(); // paste item
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Copy")) {
+        onCopy(); // copy item
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Delete")) {
+        onDelete(); // delete item
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Insert")) {
+        onInsert(); // insert item
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Move.Down")) {
+        onMoveTableItems(1); // move table items
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Move.Up")) {
+        onMoveTableItems(0); // move table items
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Sort")) {
+        onSort(); // sort the ID
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Output.Copy")) {
+        onOutputCopy(); // copy output
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Output.Paste")) {
+        onOutputPaste(); // Paste output
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Output.Clear")) {
+        onOutputClear(); // Paste output
+    }
     else {
         KT_DEBUG_FUNCTION_NAME_QT() << "Error: No Action for " << iid;
         return KT_E_INVALIDARG;
     }
+    return 0;
+}
+//---------------------------------------------------------------
+int KtdAutoCodeCmd::onClone() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    if (!parameter) return KT_E_POINTER;
+    if (!core) return KT_E_POINTER;
+    if (parameter->selectedRow < 0 || parameter->selectedRow >= parameter->spModelMain->rowCount())
+        return 0;
+    core->pasteItem(parameter->selectedRow);
+    return 0;
+}
+//---------------------------------------------------------------
+int KtdAutoCodeCmd::onCopy() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    if (!parameter) return KT_E_POINTER;
+    if (!core) return KT_E_POINTER;
+    if (parameter->selectedRow < 0 || parameter->selectedRow >= parameter->spModelMain->rowCount())
+        return 0;
+    core->copyItem(parameter->selectedRow);
+    return 0;
+}
+//---------------------------------------------------------------
+int KtdAutoCodeCmd::onDelete() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    if (!parameter) return KT_E_POINTER;
+    if (!core) return KT_E_POINTER;
+    core->deleteItem(parameter->selectedRow);
+    return 0;
+}
+//---------------------------------------------------------------
+int KtdAutoCodeCmd::onInsert() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    if (!core) return KT_E_POINTER;
+    emit sendInsertItem();
     return 0;
 }
 //------------------------------------------------
@@ -169,6 +244,15 @@ int KtdAutoCodeCmd::onLoadModelFile(const QString& filePath) {
         qDebug() << "load json file error:" << error.errorString();
         return KT_E_FILE_OPEN;
     }
+    return 0;
+}
+//--------------------------------------------------
+int KtdAutoCodeCmd::onMoveTableItems(int direction) {
+    // direction 0:up -1:down
+    if (!parameter) return KT_E_POINTER;
+    KT_DEBUG_FUNCTION_NAME_QT();
+    emit sendDirection(direction);
+
     return 0;
 }
 //--------------------------------------------------
@@ -251,6 +335,24 @@ int KtdAutoCodeCmd::onOpen() {
     return onOpenCurrentFolder();
 }
 //---------------------------------------------------------------
+int KtdAutoCodeCmd::onOutputClear() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    emit sendOutputClear();
+    return 0;
+}
+//---------------------------------------------------------------
+int KtdAutoCodeCmd::onOutputCopy() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    emit sendOutputCopy();
+    return 0;
+}
+//---------------------------------------------------------------
+int KtdAutoCodeCmd::onOutputPaste() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    emit sendOutputPaste();
+    return 0;
+}
+//---------------------------------------------------------------
 int KtdAutoCodeCmd::onSave() {
     KT_DEBUG_FUNCTION_NAME_QT();
     if (!core) return KT_E_POINTER;
@@ -263,6 +365,13 @@ int KtdAutoCodeCmd::onSave() {
 //--------------------------------------------------
 void KtdAutoCodeCmd::onShowPrimarySideBar() {
     dialog->togglePrimarySideBar();
+}
+//---------------------------------------------------------------
+int KtdAutoCodeCmd::onSort() {
+    KT_DEBUG_FUNCTION_NAME_QT();
+    if (!core) return KT_E_POINTER;
+
+    return core->sort();
 }
 //------------------------------------------------
 void KtdAutoCodeCmd::onUpdateModel() {

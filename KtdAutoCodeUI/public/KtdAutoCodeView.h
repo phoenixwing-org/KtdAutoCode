@@ -63,6 +63,42 @@ signals:
     void loadModelFile(QString path);
 
     /**
+     * @brief send Direction
+     *
+     * @param direction 0:up -1:down
+     * @return void
+     */
+    void sendDirection(int direction);
+
+    /**
+     * @brief send insert item
+     *
+     * @return void
+     */
+    void sendInsertItem();
+
+    /**
+     * @brief send output clear
+     *
+     * @return void
+     */
+    void sendOutputClear();
+
+    /**
+     * @brief send output copy
+     *
+     * @return void
+     */
+    void sendOutputCopy();
+
+    /**
+     * @brief send output paste
+     *
+     * @return void
+     */
+    void sendOutputPaste();
+
+    /**
      * @brief signal for primarySideBar hide
      *
      */
@@ -170,6 +206,21 @@ public slots:
     void onFooterMessage(const QString& footerStr);
 
     /**
+     * @brief on output clear
+     */
+    void onOutputClear();
+
+    /**
+     * @brief on output copy
+     */
+    void onOutputCopy();
+
+    /**
+     * @brief on output copy
+     */
+    void onOutputPaste();
+
+    /**
      * @brief on Panel Panel Property Changed
      */
     void onPanelPropertyChanged();
@@ -233,8 +284,8 @@ private:
     KtdAtcPrimarySideBar*    _primarySideBar{nullptr};    // main expand frame
     KtwOutputPanel*          _panelOutput{nullptr};       // Panel law check
     KtdAtcTablePanel*        _panelTable{nullptr};        // Panel table
-    KtdAtcCodePropertyPanel*     _panelCodeProperty{nullptr};     // Panel Property
-    KtdAtcFindReplacePanel*      _panelFindReplace{nullptr};      // Panel Control
-    KtdAtcConfigFilesPanel* _panelConfigFiles{nullptr}; // Panel tool check
+    KtdAtcCodePropertyPanel* _panelCodeProperty{nullptr}; // Panel Property
+    KtdAtcFindReplacePanel*  _panelFindReplace{nullptr};  // Panel Control
+    KtdAtcConfigFilesPanel*  _panelConfigFiles{nullptr};  // Panel tool check
 };
 #endif

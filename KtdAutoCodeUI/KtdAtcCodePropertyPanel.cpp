@@ -153,7 +153,7 @@ int KtdAtcCodePropertyPanel::UpdateDialog() {
     // 8, SearchStr, 
     // ui->lineEditSearchStr->setText( parameter->SearchStr);
 
-    // // 9, ReplaceStr, 
+    // 9, ReplaceStr, 
     // ui->lineEditReplaceStr->setText( parameter->ReplaceStr);
 
     // 10, IsSingleSuffix, ,NO ACTION, QCheckBox,0
@@ -165,6 +165,8 @@ int KtdAtcCodePropertyPanel::UpdateDialog() {
     // ui->checkBoxControlReplace3->setChecked( parameter->ControlReplace & (1<<3));
 
     // 12, spModelMain, ,NO ACTION, ,0
+
+    // 13, selectedRow, ,NO ACTION, ,0
 
     // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
@@ -214,7 +216,7 @@ int KtdAtcCodePropertyPanel::UpdateInfos() {
     // 8, SearchStr, 
     // parameter->SearchStr = ui->lineEditSearchStr->text();
 
-    // // 9, ReplaceStr, 
+    // 9, ReplaceStr, 
     // parameter->ReplaceStr = ui->lineEditReplaceStr->text();
 
     // 10, IsSingleSuffix, ,NO ACTION, QCheckBox,0
@@ -228,6 +230,8 @@ int KtdAtcCodePropertyPanel::UpdateInfos() {
 
 
     // 12, spModelMain, ,NO ACTION, ,0
+
+    // 13, selectedRow, ,NO ACTION, ,0
 
     // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
