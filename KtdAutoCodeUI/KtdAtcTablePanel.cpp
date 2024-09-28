@@ -166,6 +166,7 @@ KtCode KtdAtcTablePanel::build() {
         _tableView->setEditTriggers(QAbstractItemView::AllEditTriggers);
         _tableView->setSelectionBehavior(QAbstractItemView::SelectItems);
         _tableView->resizeColumnsToContents(); // 设置所有列宽度自适应内容
+        _tableView->verticalHeader()->setFixedWidth(20);
 
         SetAcceptOnNotifyOfSelectionChanged(true); // 插入前，没有使用false，但是解决了下述问题
         // 使用下述Lambda函数，会造成model更新后自动选中首行，导致无法正常连续插入多行

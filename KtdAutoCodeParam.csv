@@ -22,6 +22,8 @@ Param,20,string output folder,stringOutputFolder,QString,,,,,,,0,,,LinLZ,2024-9-
 Param,21,string output file,stringOutputFile,QString,,,,,,,0,,,LinLZ,2024-9-21,
 Param,22,string output text,stringOutputText,QString,,,,,,,0,,,LinLZ,2024-9-21,
 Param,23,flag table changed,flagTableChanged,int,,0,,,,,0,,,LinLZ,2024-9-24,
+Param,24,Control Output,ControlOutput,int,,0,,,,QCheckBox,2,,,LinLZ,2024-9-28,
+Param,25,Output List,outputList,QStringList,,,,,,,0,,,LinLZ,2024-9-28,
 Param,100,Recent Folders,RecentFolders,QStringList,,,,,,QComboBox,0,,,Kuntai,2023-12-02,
 Param,101,Config file List,fileList,QStringList,,,,,,,0,,,Kuntai,2023-12-02,
 $NamePrefix,Ktd,the prefix,,,,,,,,,,,,,,

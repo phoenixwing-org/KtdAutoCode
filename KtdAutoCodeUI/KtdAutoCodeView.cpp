@@ -237,10 +237,12 @@ void KtdAutoCodeView::initTableLayout(QWidget* parent, QBoxLayout* parentLayout)
 }
 //-------------------------------------------------------
 void KtdAutoCodeView::initOutputLayout(QWidget* parent, QBoxLayout* parentLayout) {
-    if (_panelOutput) return;                                   // only create once
-    _panelOutput = new KtwOutputPanel(this);                    // new one
-    _panelOutput->build();                                      // build
-    parentLayout->addWidget(_panelOutput);                      // add to parent layout
+    if (_panelOutput) return;                // only create once
+    _panelOutput = new KtwOutputPanel(this); // new one
+    _panelOutput->build();                   // build
+    parentLayout->addWidget(_panelOutput);   // add to parent layout
+    _panelOutput->setParameter(parameter);
+
     connect(_panelOutput, SIGNAL(sendAction(QString, QString)), // br
             this, SIGNAL(sendAction(QString, QString)));
     connect(this, SIGNAL(sendOutputCopy()), this, SLOT(onOutputCopy()));
@@ -258,10 +260,16 @@ void KtdAutoCodeView::onFooterMessage(const QString& footerStr) {
 }
 //-------------------------------------------
 void KtdAutoCodeView::onOutputClear() {
+    if (parameter) {
+        parameter->outputList.clear(); // 清空
+    }
     _panelOutput->setTextBox("");
 }
 //-------------------------------------------
 void KtdAutoCodeView::onOutputStr(const QString& outputStr) {
+    if ((parameter->ControlOutput & (1 << 0)) == (1 << 0)) {
+        parameter->outputList.clear(); // 清空
+    }
     _panelOutput->setTextBox(outputStr);
 }
 //-------------------------------------------

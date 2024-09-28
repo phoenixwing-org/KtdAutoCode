@@ -208,6 +208,12 @@ int KtdAtcConfigFilesPanel::UpdateDialog() {
 
     // // 23, flagTableChanged, ,NO ACTION, ,0
 
+    // // 24, ControlOutput,
+    // ui->checkBoxControlOutput0->setChecked( parameter->ControlOutput & (1<<0));
+    // ui->checkBoxControlOutput1->setChecked( parameter->ControlOutput & (1<<1));
+
+    // // 25, outputList, ,NO ACTION, ,0
+
     // // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
     // // 101, fileList, ,NO ACTION, ,0
@@ -322,6 +328,13 @@ int KtdAtcConfigFilesPanel::UpdateInfos() {
     // 22, stringOutputText, ,NO ACTION, ,0
 
     // 23, flagTableChanged, ,NO ACTION, ,0
+
+    // 24, ControlOutput, 
+    // parameter->ControlOutput=0;
+    // if (ui->checkBoxControlOutput0->isChecked()) { parameter->ControlOutput = parameter->ControlOutput | (1<<0); }
+    // if (ui->checkBoxControlOutput1->isChecked()) { parameter->ControlOutput = parameter->ControlOutput | (1<<1); }
+
+    // 25, outputList, ,NO ACTION, ,0
 
     // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
