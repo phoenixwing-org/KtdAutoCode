@@ -137,5 +137,6 @@
         "QTDIR"
     ],
     "svg.preview.background": "editor",
-    "C_Cpp.errorSquiggles": "disabled"
+    "C_Cpp.errorSquiggles": "disabled",
+    "Codegeex.RepoIndex": true
 }

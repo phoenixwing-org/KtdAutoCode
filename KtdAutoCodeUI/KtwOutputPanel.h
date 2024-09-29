@@ -9,9 +9,15 @@
 #ifndef KtwOutputPanel_H
 #define KtwOutputPanel_H
 
+// Qt
+#include <QCheckBox>
+
 // Ktw
 #include "KtCode.h"
 #include "KtwBasePanel.h"
+
+// Ktd
+#include "KtdAutoCodeParam.h"
 
 class QVBoxLayout;
 class QLabel;
@@ -45,15 +51,32 @@ public:
     QString getTextBox();
 
     /**
+     * @brief set set shared smart pointer
+     * @param[in] smart shared smart pointer
+     * @note
+     */
+    void setParameter(KtdAutoCodeParam_spr& smart);
+
+    /**
      * @brief set text box
      */
-    void setTextBox(QString text);
+    void setTextBox(QString text = "");
+
+    /** @brief Update Params From Dialog */
+    virtual int UpdateInfos() override;
+
+public slots:
+    /** @brief Update parameter and send out value changed signal */
+    void onValueChanged();
 
 protected:
-    QLabel*      _labelTitle; // title for panel
-    QVBoxLayout* _layout;     // layout for window
-    QString      _title1;     // panel title string
-    QTextEdit*   _textBox;    // text for output
+    KtdAutoCodeParam_spr parameter;           // Param
+    QLabel*              _labelTitle;         // title for panel
+    QVBoxLayout*         _layout;             // layout for window
+    QString              _title1;             // panel title string
+    QTextEdit*           _textBox;            // text for output
+    QCheckBox*           _checkBoxAutoClear;  // auto clear
+    QCheckBox*           _checkBoxPrintCodes; // print codes
 };
 
 #endif

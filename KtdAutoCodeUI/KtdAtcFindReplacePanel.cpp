@@ -108,29 +108,29 @@ int KtdAtcFindReplacePanel::UpdateDialog() {
 
     // // 2, CurrentFile, ,NO ACTION, ,0
 
-    // // 3, NamePrefix, 
+    // // 3, NamePrefix,
     // ui->lineEditNamePrefix->setText( parameter->NamePrefix);
 
-    // // 4, NameMiddle, 
+    // // 4, NameMiddle,
     // ui->lineEditNameMiddle->setText( parameter->NameMiddle);
 
-    // // 5, NameSpace, 
+    // // 5, NameSpace,
     // ui->lineEditNameSpace->setText( parameter->NameSpace);
 
-    // // 6, AppendFunction, 
+    // // 6, AppendFunction,
     // ui->comboBoxAppendFunction->setEditText(parameter->AppendFunction);
 
     // // 7, suffixList, ,NO ACTION, ,0
 
-    // // 8, SearchStr, 
+    // // 8, SearchStr,
     // ui->lineEditSearchStr->setText( parameter->SearchStr);
 
-    // // 9, ReplaceStr, 
+    // // 9, ReplaceStr,
     // ui->lineEditReplaceStr->setText( parameter->ReplaceStr);
 
     // // 10, IsSingleSuffix, ,NO ACTION, QCheckBox,0
 
-    // // 11, ControlReplace, 
+    // // 11, ControlReplace,
     // ui->checkBoxControlReplace0->setChecked( parameter->ControlReplace & (1<<0));
     // ui->checkBoxControlReplace1->setChecked( parameter->ControlReplace & (1<<1));
     // ui->checkBoxControlReplace2->setChecked( parameter->ControlReplace & (1<<2));
@@ -159,6 +159,12 @@ int KtdAtcFindReplacePanel::UpdateDialog() {
     // // 22, stringOutputText, ,NO ACTION, ,0
 
     // // 23, flagTableChanged, ,NO ACTION, ,0
+
+    // // 24, ControlOutput,
+    // ui->checkBoxControlOutput0->setChecked( parameter->ControlOutput & (1<<0));
+    // ui->checkBoxControlOutput1->setChecked( parameter->ControlOutput & (1<<1));
+
+    // // 25, outputList, ,NO ACTION, ,0
 
     // // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
@@ -254,6 +260,13 @@ int KtdAtcFindReplacePanel::UpdateInfos() {
     // 22, stringOutputText, ,NO ACTION, ,0
 
     // 23, flagTableChanged, ,NO ACTION, ,0
+
+    // 24, ControlOutput, 
+    // parameter->ControlOutput=0;
+    // if (ui->checkBoxControlOutput0->isChecked()) { parameter->ControlOutput = parameter->ControlOutput | (1<<0); }
+    // if (ui->checkBoxControlOutput1->isChecked()) { parameter->ControlOutput = parameter->ControlOutput | (1<<1); }
+
+    // 25, outputList, ,NO ACTION, ,0
 
     // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
