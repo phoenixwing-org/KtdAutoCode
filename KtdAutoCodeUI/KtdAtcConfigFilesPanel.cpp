@@ -125,7 +125,7 @@ void KtdAtcConfigFilesPanel::showMessage(const QString& msg) {
 }
 //-----------------------------------------------
 void KtdAtcConfigFilesPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
 
     if (isConnect) {
         connect(ui->comboBoxRecentFolders, SIGNAL(currentIndexChanged(int)), this,
@@ -142,7 +142,7 @@ void KtdAtcConfigFilesPanel::setParameter(KtdAutoCodeParam_spr& smart) {
 //----------------------------------------
 int KtdAtcConfigFilesPanel::UpdateDialog() {
     if (nullptr == parameter) return 0;
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
 
     // //===========================================
     // // Kt Auto Code: Param Update QT Dialog

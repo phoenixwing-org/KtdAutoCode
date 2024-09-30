@@ -23,6 +23,7 @@ find_package(Qt5 COMPONENTS Widgets REQUIRED)
 include_directories (./public 
   ${KT_ROOT_CORE}/include
   ${KT_ROOT_VIEWER}/include
+  ${KT_3rdParty}/spdlog/include
 )
 
 # add all files from current folder

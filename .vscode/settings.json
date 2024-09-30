@@ -134,7 +134,8 @@
         "propertys",
         "qlineargradient",
         "qobject",
-        "QTDIR"
+        "QTDIR",
+        "spdlog"
     ],
     "svg.preview.background": "editor",
     "C_Cpp.errorSquiggles": "disabled",

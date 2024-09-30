@@ -93,85 +93,88 @@ void KtdAtcFindReplacePanel::setParameter(KtdAutoCodeParam_spr& smart) {
 //----------------------------------------
 int KtdAtcFindReplacePanel::UpdateDialog() {
     if (nullptr == parameter) return 0;
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     SetAcceptOnNotifyOfValueChange(false); // disconnect
 
-    // //===========================================
-    // // Kt Auto Code: Param Update QT Dialog
-    // //===========================================
+#if 0
 
-    // // START KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE DIALOG
+    //===========================================
+    // Kt Auto Code: Param Update QT Dialog
+    //===========================================
 
-    // // clang-format off
+    // START KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE DIALOG
 
-    // // 1, CurrentFolder, ,NO ACTION, QLineEdit,0
+    // clang-format off
 
-    // // 2, CurrentFile, ,NO ACTION, ,0
+    // 1, CurrentFolder, ,NO ACTION, QLineEdit,0
 
-    // // 3, NamePrefix,
-    // ui->lineEditNamePrefix->setText( parameter->NamePrefix);
+    // 2, CurrentFile, ,NO ACTION, ,0
 
-    // // 4, NameMiddle,
-    // ui->lineEditNameMiddle->setText( parameter->NameMiddle);
+    // 3, NamePrefix,
+    ui->lineEditNamePrefix->setText( parameter->NamePrefix);
 
-    // // 5, NameSpace,
-    // ui->lineEditNameSpace->setText( parameter->NameSpace);
+    // 4, NameMiddle,
+    ui->lineEditNameMiddle->setText( parameter->NameMiddle);
 
-    // // 6, AppendFunction,
-    // ui->comboBoxAppendFunction->setEditText(parameter->AppendFunction);
+    // 5, NameSpace,
+    ui->lineEditNameSpace->setText( parameter->NameSpace);
 
-    // // 7, suffixList, ,NO ACTION, ,0
+    // 6, AppendFunction,
+    ui->comboBoxAppendFunction->setEditText(parameter->AppendFunction);
 
-    // // 8, SearchStr,
-    // ui->lineEditSearchStr->setText( parameter->SearchStr);
+    // 7, suffixList, ,NO ACTION, ,0
 
-    // // 9, ReplaceStr,
-    // ui->lineEditReplaceStr->setText( parameter->ReplaceStr);
+    // 8, SearchStr,
+    ui->lineEditSearchStr->setText( parameter->SearchStr);
 
-    // // 10, IsSingleSuffix, ,NO ACTION, QCheckBox,0
+    // 9, ReplaceStr,
+    ui->lineEditReplaceStr->setText( parameter->ReplaceStr);
 
-    // // 11, ControlReplace,
-    // ui->checkBoxControlReplace0->setChecked( parameter->ControlReplace & (1<<0));
-    // ui->checkBoxControlReplace1->setChecked( parameter->ControlReplace & (1<<1));
-    // ui->checkBoxControlReplace2->setChecked( parameter->ControlReplace & (1<<2));
-    // ui->checkBoxControlReplace3->setChecked( parameter->ControlReplace & (1<<3));
+    // 10, IsSingleSuffix, ,NO ACTION, QCheckBox,0
 
-    // // 12, spModelMain, ,NO ACTION, ,0
+    // 11, ControlReplace,
+    ui->checkBoxControlReplace0->setChecked( parameter->ControlReplace & (1<<0));
+    ui->checkBoxControlReplace1->setChecked( parameter->ControlReplace & (1<<1));
+    ui->checkBoxControlReplace2->setChecked( parameter->ControlReplace & (1<<2));
+    ui->checkBoxControlReplace3->setChecked( parameter->ControlReplace & (1<<3));
 
-    // // 13, selectedRow, ,NO ACTION, ,0
+    // 12, spModelMain, ,NO ACTION, ,0
 
-    // // 14, tempItem, ,NO ACTION, ,0
+    // 13, selectedRow, ,NO ACTION, ,0
 
-    // // 15, folderCount, ,NO ACTION, ,0
+    // 14, tempItem, ,NO ACTION, ,0
 
-    // // 16, fileCount, ,NO ACTION, ,0
+    // 15, folderCount, ,NO ACTION, ,0
 
-    // // 17, textCount, ,NO ACTION, ,0
+    // 16, fileCount, ,NO ACTION, ,0
 
-    // // 18, textCounts, ,NO ACTION, ,0
+    // 17, textCount, ,NO ACTION, ,0
 
-    // // 19, stringOutput, ,NO ACTION, ,0
+    // 18, textCounts, ,NO ACTION, ,0
 
-    // // 20, stringOutputFolder, ,NO ACTION, ,0
+    // 19, stringOutput, ,NO ACTION, ,0
 
-    // // 21, stringOutputFile, ,NO ACTION, ,0
+    // 20, stringOutputFolder, ,NO ACTION, ,0
 
-    // // 22, stringOutputText, ,NO ACTION, ,0
+    // 21, stringOutputFile, ,NO ACTION, ,0
 
-    // // 23, flagTableChanged, ,NO ACTION, ,0
+    // 22, stringOutputText, ,NO ACTION, ,0
 
-    // // 24, ControlOutput,
-    // ui->checkBoxControlOutput0->setChecked( parameter->ControlOutput & (1<<0));
-    // ui->checkBoxControlOutput1->setChecked( parameter->ControlOutput & (1<<1));
+    // 23, flagTableChanged, ,NO ACTION, ,0
 
-    // // 25, outputList, ,NO ACTION, ,0
+    // 24, ControlOutput,
+    ui->checkBoxControlOutput0->setChecked( parameter->ControlOutput & (1<<0));
+    ui->checkBoxControlOutput1->setChecked( parameter->ControlOutput & (1<<1));
 
-    // // 100, RecentFolders, ,NO ACTION, QComboBox,0
+    // 25, outputList, ,NO ACTION, ,0
 
-    // // 101, fileList, ,NO ACTION, ,0
+    // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
-    // // clang-format on
-    // // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE DIALOG
+    // 101, fileList, ,NO ACTION, ,0
+
+    // clang-format on
+    // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE DIALOG
+#endif
 
     // 8, SearchStr,
     ui->lineEditSearchStr->setText(parameter->SearchStr);

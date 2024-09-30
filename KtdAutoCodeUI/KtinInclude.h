@@ -15,6 +15,9 @@
 #include "KtCoreDefine.h"
 #include "KtdAutoCodeDefine.h"
 
+// 3rd
+#include "spdlog/spdlog.h"
+
 // micro define
 #define KT_FILE_PLUGIN_KtdAutoCode "KtdAutoCode.plugin.json"
 #define KT_FILE_TOOLBAR_KtdAutoCode "KtdAutoCode.toolbar.json"
@@ -35,4 +38,6 @@
 #define IAMGE_PROPERTY_HEIGHT 135
 
 #define TOOL_ACTIVE_WIDTH 48
-#
+
+// 定义KT_INSIDE_LOG
+#define KT_INSIDE_LOG() spdlog::info(__FUNCTION__)

@@ -195,7 +195,7 @@ KtCode KtdAtcTablePanel::build() {
 //--------------------------------------------------------------------
 KtCode KtdAtcTablePanel::onDataChanged() {
     if (!parameter) return KT_E_POINTER;
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
 
     parameter->flagTableChanged = 1;
     UpdateDialog();
@@ -205,7 +205,7 @@ KtCode KtdAtcTablePanel::onDataChanged() {
 //--------------------------------------------------------------------
 KtCode KtdAtcTablePanel::onDirection(int direction) {
     if (!parameter) return KT_E_POINTER;
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     if (_selectedRow > (parameter->spModelMain->rowCount() - 1) || _selectedRow < 0) return 0;
     if (0 == direction && 0 == _selectedRow) return 0;
     if (1 == direction && _selectedRow == (parameter->spModelMain->rowCount() - 1)) return 0;
@@ -227,7 +227,7 @@ KtCode KtdAtcTablePanel::onDirection(int direction) {
 //--------------------------------------------------------------------
 KtCode KtdAtcTablePanel::onInsertItem() {
     if (!parameter) return KT_E_POINTER;
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     if (parameter->spModelMain->rowCount() == 0) {
         parameter->selectedRow = 0;
     }
@@ -252,7 +252,7 @@ KtCode KtdAtcTablePanel::onSelectionChanged() {
 }
 //--------------------------------------------------------------------
 void KtdAtcTablePanel::SetAcceptOnNotifyOfSelectionChanged(bool isConnect) {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
 
     if (isConnect) {
         connect(_tableView->selectionModel(), &QItemSelectionModel::selectionChanged, this,
@@ -272,7 +272,7 @@ void KtdAtcTablePanel::setParameter(const KtdAutoCodeCore_spr& core0) {
 //----------------------------------------
 int KtdAtcTablePanel::UpdateDialog() {
     if (NULL == parameter) return KT_E_POINTER;
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
 
     //===================================
     // 00. 数据准备
@@ -286,7 +286,7 @@ int KtdAtcTablePanel::UpdateDialog() {
 }
 //------------------------------------------------------------------
 KtCode KtdAtcTablePanel::updateImageSource() {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
 
     return 0;
 }

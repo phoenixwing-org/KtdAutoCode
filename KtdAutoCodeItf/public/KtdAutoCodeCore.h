@@ -40,12 +40,6 @@ public:
     KtCode calculate();
 
     /**
-     * @brief calculate color table
-     * @return error code
-     */
-    KtCode calculateColorTable();
-
-    /**
      * @brief register Read
      *
      */
@@ -94,6 +88,13 @@ public:
      * @return void
      */
     KtCode exchangeData(int row1 = 0, int row2 = 0);
+
+    /**
+     * @brief calculate color table
+     * @param isReplace true: replace, false: search
+     * @return error code
+     */
+    KtCode folderFileTextReplace(bool isReplace = false);
 
     /**
      * @brief insert item

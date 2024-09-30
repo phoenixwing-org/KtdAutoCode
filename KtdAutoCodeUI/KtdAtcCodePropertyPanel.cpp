@@ -97,7 +97,7 @@ void KtdAtcCodePropertyPanel::showMessage(const QString& msg) {
 }
 //-----------------------------------------------
 void KtdAtcCodePropertyPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
 
     if (isConnect) {
         connect(ui->lineEditNamePrefix, SIGNAL(textChanged(const QString&)), this,
@@ -121,7 +121,7 @@ void KtdAtcCodePropertyPanel::setParameter(KtdAutoCodeParam_spr& smart) {
 //----------------------------------------
 int KtdAtcCodePropertyPanel::UpdateDialog() {
     if (nullptr == parameter) return 0;
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     SetAcceptOnNotifyOfValueChange(false); // disconnect
 
     //===========================================

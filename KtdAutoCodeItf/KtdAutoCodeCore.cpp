@@ -29,6 +29,9 @@
 // cli header
 #include "KtAutoCodeItf.h"
 
+// 3rd
+#include "spdlog/spdlog.h"
+
 // Kt inside
 #include "KtdAutoCodeCore.h"
 #include "KtinInclude.h"
@@ -37,7 +40,7 @@
 KtdAutoCodeCore::KtdAutoCodeCore()
     : parameter(NULL)
     , _pretreat(1000) {
-    // KT_DEBUG_FUNCTION_NAME_QT();
+    // KT_INSIDE_LOG();
 }
 //------------------------------------------------
 KtdAutoCodeCore::~KtdAutoCodeCore() {
@@ -45,31 +48,9 @@ KtdAutoCodeCore::~KtdAutoCodeCore() {
 }
 //------------------------------------------------
 KtCode KtdAutoCodeCore::calculate() {
-    KT_DEBUG_FUNCTION_NAME_QT();
-    // if (_pretreat > 0) {
-    //     return _pretreat;
-    // }
+    KT_INSIDE_LOG();
 
-    int length  = 0;
-    int control = 1 << 0 | 1 << 1 | 1 << 2 | 1 << 3;
-    // fun 1
-    int count = kt_auto_code_replace(parameter->SearchStr.toLocal8Bit().constData(),
-                                     parameter->ReplaceStr.toLocal8Bit().constData(), control,
-                                     parameter->CurrentFolder.toLocal8Bit().constData());
-    qDebug() << "cli call: kt_auto_code_replace(...), count=" << count;
-
-    // fun 2
-    length = kt_auto_code_append(parameter->SearchStr.toLocal8Bit().constData(),
-                                 parameter->ReplaceStr.toLocal8Bit().constData());
-    qDebug() << "cli call: kt_auto_code_append(...), return length=" << QString::number(length);
-
-    return 0; // unfinished
-}
-//-------------------------------------------------
-KtCode KtdAutoCodeCore::calculateColorTable() {
-    if (!parameter) return KT_E_POINTER;
-
-    return 0;
+    return 1; // unfinished
 }
 //--------------------------------------------------------------------
 KtCode KtdAutoCodeCore::configOfAppRead() {
@@ -83,7 +64,8 @@ KtCode KtdAutoCodeCore::configOfAppRead() {
     QString fileName = dir.path() + "/" + KT_FILE_KtAutoCode_CONFIG;
     QFile   file(fileName);
 
-    KT_DEBUG_FUNCTION_NAME_QT() << "To load config from file " << fileName;
+    // log
+    spdlog::info("To load config from file [{0}]", fileName.toLocal8Bit().constData());
 
     if (!file.exists()) {
         qDebug() << __FUNCTION__ << fileName << " does not exist";
@@ -387,7 +369,7 @@ KtCode KtdAutoCodeCore::checkoutFileList() {
 //------------------------------------------------
 KtCode KtdAutoCodeCore::copyItem(int row) {
     if (!parameter) return KT_E_POINTER;
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
 
     if (row < 0 || row >= parameter->spModelMain->rowCount()) return 0;
 
@@ -401,7 +383,7 @@ KtCode KtdAutoCodeCore::copyItem(int row) {
 //------------------------------------------------
 KtCode KtdAutoCodeCore::deleteItem(int row) {
     if (!parameter) return KT_E_POINTER;
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
 
     KtdAutoCodeModelBackend& tempList = parameter->spModelMain->getModelBackend();
 
@@ -420,7 +402,7 @@ KtCode KtdAutoCodeCore::deleteItem(int row) {
 //------------------------------------------------
 KtCode KtdAutoCodeCore::exchangeData(int row1, int row2) {
     if (!parameter) return KT_E_POINTER;
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
 
     KtdAutoCodeModelBackend& tempList = parameter->spModelMain->getModelBackend();
 
@@ -441,10 +423,42 @@ KtCode KtdAutoCodeCore::exchangeData(int row1, int row2) {
 
     return 0;
 }
+//-------------------------------------------------
+KtCode KtdAutoCodeCore::folderFileTextReplace(bool isReplace) {
+    if (!parameter) return KT_E_POINTER;
+
+    KtCode code = 0;
+    KtAc::setCurrentFolder(parameter->CurrentFolder.toLocal8Bit().constData()); // set folder
+
+    bool isFolderRename = parameter->ControlReplace & 1 << 0;
+    bool isFileRename   = parameter->ControlReplace & 1 << 1;
+    bool isTextReplace  = parameter->ControlReplace & 1 << 2;
+
+    // 普通打印
+    spdlog::info("Welcome to KtdAutoCodeCore::folderFileTextReplace(...)");
+
+    // 打印多个参数
+    spdlog::info("source is [{0}], Target is [{1}]..",
+                 parameter->SearchStr.toLocal8Bit().constData(),
+                 parameter->ReplaceStr.toLocal8Bit().constData());
+    spdlog::info("number args are Control:{0} Folder:{1},File: {2} Text:{3}..",
+                 parameter->ControlReplace, isFolderRename, isFileRename, isTextReplace);
+
+    KtAc::setTextControl(isFileRename, isTextReplace, isFolderRename); // set text control
+
+    code = 101211; // 待续
+
+    // TODO replace file
+    // code = KtAc::folderFileTextReplace(parameter->SearchStr.toLocal8Bit().constData(),
+    //                                    parameter->ReplaceStr.toLocal8Bit().constData(), true);
+
+    spdlog::info("待续Return code = {0}.", code);
+    return code;
+}
 //------------------------------------------------
 KtCode KtdAutoCodeCore::insert(int row) {
     if (!parameter) return KT_E_POINTER;
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
 
     KtdAutoCodeModelBackend& tempList = parameter->spModelMain->getModelBackend();
 
@@ -472,7 +486,7 @@ KtCode KtdAutoCodeCore::insert(int row) {
 //------------------------------------------------
 KtCode KtdAutoCodeCore::pasteItem(int row) {
     if (!parameter) return KT_E_POINTER;
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
 
     if (row < 0 || row >= parameter->spModelMain->rowCount()) return 0;
 
@@ -489,7 +503,7 @@ KtCode KtdAutoCodeCore::pasteItem(int row) {
 }
 //------------------------------------------------
 KtCode KtdAutoCodeCore::pretreat() {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     _pretreat = 1001;
     if (NULL == parameter) {
         return _pretreat;
@@ -499,7 +513,7 @@ KtCode KtdAutoCodeCore::pretreat() {
 }
 //------------------------------------------------
 void KtdAutoCodeCore::start(const std::unique_ptr<KtdAutoCodeItem>& lch, KtinError* err) {
-    // KT_DEBUG_FUNCTION_NAME_QT();
+    // KT_INSIDE_LOG();
     // TODO start
 }
 //------------------------------------------------
@@ -561,7 +575,7 @@ KtCode KtdAutoCodeCore::searchStr(const QString& searchPath, const QString& sear
 //------------------------------------------------
 KtCode KtdAutoCodeCore::sort() {
     if (!parameter) return KT_E_POINTER;
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
 
     KtdAutoCodeModelBackend& tempList = parameter->spModelMain->getModelBackend();
     std::vector<std::unique_ptr<KtdAutoCodeItem>> itemsSwap{};

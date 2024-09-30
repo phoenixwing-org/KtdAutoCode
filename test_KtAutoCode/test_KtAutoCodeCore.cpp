@@ -43,29 +43,26 @@ int test_KtAutoCodeCore::pretreat() {
 int test_KtAutoCodeCore::calculate() {
     ErrMsg.clear();
 
-    qDebug() << "test_KtAutoCodeCore::calculate()";
-    if (pretreatState > 0) {
-        ErrMsg = "Error pretreatState > 0";
-        return pretreatState;
-    }
+    int code = 0;
+    KtAc::setCurrentFolder("E:/Temp/Search"); // set folder
 
-    int length = 0;
+    bool isFileRename   = false;
+    bool isTextReplace  = true;
+    bool isFolderRename = false;
+    bool isReplace      = true;
 
-    // fun 1
-    int count = kt_auto_code_replace(parameter->KevinString.toLocal8Bit().constData(), "Apple",
-                                     parameter->KevinCounter, "E:/workspace/KtAutoCode");
-    qDebug() << "cli call: kt_auto_code_replace(...), count=" << count;
+    KtAc::setTextControl(isFileRename, isTextReplace,
+                         isFolderRename); // set text control
 
-    // fun 2
-    length = kt_auto_code_append(parameter->KevinString.toLocal8Bit().constData(), "bb");
-    qDebug() << "cli call: kt_auto_code_append(...), return length=" << QString::number(length);
+    // fun replace file
+    code = KtAc::folderFileTextReplace(parameter->KevinString.toLocal8Bit().constData(), "Apple",
+                                       isReplace);
+    qDebug() << "cli call: KtAc::folderFileTextReplace(...), code=" << code;
 
-    return 0;
+    return code;
 }
 //------------------------------------------------
 int test_KtAutoCodeCore::removeFiles() {
     // fun 2
-    int count = kt_auto_code_remove_files("E:/workspace/KtAutoCode", parameter->KevinCounter);
-    qDebug() << "cli call: kt_auto_code_remove_files(...), return count=" << QString::number(count);
-    return count;
+    return 1;
 }

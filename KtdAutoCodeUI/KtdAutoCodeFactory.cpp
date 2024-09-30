@@ -12,11 +12,11 @@
 //------------------------------------------------
 KtdAutoCodeFactory::KtdAutoCodeFactory()
     : KtdBaseFactory() {
-    // KT_DEBUG_FUNCTION_NAME_QT();
+    // KT_INSIDE_LOG();
 }
 //------------------------------------------------
 KtdAutoCodeFactory::~KtdAutoCodeFactory() {
-    // KT_DEBUG_FUNCTION_NAME_QT();
+    // KT_INSIDE_LOG();
 }
 //------------------------------------------------
 KtdBaseCmd* KtdAutoCodeFactory::commandCreate() {

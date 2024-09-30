@@ -53,11 +53,10 @@ KtdAutoCodeView::KtdAutoCodeView(QWidget* parent)
     , _primarySideBar(nullptr)
     , _panelOutput(nullptr)
     , _panelTable(nullptr) {
-    //  KT_DEBUG_FUNCTION_NAME_QT() << "(" << parent << ")";
 }
 //-------------------------------------------------------
 KtdAutoCodeView::~KtdAutoCodeView() {
-    // KT_DEBUG_FUNCTION_NAME_QT();
+    // KT_INSIDE_LOG();
     _center         = nullptr;
     _header         = nullptr;
     _footer         = nullptr;
@@ -71,7 +70,7 @@ KtdAutoCodeView::~KtdAutoCodeView() {
 //-------------------------------------------------------
 int KtdAutoCodeView::build() {
     if (nullptr != _center) return _build;
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
 
     // only create once
     KtdBaseView::_headerHeight = 35;
@@ -286,7 +285,7 @@ void KtdAutoCodeView::onOutputPaste() {
 }
 //-------------------------------------------
 void KtdAutoCodeView::onPanelPropertyChanged() {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
 
     this->updateTablePanel(); // update image area
 }
@@ -393,7 +392,7 @@ void KtdAutoCodeView::togglePropertyPanel(QString iid) {
 //---------------------------------------------------------
 int KtdAutoCodeView::UpdateDialog() {
     if (!parameter) return KT_E_POINTER;
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
 
     if (!_primarySideBar) return 1234567;
 
@@ -411,21 +410,21 @@ int KtdAutoCodeView::UpdateDialog() {
 }
 //-----------------------------------------------------------------
 KtCode KtdAutoCodeView::updateTablePanel() {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     KtCode code = _panelTable->UpdateDialog();
 
     return code;
 }
 //-----------------------------------------------------------------
 KtCode KtdAutoCodeView::updateConfigFilePanel() {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     _panelConfigFiles->setParameter(parameter);
     KtCode code = _panelConfigFiles->UpdateDialog();
     return code;
 }
 //-----------------------------------------------------------------
 int KtdAutoCodeView::UpdateInfos() {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     return 0;
 }
 //-----------------------------------------------------------------

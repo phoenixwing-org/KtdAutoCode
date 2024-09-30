@@ -101,7 +101,7 @@ KtCode KtwOutputPanel::build() {
 }
 //--------------------------------------------------------
 QString KtwOutputPanel::getTextBox() {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     return _textBox->toPlainText();
 }
 //----------------------------------------
@@ -116,7 +116,7 @@ void KtwOutputPanel::setParameter(KtdAutoCodeParam_spr& smart) {
 }
 //--------------------------------------------------------
 void KtwOutputPanel::setTextBox(QString text) {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     if (nullptr == parameter) return; // check
 
     parameter->outputList.append(text); // 增加新的QString到列表

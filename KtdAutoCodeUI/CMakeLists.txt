@@ -25,6 +25,7 @@ include_directories (./public
   ${KT_ROOT_CORE}/include
   ${KT_ROOT_VIEWER}/include
   ${KT_ROOT_LICNESE}/include
+  ${KT_3rdParty}/spdlog/include
 )
 
 # 将项目中的源文件添加到列表中

@@ -229,10 +229,10 @@ public slots:
 
     /**
      * @brief replace string
-     *
+     * @param isReplace true:replace false:search
      * @return int error code
      */
-    int onReplace();
+    int onReplace(bool isReplace);
 
     /**
      * @brief save class config
@@ -240,13 +240,6 @@ public slots:
      * @return int error code
      */
     int onSave();
-
-    /**
-     * @brief search string
-     *
-     * @return int error code
-     */
-    int onSearch();
 
     /**
      * @brief

@@ -158,15 +158,14 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
         return onSave();
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.View.Search")) {
-        emit searchReplace();
-        return onSearch();
+        return onReplace(false); // false:search
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.View.Refresh")) {
         return dialog->UpdateDialog();
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.View.Replace")) {
         emit searchReplace();
-        return onReplace();
+        return onReplace(true); // true:replace
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Panel.Toggle.Primary")) {
         onShowPrimarySideBar();
@@ -201,10 +200,10 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
         onOpenCurrentFolder(); // read current List
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Search.Replace")) {
-        onReplace(); // replace string
+        onReplace(true); // replace string
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Search.Search")) {
-        onSearch(); // search string
+        onReplace(false); // search string
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Clone")) {
         onClone(); // paste item
@@ -237,14 +236,14 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
         onOutputClear(); // Paste output
     }
     else {
-        KT_DEBUG_FUNCTION_NAME_QT() << "Error: No Action for " << iid;
+        spdlog::error("Error: No Action for  [{0}].", iid.toLocal8Bit().constData());
         return KT_E_INVALIDARG;
     }
     return 0;
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onClone() {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     if (!parameter) return KT_E_POINTER;
     if (!core) return KT_E_POINTER;
     if (parameter->selectedRow < 0 || parameter->selectedRow >= parameter->spModelMain->rowCount())
@@ -254,7 +253,7 @@ int KtdAutoCodeCmd::onClone() {
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onCopy() {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     if (!parameter) return KT_E_POINTER;
     if (!core) return KT_E_POINTER;
     if (parameter->selectedRow < 0 || parameter->selectedRow >= parameter->spModelMain->rowCount())
@@ -264,7 +263,7 @@ int KtdAutoCodeCmd::onCopy() {
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onDelete() {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     if (!parameter) return KT_E_POINTER;
     if (!core) return KT_E_POINTER;
     core->deleteItem(parameter->selectedRow);
@@ -272,7 +271,7 @@ int KtdAutoCodeCmd::onDelete() {
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onInsert() {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     if (!core) return KT_E_POINTER;
     emit sendInsertItem();
     return 0;
@@ -297,7 +296,7 @@ int KtdAutoCodeCmd::onLoadModelFile(const QString& filePath) {
 int KtdAutoCodeCmd::onMoveTableItems(int direction) {
     // direction 0:up -1:down
     if (!parameter) return KT_E_POINTER;
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     emit sendDirection(direction);
 
     return 0;
@@ -345,7 +344,7 @@ int KtdAutoCodeCmd::onOpenCurrentFile() {
 //--------------------------------------------------
 int KtdAutoCodeCmd::onLoadConfig() {
     if (!core) return KT_E_POINTER;
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
 
     core->configOfAppRead(); // 读取APP 用户配置
     parameter->dump(false);  // 不打印列表
@@ -354,7 +353,7 @@ int KtdAutoCodeCmd::onLoadConfig() {
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onOpen() {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
 
     // user current folder
     QString folderPath = parameter->CurrentFolder;
@@ -383,35 +382,43 @@ int KtdAutoCodeCmd::onOpen() {
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onOutputClear() {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     emit sendOutputClear();
     return 0;
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onOutputCopy() {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     emit sendOutputCopy();
     return 0;
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onOutputPaste() {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     emit sendOutputPaste();
     return 0;
 }
 //---------------------------------------------------------------
-int KtdAutoCodeCmd::onReplace() {
-    KT_DEBUG_FUNCTION_NAME_QT();
+int KtdAutoCodeCmd::onReplace(bool isReplace) {
     if (!core) return KT_E_POINTER;
+    spdlog::info("=========================");
+    spdlog::info(__FUNCTION__ " ({0})", isReplace);
 
-    return core->calculate(); // 仅供测试CLI调用VB
-    // 直接调用原有接口or自己写函数？
-    //  return core->replace(parameter->CurrentFolder, parameter->SearchStr, parameter->ReplaceStr);
-    //   TODO:更新output输出框
+    int code = core->folderFileTextReplace(isReplace); // 替换 or 搜索
+
+    // 输出信息
+    emit sendOutputStr(parameter->stringOutput);
+    if (isReplace)
+        emit sendOutputStr(QString("==>Replace finished! code = %1").arg(code));
+    else
+        emit sendOutputStr(QString("==>Search finished! code = %1").arg(code));
+
+    parameter->stringOutput.clear();
+    return code;
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onSave() {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     if (!core) return KT_E_POINTER;
 
     // core->calculate(); // 仅供测试CLI调用VB
@@ -420,64 +427,13 @@ int KtdAutoCodeCmd::onSave() {
     QString filePath = parameter->CurrentFolder + "/" + parameter->CurrentFile;
     return core->configOfClassSave(filePath);
 }
-//---------------------------------------------------------------
-int KtdAutoCodeCmd::onSearch() {
-    KT_DEBUG_FUNCTION_NAME_QT();
-    if (!core) return KT_E_POINTER;
-
-    // return core->calculate(); // 仅供测试CLI调用VB
-    //  直接调用原有接口or自己写函数？
-    parameter->folderCount        = 0;
-    parameter->fileCount          = 0;
-    parameter->textCount          = 0;
-    parameter->textCounts         = 0;
-    parameter->stringOutput       = "=>Searching! Please wait!\n";
-    parameter->stringOutputFolder = "";
-    parameter->stringOutputFile   = "";
-    parameter->stringOutputText   = "";
-
-    if (parameter->ControlReplace == 0) {
-        emit sendOutputStr("Please select the search type!");
-        return 0;
-    }
-    core->searchStr(parameter->CurrentFolder, parameter->SearchStr);
-
-    if ((parameter->ControlReplace & (1 << 0)) == (1 << 0)) {
-        parameter->stringOutputFolder =
-            " == Step:search folder\n" + parameter->stringOutputFolder +
-            ":..Find. Folder ==> count = " + QString::number(parameter->folderCount) + "\n\n";
-    }
-
-    if ((parameter->ControlReplace & (1 << 1)) == (1 << 1)) {
-        parameter->stringOutputFile =
-            " == Step:search file\n" + parameter->stringOutputFile +
-            ":..Find. File ==> count = " + QString::number(parameter->fileCount) + "\n\n";
-    }
-
-    if ((parameter->ControlReplace & (1 << 2)) == (1 << 2)) {
-        parameter->stringOutputText =
-            " == Step:search text\n" + parameter->stringOutputText +
-            ":..Find. Text ==> count = " + QString::number(parameter->textCounts) + "\n\n";
-    }
-
-    parameter->stringOutput = parameter->stringOutput + parameter->stringOutputFolder +
-                              parameter->stringOutputFile + parameter->stringOutputText +
-                              "------------SUCCEED-----------\n";
-
-    emit sendOutputStr(parameter->stringOutput);
-    // qDebug() << parameter->stringOutput;
-
-    return 0;
-
-    //   TODO:更新output输出框
-}
 //--------------------------------------------------
 void KtdAutoCodeCmd::onShowPrimarySideBar() {
     dialog->togglePrimarySideBar();
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onSort() {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     if (!core) return KT_E_POINTER;
 
     KtCode err = core->sort();
@@ -486,7 +442,7 @@ int KtdAutoCodeCmd::onSort() {
 }
 //------------------------------------------------
 void KtdAutoCodeCmd::onUpdateModel() {
-    KT_DEBUG_FUNCTION_NAME_QT();
+    KT_INSIDE_LOG();
     // load data in model
     if (parameter) {
         parameter->dump();
