@@ -144,25 +144,9 @@ int KtdAtcFindReplacePanel::UpdateDialog() {
 
     // 14, tempItem, ,NO ACTION, ,0
 
-    // 15, folderCount, ,NO ACTION, ,0
+    // 15, flagTableChanged, ,NO ACTION, ,0
 
-    // 16, fileCount, ,NO ACTION, ,0
-
-    // 17, textCount, ,NO ACTION, ,0
-
-    // 18, textCounts, ,NO ACTION, ,0
-
-    // 19, stringOutput, ,NO ACTION, ,0
-
-    // 20, stringOutputFolder, ,NO ACTION, ,0
-
-    // 21, stringOutputFile, ,NO ACTION, ,0
-
-    // 22, stringOutputText, ,NO ACTION, ,0
-
-    // 23, flagTableChanged, ,NO ACTION, ,0
-
-    // 24, ControlOutput, 
+    // 16, ControlOutput, 
     ui->checkBoxControlOutput0->setChecked( parameter->ControlOutput & (1<<0));
     ui->checkBoxControlOutput1->setChecked( parameter->ControlOutput & (1<<1));
 
@@ -195,85 +179,6 @@ int KtdAtcFindReplacePanel::UpdateDialog() {
 //----------------------------------------
 int KtdAtcFindReplacePanel::UpdateInfos() {
     if (nullptr == parameter) return 0;
-
-    //===========================================
-    // Kt Auto Code: Param Update QT param
-    //===========================================
-
-    // START KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE INFORS
-
-    // clang-format off
-
-    // 1, CurrentFolder, ,NO ACTION, QLineEdit,0
-
-    // 2, CurrentFile, ,NO ACTION, ,0
-
-    // 3, NamePrefix, 
-    parameter->NamePrefix = ui->lineEditNamePrefix->text();
-
-    // 4, NameMiddle, 
-    parameter->NameMiddle = ui->lineEditNameMiddle->text();
-
-    // 5, NameSpace, 
-    parameter->NameSpace = ui->lineEditNameSpace->text();
-
-    // 6, AppendFunction, 
-    parameter->AppendFunction = ui->comboBoxAppendFunction->currentText();
-
-    // 7, suffixList, ,NO ACTION, ,0
-
-    // 8, SearchStr, 
-    parameter->SearchStr = ui->lineEditSearchStr->text();
-
-    // 9, ReplaceStr, 
-    parameter->ReplaceStr = ui->lineEditReplaceStr->text();
-
-    // 10, IsSingleSuffix, ,NO ACTION, QCheckBox,0
-
-    // 11, ControlReplace, 
-    parameter->ControlReplace=0;
-    if (ui->checkBoxControlReplace0->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<0); }
-    if (ui->checkBoxControlReplace1->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<1); }
-    if (ui->checkBoxControlReplace2->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<2); }
-    if (ui->checkBoxControlReplace3->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<3); }
-
-
-    // 12, spModelMain, ,NO ACTION, ,0
-
-    // 13, selectedRow, ,NO ACTION, ,0
-
-    // 14, tempItem, ,NO ACTION, ,0
-
-    // 15, folderCount, ,NO ACTION, ,0
-
-    // 16, fileCount, ,NO ACTION, ,0
-
-    // 17, textCount, ,NO ACTION, ,0
-
-    // 18, textCounts, ,NO ACTION, ,0
-
-    // 19, stringOutput, ,NO ACTION, ,0
-
-    // 20, stringOutputFolder, ,NO ACTION, ,0
-
-    // 21, stringOutputFile, ,NO ACTION, ,0
-
-    // 22, stringOutputText, ,NO ACTION, ,0
-
-    // 23, flagTableChanged, ,NO ACTION, ,0
-
-    // 24, ControlOutput, 
-    parameter->ControlOutput=0;
-    if (ui->checkBoxControlOutput0->isChecked()) { parameter->ControlOutput = parameter->ControlOutput | (1<<0); }
-    if (ui->checkBoxControlOutput1->isChecked()) { parameter->ControlOutput = parameter->ControlOutput | (1<<1); }
-
-
-    // 100, RecentFolders, ,NO ACTION, QComboBox,0
-
-    // 101, fileList, ,NO ACTION, ,0
-
-    // clang-format on
-    // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE INFORS
 
     //=User code here:==========================================
     // 8, SearchStr,

@@ -47,16 +47,8 @@ KtdAutoCodeParam::KtdAutoCodeParam(QObject* parent)
     , spModelMain(nullptr) // 12
     , selectedRow(-1) // 13
     , tempItem(nullptr) // 14
-    , folderCount(0) // 15
-    , fileCount(0) // 16
-    , textCount(0) // 17
-    , textCounts(0) // 18
-    , stringOutput() // 19
-    , stringOutputFolder() // 20
-    , stringOutputFile() // 21
-    , stringOutputText() // 22
-    , flagTableChanged(0) // 23
-    , ControlOutput(0) // 24
+    , flagTableChanged(0) // 15
+    , ControlOutput(0) // 16
     , RecentFolders() // 100
     , fileList() // 101
 
@@ -87,16 +79,8 @@ KtdAutoCodeParam::~KtdAutoCodeParam() {
     // spModelMain = nullptr; // 12
     // selectedRow = -1; // 13
     // tempItem = nullptr; // 14
-    // folderCount = 0; // 15
-    // fileCount = 0; // 16
-    // textCount = 0; // 17
-    // textCounts = 0; // 18
-    // stringOutput = ""; // 19
-    // stringOutputFolder = ""; // 20
-    // stringOutputFile = ""; // 21
-    // stringOutputText = ""; // 22
-    // flagTableChanged = 0; // 23
-    // ControlOutput = 0; // 24
+    // flagTableChanged = 0; // 15
+    // ControlOutput = 0; // 16
     // RecentFolders = ""; // 100
     // fileList = ""; // 101
 
@@ -128,16 +112,8 @@ KtdAutoCodeParam& KtdAutoCodeParam::operator=(const KtdAutoCodeParam& iOriginal)
     spModelMain = iOriginal.spModelMain; // 12
     selectedRow = iOriginal.selectedRow; // 13
     tempItem = iOriginal.tempItem; // 14
-    folderCount = iOriginal.folderCount; // 15
-    fileCount = iOriginal.fileCount; // 16
-    textCount = iOriginal.textCount; // 17
-    textCounts = iOriginal.textCounts; // 18
-    stringOutput = iOriginal.stringOutput; // 19
-    stringOutputFolder = iOriginal.stringOutputFolder; // 20
-    stringOutputFile = iOriginal.stringOutputFile; // 21
-    stringOutputText = iOriginal.stringOutputText; // 22
-    flagTableChanged = iOriginal.flagTableChanged; // 23
-    ControlOutput = iOriginal.ControlOutput; // 24
+    flagTableChanged = iOriginal.flagTableChanged; // 15
+    ControlOutput = iOriginal.ControlOutput; // 16
     RecentFolders = iOriginal.RecentFolders; // 100
     fileList = iOriginal.fileList; // 101
 

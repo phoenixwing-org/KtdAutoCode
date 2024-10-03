@@ -124,22 +124,6 @@ public:
     const char* process_message() const;
 
     /**
-     * @brief search string from folder/file name/file content
-     * @param searchPath search path
-     * @param searchString search string
-     * @return error code
-     */
-    KtCode searchStr(const QString& searchPath, const QString& searchString);
-
-    /**
-     * @brief start the select KtdAutoCodeItem
-     * @param pointer to the KtdAutoCodeItem
-     * @param error
-     * @return void
-     */
-    void start(const std::unique_ptr<KtdAutoCodeItem>&, KtinError*);
-
-    /**
      * @brief sort the ID
      * @return error code
      */

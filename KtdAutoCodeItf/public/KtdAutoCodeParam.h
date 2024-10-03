@@ -180,74 +180,10 @@ public:
     KtdAutoCodeItem_spr tempItem;
 
     /**
-     * @brief folder count
-     * @author LinLZ
-     * @date 2024-9-21
-     * @id 15
-     */
-    int folderCount;
-
-    /**
-     * @brief file count
-     * @author LinLZ
-     * @date 2024-9-21
-     * @id 16
-     */
-    int fileCount;
-
-    /**
-     * @brief text count
-     * @author LinLZ
-     * @date 2024-9-21
-     * @id 17
-     */
-    int textCount;
-
-    /**
-     * @brief text counts
-     * @author LinLZ
-     * @date 2024-9-21
-     * @id 18
-     */
-    int textCounts;
-
-    /**
-     * @brief string output
-     * @author LinLZ
-     * @date 2024-9-21
-     * @id 19
-     */
-    QString stringOutput;
-
-    /**
-     * @brief string output folder
-     * @author LinLZ
-     * @date 2024-9-21
-     * @id 20
-     */
-    QString stringOutputFolder;
-
-    /**
-     * @brief string output file
-     * @author LinLZ
-     * @date 2024-9-21
-     * @id 21
-     */
-    QString stringOutputFile;
-
-    /**
-     * @brief string output text
-     * @author LinLZ
-     * @date 2024-9-21
-     * @id 22
-     */
-    QString stringOutputText;
-
-    /**
      * @brief flag table changed
      * @author LinLZ
      * @date 2024-9-24
-     * @id 23
+     * @id 15
      */
     int flagTableChanged;
 
@@ -255,7 +191,7 @@ public:
      * @brief Control Output
      * @author LinLZ
      * @date 2024-9-28
-     * @id 24
+     * @id 16
      */
     int ControlOutput;
 

@@ -408,7 +408,7 @@ int KtdAutoCodeCmd::onReplace(bool isReplace) {
 
     // 输出信息
     QString Type = isReplace ? "Replace" : "Search";
-    QString msg  = core->process_message();
+    QString msg  = QString::fromUtf8(core->process_message());
     msg          = msg + QString("\r\n==>%2 finished! code = %3").arg(Type).arg(code);
 
     emit sendOutputStr(msg);

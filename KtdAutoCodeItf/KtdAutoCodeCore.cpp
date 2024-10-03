@@ -431,31 +431,21 @@ KtCode KtdAutoCodeCore::exchangeData(int row1, int row2) {
 KtCode KtdAutoCodeCore::folderFileTextReplace(bool isReplace) {
     if (!parameter) return KT_E_POINTER;
     if (!_codeCli) return KT_E_POINTER;
-    spdlog::info(__FUNCTION__ " ({0})", isReplace);
-
     KtCode code = 0;
     // 设置文件夹
-    _codeCli->setCurrentFolder(parameter->CurrentFolder.toLocal8Bit().constData()); // set folder
+    _codeCli->setCurrentFolder(parameter->CurrentFolder.toUtf8().constData()); // set folder
 
     // 设置文本控制
     bool isFolderRename = parameter->ControlReplace & 1 << 0;
     bool isFileRename   = parameter->ControlReplace & 1 << 1;
     bool isTextReplace  = parameter->ControlReplace & 1 << 2;
 
-    // 打印多个参数
-    spdlog::info("  search string is [{0}], target string is [{1}]..",
-                 parameter->SearchStr.toLocal8Bit().constData(),
-                 parameter->ReplaceStr.toLocal8Bit().constData());
-    spdlog::info("number args are Control:{0} Folder:{1},File: {2} Text:{3}..",
-                 parameter->ControlReplace, isFolderRename, isFileRename, isTextReplace);
-
     _codeCli->setTextControl(isFileRename, isTextReplace, isFolderRename); // set text control
 
     // replace file
-    code = _codeCli->folder_text_replace(parameter->SearchStr.toLocal8Bit().constData(),
-                                         parameter->ReplaceStr.toLocal8Bit().constData(), true);
+    code = _codeCli->folder_text_replace(parameter->SearchStr.toUtf8().constData(),
+                                         parameter->ReplaceStr.toUtf8().constData(), true);
 
-    spdlog::info("   Finished. code = {0}.", code);
     return code;
 }
 //------------------------------------------------
@@ -518,67 +508,6 @@ KtCode KtdAutoCodeCore::pretreat() {
 const char* KtdAutoCodeCore::process_message() const {
     if (!_codeCli) return nullptr;
     return _codeCli->message_get();
-}
-//------------------------------------------------
-void KtdAutoCodeCore::start(const std::unique_ptr<KtdAutoCodeItem>& lch, KtinError* err) {
-    // KT_INSIDE_LOG();
-    // TODO start
-}
-//------------------------------------------------
-KtCode KtdAutoCodeCore::searchStr(const QString& searchPath, const QString& searchString) {
-    QDir          dir(searchPath);
-    QFileInfoList entries = dir.entryInfoList(QDir::NoDotAndDotDot | QDir::AllDirs | QDir::Files);
-
-    for (const QFileInfo& entry : entries) {
-        if (entry.isFile()) { // 文件
-
-            // 检查文件名
-            if ((parameter->ControlReplace & (1 << 1)) == (1 << 1)) {
-                if (entry.fileName().contains(searchString)) {
-                    parameter->stringOutputFile = parameter->stringOutputFile + ":..Find. File==>" +
-                                                  entry.absoluteFilePath() + "\n";
-                    parameter->fileCount++;
-                }
-            }
-
-            // 检查文件内容
-            if ((parameter->ControlReplace & (1 << 2)) == (1 << 2)) {
-                parameter->textCount = 0; // 每个文件均重置
-                QFile file(entry.absoluteFilePath());
-                if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
-                    QTextStream in(&file);
-                    while (!in.atEnd()) {
-                        QString line = in.readLine();
-                        if (line.contains(searchString)) {
-                            parameter->textCount++;
-                            // break;
-                        }
-                    }
-                    file.close();
-                }
-                parameter->textCounts = parameter->textCounts + parameter->textCount;
-                if (parameter->textCount != 0) {
-                    parameter->stringOutputText =
-                        parameter->stringOutputText + QString::number(parameter->textCount) +
-                        " matches found in the file==>" + entry.absoluteFilePath() + "\n";
-                }
-            }
-        }
-        else if (entry.isDir()) { // 文件夹
-            if ((parameter->ControlReplace & (1 << 0)) == (1 << 0)) {
-                if (entry.fileName().contains(searchString)) {
-                    parameter->stringOutputFolder = parameter->stringOutputFolder +
-                                                    ":..Find. Folder==>" +
-                                                    entry.absoluteFilePath() + "\n";
-                    parameter->folderCount++;
-                }
-            }
-            // 递归遍历子目录
-            searchStr(entry.absoluteFilePath(), searchString);
-        }
-    }
-
-    return 0;
 }
 //------------------------------------------------
 KtCode KtdAutoCodeCore::sort() {
