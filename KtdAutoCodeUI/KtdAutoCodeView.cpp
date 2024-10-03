@@ -70,7 +70,7 @@ KtdAutoCodeView::~KtdAutoCodeView() {
 //-------------------------------------------------------
 int KtdAutoCodeView::build() {
     if (nullptr != _center) return _build;
-    KT_INSIDE_LOG();
+    //  KT_INSIDE_LOG();
 
     // only create once
     KtdBaseView::_headerHeight = 35;
@@ -278,7 +278,7 @@ void KtdAutoCodeView::onOutputPaste() {
 }
 //-------------------------------------------
 void KtdAutoCodeView::onPanelPropertyChanged() {
-    KT_INSIDE_LOG();
+    //  KT_INSIDE_LOG();
 
     this->updateTablePanel(); // update image area
 }
@@ -385,7 +385,7 @@ void KtdAutoCodeView::togglePropertyPanel(QString iid) {
 //---------------------------------------------------------
 int KtdAutoCodeView::UpdateDialog() {
     if (!parameter) return KT_E_POINTER;
-    KT_INSIDE_LOG();
+    //  KT_INSIDE_LOG();
 
     if (!_primarySideBar) return 1234567;
 
@@ -403,21 +403,21 @@ int KtdAutoCodeView::UpdateDialog() {
 }
 //-----------------------------------------------------------------
 KtCode KtdAutoCodeView::updateTablePanel() {
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
     KtCode code = _panelTable->UpdateDialog();
 
     return code;
 }
 //-----------------------------------------------------------------
 KtCode KtdAutoCodeView::updateConfigFilePanel() {
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
     _panelConfigFiles->setParameter(parameter);
     KtCode code = _panelConfigFiles->UpdateDialog();
     return code;
 }
 //-----------------------------------------------------------------
 int KtdAutoCodeView::UpdateInfos() {
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
     return 0;
 }
 //-----------------------------------------------------------------

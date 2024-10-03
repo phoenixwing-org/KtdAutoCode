@@ -247,12 +247,12 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onApply() {
-    // KT_INSIDE_LOG();
-    // cn.kt.doc.AutoCode.Table.Apply
-    QString msg = "cn.kt.doc.AutoCode.Table.Apply";
-    msg         = msg + core->configToJson();
-    emit sendOutputStr(msg);
-    return 0;
+    if (!core) return KT_E_POINTER;
+    int code = core->update_auto_code(); // core's
+
+    // message
+    emit    sendOutputStr(QString::fromUtf8(core->process_message());
+    return code;
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onClone() {
@@ -419,11 +419,7 @@ int KtdAutoCodeCmd::onReplace(bool isReplace) {
     int code = core->folderFileTextReplace(isReplace); // 替换 or 搜索
 
     // 输出信息
-    QString Type = isReplace ? "Replace" : "Search";
-    QString msg  = QString::fromUtf8(core->process_message());
-    msg          = msg + QString("\r\n==>%2 finished! code = %3").arg(Type).arg(code);
-
-    emit sendOutputStr(msg);
+    emit sendOutputStr(QString::fromUtf8(core->process_message()));
     return code;
 }
 //---------------------------------------------------------------
@@ -437,9 +433,8 @@ int KtdAutoCodeCmd::onSave() {
     QString filePath = parameter->CurrentFolder + "/" + parameter->CurrentFile;
     int     code     = core->configOfClassSave(filePath);
 
-    QString msg = QString("==>Save finished! code = %1").arg(code);
-
-    emit sendOutputStr(msg);
+    // 输出信息
+    emit sendOutputStr(QString::fromUtf8(core->process_message()));
     return code;
 }
 //--------------------------------------------------

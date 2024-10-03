@@ -60,7 +60,7 @@ public:
     /**
      * @brief config from json
      */
-    QString configToJson() const;
+    int configToJson(QString& jsonStr) const;
 
     /**
      * @brief checkout the file list
@@ -133,6 +133,11 @@ public:
      * @return error code
      */
     KtCode sort();
+
+    /**
+     * @brief update auto code
+     */
+    KtCode update_auto_code();
 
 public:
     KtdAutoCodeParam_spr parameter; // parameter pointer

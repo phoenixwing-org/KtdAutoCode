@@ -189,6 +189,7 @@ KtCode KtdAutoCodeCore::configOfAppSave(KtinError* err) {
 //--------------------------------------------------------------------
 KtCode KtdAutoCodeCore::configOfClassSave(const QString& filePath, KtinError* err) {
     if (!parameter) return KT_E_INVALIDARG;
+
     QString filePathTarget = filePath;
     { // 获取配置文件路径
         QFileInfo fileInfo(filePath);
@@ -214,7 +215,8 @@ KtCode KtdAutoCodeCore::configOfClassSave(const QString& filePath, KtinError* er
         return KT_E_FILE_OPEN;
     }
 
-    QString jsonString = configToJson(); // 紧凑格式json字符串
+    QString jsonString;
+    int     code = configToJson(jsonString); // 紧凑格式json字符串
 
     // QByteArray data = doc.toJson(QJsonDocument::Indented); // 非紧凑格式json
     //  if (0 > fileToWrite.write(data)) {
@@ -229,8 +231,11 @@ KtCode KtdAutoCodeCore::configOfClassSave(const QString& filePath, KtinError* er
     return 0;
 }
 //--------------------------------------------------------------------
-QString KtdAutoCodeCore::configToJson() const {
-    if (!parameter) return "{}";
+int KtdAutoCodeCore::configToJson(QString& jsonStr) const {
+    if (!parameter) {
+        jsonStr = "{}";
+        return 0;
+    }
 
     // serialize the data into json
     QJsonObject jsRoot{{"type", "100106"},
@@ -295,9 +300,10 @@ QString KtdAutoCodeCore::configToJson() const {
     jsRoot.insert("headers", headersArray);
     jsRoot.insert("data", dataArray);
 
-    QJsonDocument doc(jsRoot); // doc
+    QJsonDocument doc(jsRoot);                    // doc
+    jsonStr = doc.toJson(QJsonDocument::Compact); // 紧凑格式json字符串
 
-    return doc.toJson(QJsonDocument::Compact); // 紧凑格式json字符串
+    return 0;
 }
 //------------------------------------------------------------------
 QStringList KtdAutoCodeCore::checkoutFileList(const QString&     folder_path,
@@ -410,11 +416,12 @@ KtCode KtdAutoCodeCore::folderFileTextReplace(bool isReplace) {
     bool isFileRename   = parameter->ControlReplace & 1 << 1;
     bool isTextReplace  = parameter->ControlReplace & 1 << 2;
 
-    _codeCli->setTextControl(isFileRename, isTextReplace, isFolderRename); // set text control
+    // set text control
+    _codeCli->setTextControl(isFileRename, isTextReplace, isFolderRename);
 
     // replace file
     code = _codeCli->folder_text_replace(parameter->SearchStr.toUtf8().constData(),
-                                         parameter->ReplaceStr.toUtf8().constData(), true);
+                                         parameter->ReplaceStr.toUtf8().constData(), isReplace);
 
     return code;
 }
@@ -541,4 +548,24 @@ KtCode KtdAutoCodeCore::sort() {
     parameter->spModelMain->setModelBackend(itemsSwap);
 
     return 0;
+}
+
+//------------------------------------------------
+KtCode KtdAutoCodeCore::update_auto_code() {
+    if (!parameter) return KT_E_POINTER;
+    _codeCli->message_clear();
+
+    // get json string
+    QString jsonStr;
+    int     code = configToJson(jsonStr); // get json
+    if (code) return code;
+
+    // 解析json
+    code = _codeCli->parse_control_json(jsonStr.toUtf8().constData());
+    if (code) return code;
+
+    // 执行
+    code = _codeCli->update_auto_code();
+
+    return code;
 }
