@@ -260,14 +260,6 @@ public:
     int ControlOutput;
 
     /**
-     * @brief Output List
-     * @author LinLZ
-     * @date 2024-9-28
-     * @id 25
-     */
-    QStringList outputList;
-
-    /**
      * @brief Recent Folders
      * @author Kuntai
      * @date 2023-12-02

@@ -57,7 +57,6 @@ KtdAutoCodeParam::KtdAutoCodeParam(QObject* parent)
     , stringOutputText() // 22
     , flagTableChanged(0) // 23
     , ControlOutput(0) // 24
-    , outputList() // 25
     , RecentFolders() // 100
     , fileList() // 101
 
@@ -98,7 +97,6 @@ KtdAutoCodeParam::~KtdAutoCodeParam() {
     // stringOutputText = ""; // 22
     // flagTableChanged = 0; // 23
     // ControlOutput = 0; // 24
-    // outputList = ""; // 25
     // RecentFolders = ""; // 100
     // fileList = ""; // 101
 
@@ -140,7 +138,6 @@ KtdAutoCodeParam& KtdAutoCodeParam::operator=(const KtdAutoCodeParam& iOriginal)
     stringOutputText = iOriginal.stringOutputText; // 22
     flagTableChanged = iOriginal.flagTableChanged; // 23
     ControlOutput = iOriginal.ControlOutput; // 24
-    outputList = iOriginal.outputList; // 25
     RecentFolders = iOriginal.RecentFolders; // 100
     fileList = iOriginal.fileList; // 101
 

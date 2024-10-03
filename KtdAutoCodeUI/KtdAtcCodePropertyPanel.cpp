@@ -151,18 +151,18 @@ int KtdAtcCodePropertyPanel::UpdateDialog() {
     // 7, suffixList, ,NO ACTION, ,0
 
     // 8, SearchStr, 
-    // ui->lineEditSearchStr->setText( parameter->SearchStr);
+    ui->lineEditSearchStr->setText( parameter->SearchStr);
 
     // 9, ReplaceStr, 
-    // ui->lineEditReplaceStr->setText( parameter->ReplaceStr);
+    ui->lineEditReplaceStr->setText( parameter->ReplaceStr);
 
     // 10, IsSingleSuffix, ,NO ACTION, QCheckBox,0
 
     // 11, ControlReplace, 
-    // ui->checkBoxControlReplace0->setChecked( parameter->ControlReplace & (1<<0));
-    // ui->checkBoxControlReplace1->setChecked( parameter->ControlReplace & (1<<1));
-    // ui->checkBoxControlReplace2->setChecked( parameter->ControlReplace & (1<<2));
-    // ui->checkBoxControlReplace3->setChecked( parameter->ControlReplace & (1<<3));
+    ui->checkBoxControlReplace0->setChecked( parameter->ControlReplace & (1<<0));
+    ui->checkBoxControlReplace1->setChecked( parameter->ControlReplace & (1<<1));
+    ui->checkBoxControlReplace2->setChecked( parameter->ControlReplace & (1<<2));
+    ui->checkBoxControlReplace3->setChecked( parameter->ControlReplace & (1<<3));
 
     // 12, spModelMain, ,NO ACTION, ,0
 
@@ -189,10 +189,8 @@ int KtdAtcCodePropertyPanel::UpdateDialog() {
     // 23, flagTableChanged, ,NO ACTION, ,0
 
     // 24, ControlOutput, 
-    // ui->checkBoxControlOutput0->setChecked( parameter->ControlOutput & (1<<0));
-    // ui->checkBoxControlOutput1->setChecked( parameter->ControlOutput & (1<<1));
-
-    // 25, outputList, ,NO ACTION, ,0
+    ui->checkBoxControlOutput0->setChecked( parameter->ControlOutput & (1<<0));
+    ui->checkBoxControlOutput1->setChecked( parameter->ControlOutput & (1<<1));
 
     // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
@@ -240,19 +238,19 @@ int KtdAtcCodePropertyPanel::UpdateInfos() {
     // 7, suffixList, ,NO ACTION, ,0
 
     // 8, SearchStr, 
-    // parameter->SearchStr = ui->lineEditSearchStr->text();
+    parameter->SearchStr = ui->lineEditSearchStr->text();
 
     // 9, ReplaceStr, 
-    // parameter->ReplaceStr = ui->lineEditReplaceStr->text();
+    parameter->ReplaceStr = ui->lineEditReplaceStr->text();
 
     // 10, IsSingleSuffix, ,NO ACTION, QCheckBox,0
 
     // 11, ControlReplace, 
-    // parameter->ControlReplace=0;
-    // if (ui->checkBoxControlReplace0->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<0); }
-    // if (ui->checkBoxControlReplace1->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<1); }
-    // if (ui->checkBoxControlReplace2->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<2); }
-    // if (ui->checkBoxControlReplace3->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<3); }
+    parameter->ControlReplace=0;
+    if (ui->checkBoxControlReplace0->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<0); }
+    if (ui->checkBoxControlReplace1->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<1); }
+    if (ui->checkBoxControlReplace2->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<2); }
+    if (ui->checkBoxControlReplace3->isChecked()) { parameter->ControlReplace = parameter->ControlReplace | (1<<3); }
 
 
     // 12, spModelMain, ,NO ACTION, ,0
@@ -280,11 +278,10 @@ int KtdAtcCodePropertyPanel::UpdateInfos() {
     // 23, flagTableChanged, ,NO ACTION, ,0
 
     // 24, ControlOutput, 
-    // parameter->ControlOutput=0;
-    // if (ui->checkBoxControlOutput0->isChecked()) { parameter->ControlOutput = parameter->ControlOutput | (1<<0); }
-    // if (ui->checkBoxControlOutput1->isChecked()) { parameter->ControlOutput = parameter->ControlOutput | (1<<1); }
+    parameter->ControlOutput=0;
+    if (ui->checkBoxControlOutput0->isChecked()) { parameter->ControlOutput = parameter->ControlOutput | (1<<0); }
+    if (ui->checkBoxControlOutput1->isChecked()) { parameter->ControlOutput = parameter->ControlOutput | (1<<1); }
 
-    // 25, outputList, ,NO ACTION, ,0
 
     // 100, RecentFolders, ,NO ACTION, QComboBox,0
 

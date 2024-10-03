@@ -259,9 +259,7 @@ void KtdAutoCodeView::onFooterMessage(const QString& footerStr) {
 }
 //-------------------------------------------
 void KtdAutoCodeView::onOutputClear() {
-    // if (parameter) {
-    //     parameter->outputList.clear(); // 清空
-    // }
+
     _panelOutput->messageClear();
 }
 //-------------------------------------------
