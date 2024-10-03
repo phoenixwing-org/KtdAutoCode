@@ -117,7 +117,6 @@ void KtdAtcConfigFilesPanel::onValueChanged() {
     emit valueChanged();  // send signal
     // onAction("cn.kt.doc.AutoCode.Project.List", ""); // 自动更新列表
     //  SetAcceptOnNotifyOfValueChange(true);            // reconnect
-    qDebug() << parameter->json(); // for debug values
 }
 //----------------------------------------
 void KtdAtcConfigFilesPanel::showMessage(const QString& msg) {
@@ -125,7 +124,7 @@ void KtdAtcConfigFilesPanel::showMessage(const QString& msg) {
 }
 //-----------------------------------------------
 void KtdAtcConfigFilesPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
 
     if (isConnect) {
         connect(ui->comboBoxRecentFolders, SIGNAL(currentIndexChanged(int)), this,
@@ -142,7 +141,7 @@ void KtdAtcConfigFilesPanel::setParameter(KtdAutoCodeParam_spr& smart) {
 //----------------------------------------
 int KtdAtcConfigFilesPanel::UpdateDialog() {
     if (nullptr == parameter) return 0;
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
 
     // //===========================================
     // // Kt Auto Code: Param Update QT Dialog
@@ -156,29 +155,29 @@ int KtdAtcConfigFilesPanel::UpdateDialog() {
 
     // // 2, CurrentFile, ,NO ACTION, ,0
 
-    // // 3, NamePrefix, 
+    // // 3, NamePrefix,
     // ui->lineEditNamePrefix->setText( parameter->NamePrefix);
 
-    // // 4, NameMiddle, 
+    // // 4, NameMiddle,
     // ui->lineEditNameMiddle->setText( parameter->NameMiddle);
 
-    // // 5, NameSpace, 
+    // // 5, NameSpace,
     // ui->lineEditNameSpace->setText( parameter->NameSpace);
 
-    // // 6, AppendFunction, 
+    // // 6, AppendFunction,
     // ui->comboBoxAppendFunction->setEditText(parameter->AppendFunction);
 
     // // 7, suffixList, ,NO ACTION, ,0
 
-    // // 8, SearchStr, 
+    // // 8, SearchStr,
     // ui->lineEditSearchStr->setText( parameter->SearchStr);
 
-    // // 9, ReplaceStr, 
+    // // 9, ReplaceStr,
     // ui->lineEditReplaceStr->setText( parameter->ReplaceStr);
 
     // // 10, IsSingleSuffix, ,NO ACTION, QCheckBox,0
 
-    // // 11, ControlReplace, 
+    // // 11, ControlReplace,
     // ui->checkBoxControlReplace0->setChecked( parameter->ControlReplace & (1<<0));
     // ui->checkBoxControlReplace1->setChecked( parameter->ControlReplace & (1<<1));
     // ui->checkBoxControlReplace2->setChecked( parameter->ControlReplace & (1<<2));
@@ -192,7 +191,7 @@ int KtdAtcConfigFilesPanel::UpdateDialog() {
 
     // // 15, flagTableChanged, ,NO ACTION, ,0
 
-    // // 16, ControlOutput, 
+    // // 16, ControlOutput,
     // ui->checkBoxControlOutput0->setChecked( parameter->ControlOutput & (1<<0));
     // ui->checkBoxControlOutput1->setChecked( parameter->ControlOutput & (1<<1));
 

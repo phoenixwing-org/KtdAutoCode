@@ -58,6 +58,11 @@ public:
     KtCode configOfClassSave(const QString& filePath, KtinError* err = nullptr);
 
     /**
+     * @brief config from json
+     */
+    QString configToJson() const;
+
+    /**
      * @brief checkout the file list
      * @param folder_path the folder path
      * @param file_extensions the file extensions

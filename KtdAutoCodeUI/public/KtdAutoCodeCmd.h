@@ -135,6 +135,13 @@ public slots:
     virtual int onAction(const QString& iid, const QString& value = "") override;
 
     /**
+     * @brief apply
+     *
+     * @return int error code
+     */
+    int onApply();
+
+    /**
      * @brief paste item
      *
      * @return int error code

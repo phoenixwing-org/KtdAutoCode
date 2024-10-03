@@ -75,9 +75,6 @@ void KtdAtcFindReplacePanel::onValueChanged() {
     if (nullptr == parameter) return; // check
     this->UpdateInfos();              // get values
     this->UpdateDialog();             // refresh dialog
-    // emit valueChanged();              // send signal
-
-    qDebug() << parameter->json(); // for debug values
 }
 //----------------------------------------
 void KtdAtcFindReplacePanel::showMessage(const QString& msg) {
@@ -93,7 +90,7 @@ void KtdAtcFindReplacePanel::setParameter(KtdAutoCodeParam_spr& smart) {
 //----------------------------------------
 int KtdAtcFindReplacePanel::UpdateDialog() {
     if (nullptr == parameter) return 0;
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
     SetAcceptOnNotifyOfValueChange(false); // disconnect
 
 #if 0

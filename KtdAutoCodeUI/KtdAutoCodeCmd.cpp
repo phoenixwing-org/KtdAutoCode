@@ -236,6 +236,9 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Output.Clear")) {
         onOutputClear(); // Paste output
     }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Apply")) {
+        onApply(); // on Apply
+    }
     else {
         spdlog::error("Error: No Action for  [{0}].", iid.toLocal8Bit().constData());
         return KT_E_INVALIDARG;
@@ -243,8 +246,17 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     return 0;
 }
 //---------------------------------------------------------------
+int KtdAutoCodeCmd::onApply() {
+    // KT_INSIDE_LOG();
+    // cn.kt.doc.AutoCode.Table.Apply
+    QString msg = "cn.kt.doc.AutoCode.Table.Apply";
+    msg         = msg + core->configToJson();
+    emit sendOutputStr(msg);
+    return 0;
+}
+//---------------------------------------------------------------
 int KtdAutoCodeCmd::onClone() {
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
     if (!parameter) return KT_E_POINTER;
     if (!core) return KT_E_POINTER;
     if (parameter->selectedRow < 0 || parameter->selectedRow >= parameter->spModelMain->rowCount())
@@ -254,7 +266,7 @@ int KtdAutoCodeCmd::onClone() {
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onCopy() {
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
     if (!parameter) return KT_E_POINTER;
     if (!core) return KT_E_POINTER;
     if (parameter->selectedRow < 0 || parameter->selectedRow >= parameter->spModelMain->rowCount())
@@ -264,7 +276,7 @@ int KtdAutoCodeCmd::onCopy() {
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onDelete() {
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
     if (!parameter) return KT_E_POINTER;
     if (!core) return KT_E_POINTER;
     core->deleteItem(parameter->selectedRow);
@@ -272,7 +284,7 @@ int KtdAutoCodeCmd::onDelete() {
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onInsert() {
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
     if (!core) return KT_E_POINTER;
     emit sendInsertItem();
     return 0;
@@ -297,7 +309,7 @@ int KtdAutoCodeCmd::onLoadModelFile(const QString& filePath) {
 int KtdAutoCodeCmd::onMoveTableItems(int direction) {
     // direction 0:up -1:down
     if (!parameter) return KT_E_POINTER;
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
     emit sendDirection(direction);
 
     return 0;
@@ -345,7 +357,7 @@ int KtdAutoCodeCmd::onOpenCurrentFile() {
 //--------------------------------------------------
 int KtdAutoCodeCmd::onLoadConfig() {
     if (!core) return KT_E_POINTER;
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
 
     core->configOfAppRead(); // 读取APP 用户配置
     parameter->dump(false);  // 不打印列表
@@ -354,7 +366,7 @@ int KtdAutoCodeCmd::onLoadConfig() {
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onOpen() {
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
 
     // user current folder
     QString folderPath = parameter->CurrentFolder;
@@ -383,19 +395,19 @@ int KtdAutoCodeCmd::onOpen() {
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onOutputClear() {
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
     emit sendOutputClear();
     return 0;
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onOutputCopy() {
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
     emit sendOutputCopy();
     return 0;
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onOutputPaste() {
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
     emit sendOutputPaste();
     return 0;
 }
@@ -416,7 +428,7 @@ int KtdAutoCodeCmd::onReplace(bool isReplace) {
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onSave() {
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
     if (!core) return KT_E_POINTER;
 
     // core->calculate(); // 仅供测试CLI调用VB
@@ -436,7 +448,7 @@ void KtdAutoCodeCmd::onShowPrimarySideBar() {
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onSort() {
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
     if (!core) return KT_E_POINTER;
 
     KtCode err = core->sort();
@@ -445,7 +457,7 @@ int KtdAutoCodeCmd::onSort() {
 }
 //------------------------------------------------
 void KtdAutoCodeCmd::onUpdateModel() {
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
     // load data in model
     if (parameter) {
         parameter->dump();

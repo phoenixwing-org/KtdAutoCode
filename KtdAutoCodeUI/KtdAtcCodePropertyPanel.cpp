@@ -88,8 +88,6 @@ void KtdAtcCodePropertyPanel::onValueChanged() {
     this->UpdateInfos();              // get values
     this->UpdateDialog();             // refresh dialog
     emit valueChanged();              // send signal
-
-    qDebug() << parameter->json(); // for debug values
 }
 //----------------------------------------
 void KtdAtcCodePropertyPanel::showMessage(const QString& msg) {

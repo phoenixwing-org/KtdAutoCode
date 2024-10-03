@@ -28,7 +28,7 @@ KtinFileLoader::~KtinFileLoader() {
 //------------------------------------------------------
 void KtinFileLoader::asyncLoad(const QString& filePath) {
     if (filePath.length() <= 0) return;
-    KT_INSIDE_LOG();
+    // KT_INSIDE_LOG();
     // This is to avoid multiple loading in parallel
     if (nullptr != _file) {
         qDebug() << "Previous file loading is still in progress. Try later.";
