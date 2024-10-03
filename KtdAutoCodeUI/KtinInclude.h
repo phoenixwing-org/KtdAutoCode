@@ -13,6 +13,7 @@
 #include "../KtdAutoCodeItf/public/KtdAutoCodeParam.h"
 #include "../KtdAutoCodeItf/public/KtdAutoCodeTableModel.h"
 #include "KtCoreDefine.h"
+#include "KtTimer.h"
 #include "KtdAutoCodeDefine.h"
 
 // 3rd

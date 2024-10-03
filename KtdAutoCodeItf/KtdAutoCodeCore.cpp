@@ -27,7 +27,7 @@
 #include "public/KtinError.h"
 
 // cli header
-#include "KtAutoCodeItf.h"
+#include "KtaAutoCodeCli.h"
 
 // 3rd
 #include "spdlog/spdlog.h"
@@ -39,11 +39,15 @@
 //------------------------------------------------
 KtdAutoCodeCore::KtdAutoCodeCore()
     : parameter(NULL)
-    , _pretreat(1000) {
+    , _pretreat(1000)
+    , _codeCli(nullptr) {
     // KT_INSIDE_LOG();
+    _codeCli = std::make_shared<KtaAutoCodeCli>();
 }
 //------------------------------------------------
 KtdAutoCodeCore::~KtdAutoCodeCore() {
+    _codeCli = nullptr;
+
     // KTSetNULL(parameter); // outside
 }
 //------------------------------------------------
@@ -426,33 +430,32 @@ KtCode KtdAutoCodeCore::exchangeData(int row1, int row2) {
 //-------------------------------------------------
 KtCode KtdAutoCodeCore::folderFileTextReplace(bool isReplace) {
     if (!parameter) return KT_E_POINTER;
+    if (!_codeCli) return KT_E_POINTER;
+    spdlog::info(__FUNCTION__ " ({0})", isReplace);
 
     KtCode code = 0;
-    KtAc::setCurrentFolder(parameter->CurrentFolder.toLocal8Bit().constData()); // set folder
+    // 设置文件夹
+    _codeCli->setCurrentFolder(parameter->CurrentFolder.toLocal8Bit().constData()); // set folder
 
+    // 设置文本控制
     bool isFolderRename = parameter->ControlReplace & 1 << 0;
     bool isFileRename   = parameter->ControlReplace & 1 << 1;
     bool isTextReplace  = parameter->ControlReplace & 1 << 2;
 
-    // 普通打印
-    spdlog::info("Welcome to KtdAutoCodeCore::folderFileTextReplace(...)");
-
     // 打印多个参数
-    spdlog::info("source is [{0}], Target is [{1}]..",
+    spdlog::info("  search string is [{0}], target string is [{1}]..",
                  parameter->SearchStr.toLocal8Bit().constData(),
                  parameter->ReplaceStr.toLocal8Bit().constData());
     spdlog::info("number args are Control:{0} Folder:{1},File: {2} Text:{3}..",
                  parameter->ControlReplace, isFolderRename, isFileRename, isTextReplace);
 
-    KtAc::setTextControl(isFileRename, isTextReplace, isFolderRename); // set text control
+    _codeCli->setTextControl(isFileRename, isTextReplace, isFolderRename); // set text control
 
-    code = 101211; // 待续
+    // replace file
+    code = _codeCli->folder_text_replace(parameter->SearchStr.toLocal8Bit().constData(),
+                                         parameter->ReplaceStr.toLocal8Bit().constData(), true);
 
-    // TODO replace file
-    // code = KtAc::folderFileTextReplace(parameter->SearchStr.toLocal8Bit().constData(),
-    //                                    parameter->ReplaceStr.toLocal8Bit().constData(), true);
-
-    spdlog::info("待续Return code = {0}.", code);
+    spdlog::info("   Finished. code = {0}.", code);
     return code;
 }
 //------------------------------------------------
@@ -510,6 +513,11 @@ KtCode KtdAutoCodeCore::pretreat() {
     }
     _pretreat = 1002; // unfinished
     return _pretreat;
+}
+//------------------------------------------------
+const char* KtdAutoCodeCore::process_message() const {
+    if (!_codeCli) return nullptr;
+    return _codeCli->message_get();
 }
 //------------------------------------------------
 void KtdAutoCodeCore::start(const std::unique_ptr<KtdAutoCodeItem>& lch, KtinError* err) {

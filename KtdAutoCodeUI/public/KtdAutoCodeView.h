@@ -312,6 +312,7 @@ private:
     KtdAtcTablePanel*        _panelTable{nullptr};        // Panel table
     KtdAtcCodePropertyPanel* _panelCodeProperty{nullptr}; // Panel Property
     KtdAtcFindReplacePanel*  _panelFindReplace{nullptr};  // Panel Control
-    KtdAtcConfigFilesPanel*  _panelConfigFiles{nullptr};  // Panel tool check
+    KtdAtcConfigFilesPanel*  _panelConfigFiles{nullptr};
+    // Panel tool check
 };
 #endif

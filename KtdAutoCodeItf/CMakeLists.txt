@@ -68,7 +68,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
   Qt5::Core Qt5::Widgets
   KtCore
   KtdBase
-  KtAutoCodeItf
+  KtaAutoCodeCli
 )
 
 message("<<============END KtdAutoCodeItf/" ${PROJECT_NAME} " ===================" )

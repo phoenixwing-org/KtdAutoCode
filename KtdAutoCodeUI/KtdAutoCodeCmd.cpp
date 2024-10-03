@@ -15,6 +15,7 @@
 
 // Kt
 #include "KtLicense.h"
+#include "KtTimer.h"
 #include "KtdAutoCodeCmd.h"
 #include "KtdAutoCodeUI.h"
 #include "KtdAutoCodeView.h"
@@ -401,19 +402,16 @@ int KtdAutoCodeCmd::onOutputPaste() {
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onReplace(bool isReplace) {
     if (!core) return KT_E_POINTER;
-    spdlog::info("=========================");
-    spdlog::info(__FUNCTION__ " ({0})", isReplace);
+    dialog->UpdateInfos();
 
     int code = core->folderFileTextReplace(isReplace); // 替换 or 搜索
 
     // 输出信息
-    emit sendOutputStr(parameter->stringOutput);
-    if (isReplace)
-        emit sendOutputStr(QString("==>Replace finished! code = %1").arg(code));
-    else
-        emit sendOutputStr(QString("==>Search finished! code = %1").arg(code));
+    QString Type = isReplace ? "Replace" : "Search";
+    QString msg  = core->process_message();
+    msg          = msg + QString("\r\n==>%2 finished! code = %3").arg(Type).arg(code);
 
-    parameter->stringOutput.clear();
+    emit sendOutputStr(msg);
     return code;
 }
 //---------------------------------------------------------------
@@ -425,7 +423,12 @@ int KtdAutoCodeCmd::onSave() {
     parameter->flagTableChanged = 0;
 
     QString filePath = parameter->CurrentFolder + "/" + parameter->CurrentFile;
-    return core->configOfClassSave(filePath);
+    int     code     = core->configOfClassSave(filePath);
+
+    QString msg = QString("==>Save finished! code = %1").arg(code);
+
+    emit sendOutputStr(msg);
+    return code;
 }
 //--------------------------------------------------
 void KtdAutoCodeCmd::onShowPrimarySideBar() {

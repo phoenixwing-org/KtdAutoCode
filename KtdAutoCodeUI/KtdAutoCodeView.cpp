@@ -259,29 +259,24 @@ void KtdAutoCodeView::onFooterMessage(const QString& footerStr) {
 }
 //-------------------------------------------
 void KtdAutoCodeView::onOutputClear() {
-    if (parameter) {
-        parameter->outputList.clear(); // 清空
-    }
-    _panelOutput->setTextBox("");
+    // if (parameter) {
+    //     parameter->outputList.clear(); // 清空
+    // }
+    _panelOutput->messageClear();
 }
 //-------------------------------------------
 void KtdAutoCodeView::onOutputStr(const QString& outputStr) {
-    if ((parameter->ControlOutput & (1 << 0)) == (1 << 0)) {
-        parameter->outputList.clear(); // 清空
-    }
-    _panelOutput->setTextBox(outputStr);
+    if ((parameter->ControlOutput & (1 << 0)) == (1 << 0)) _panelOutput->messageClear(); // 清空
+    _panelOutput->messageAppendLine(outputStr);
 }
 //-------------------------------------------
 void KtdAutoCodeView::onOutputCopy() {
-    QString     text      = _panelOutput->getTextBox();
-    QClipboard* clipboard = QApplication::clipboard();
-    clipboard->setText(text);
+    if (_panelOutput) _panelOutput->copyToClipboard();
 }
 //-------------------------------------------
 void KtdAutoCodeView::onOutputPaste() {
     QClipboard* clipboard = QApplication::clipboard();
-    QString     text      = clipboard->text();
-    _panelOutput->setTextBox(text);
+    if (_panelOutput) _panelOutput->messageAppendLine(clipboard->text());
 }
 //-------------------------------------------
 void KtdAutoCodeView::onPanelPropertyChanged() {

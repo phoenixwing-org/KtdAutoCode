@@ -21,6 +21,7 @@
 #include "KtdAutoCodeParam.h"
 
 struct KtinError;
+class KtaAutoCodeCli;
 
 /**
  * @brief Class KtdAutoCodeCore
@@ -117,6 +118,12 @@ public:
     KtCode pretreat();
 
     /**
+     * @brief get process message
+     * @return message
+     */
+    const char* process_message() const;
+
+    /**
      * @brief search string from folder/file name/file content
      * @param searchPath search path
      * @param searchString search string
@@ -142,6 +149,7 @@ public:
     KtdAutoCodeParam_spr parameter; // parameter pointer
 
 private:
-    KtCode _pretreat; // pretreat
+    KtCode                          _pretreat; // pretreat
+    std::shared_ptr<KtaAutoCodeCli> _codeCli;  // cli pointer
 };
 #endif

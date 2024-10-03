@@ -41,14 +41,24 @@ public:
 
 public:
     /**
+     * @brief append message line
+     */
+    void messageAppendLine(const QString& text);
+
+    /**
+     * @brief clear message
+     */
+    void messageClear();
+
+    /**
      * @brief initial
      */
     virtual KtCode build() override;
 
     /**
-     * @brief get text box
+     * @brief copy to clipboard
      */
-    QString getTextBox();
+    void copyToClipboard();
 
     /**
      * @brief set set shared smart pointer
@@ -56,11 +66,6 @@ public:
      * @note
      */
     void setParameter(KtdAutoCodeParam_spr& smart);
-
-    /**
-     * @brief set text box
-     */
-    void setTextBox(QString text = "");
 
     /** @brief Update Params From Dialog */
     virtual int UpdateInfos() override;
