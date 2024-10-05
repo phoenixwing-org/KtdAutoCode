@@ -251,7 +251,7 @@ int KtdAutoCodeCmd::onApply() {
     int code = core->update_auto_code(); // core's
 
     // message
-    emit    sendOutputStr(QString::fromUtf8(core->process_message());
+    emit sendOutputStr(QString::fromUtf8(core->process_message()));
     return code;
 }
 //---------------------------------------------------------------

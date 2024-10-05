@@ -560,12 +560,10 @@ KtCode KtdAutoCodeCore::update_auto_code() {
     int     code = configToJson(jsonStr); // get json
     if (code) return code;
 
-    // 解析json
-    code = _codeCli->parse_control_json(jsonStr.toUtf8().constData());
-    if (code) return code;
+    _codeCli->setCurrentFolder(parameter->CurrentFolder.toUtf8().constData()); // set folder
 
     // 执行
-    code = _codeCli->update_auto_code();
+    code = _codeCli->update_auto_code(jsonStr.toUtf8().constData());
 
     return code;
 }
