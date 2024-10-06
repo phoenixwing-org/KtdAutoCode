@@ -6,5 +6,6 @@
     <file alias="cn.kt.doc.AutoCode.View.Toggle.Primary.svg">../image/cn.kt.doc.AutoCode.Panel.Toggle.Primary.svg</file>
     <file alias="cn.kt.doc.AutoCode.View.Toggle.Down.svg">../image/cn.kt.doc.AutoCode.Panel.Toggle.Down.svg</file>
     <file alias="cn.kt.doc.AutoCode.View.Toggle.Right.svg">../image/cn.kt.doc.AutoCode.Panel.Toggle.Right.svg</file>
+    <file alias="cn.kt.doc.logo.svg">../image/cn.kt.doc.logo.svg</file>
   </qresource>
 </RCC>

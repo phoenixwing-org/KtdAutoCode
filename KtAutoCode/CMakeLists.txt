@@ -16,6 +16,14 @@ set(CMAKE_AUTORCC ON)
 IF (NOT (WIN32)) # windows 
   message(FATAL_ERROR "This app is only for win32!")
 ENDIF () 
+if(WIN32)
+#源字符集指的是cpp文件中字符串的编码方式
+add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/source-charset:utf-8>")
+
+#执行字符集指的是exe文件中字符串的编码方式
+add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/execution-charset:utf-8>")
+ 
+endif()
 
 # 查找Qt库
 find_package(Qt5 COMPONENTS Widgets Core REQUIRED)

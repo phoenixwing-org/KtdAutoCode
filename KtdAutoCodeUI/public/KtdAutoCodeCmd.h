@@ -256,6 +256,11 @@ public slots:
     void onShowPrimarySideBar();
 
     /**
+     * @brief on Show Dialog VB
+     */
+    int onShowDialog(int type);
+
+    /**
      * @brief sort the ID
      *
      * @return int error code

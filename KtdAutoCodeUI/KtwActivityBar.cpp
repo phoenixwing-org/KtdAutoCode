@@ -10,6 +10,7 @@
 #include <QDebug>
 #include <QDir>
 #include <QHBoxLayout>
+#include <QLabel>
 #include <QToolButton>
 
 // Kt
@@ -52,8 +53,23 @@ KtCode KtwActivityBar::build(const char* iid) {
     connect(this, SIGNAL(sendPrimarySideBarHide(bool, QString)), toolbar,
             SIGNAL(sendPrimarySideBarHide(bool, QString)));
 
+    // icon
+    // QIcon icon1;
+    // QSize size1 = QSize(16, 16);
+    // icon1.addFile(":/icon/cn.kt.doc.logo.svg", size1);
+    // // QLabel* label = new QLabel();
+
+    QLabel* label = new QLabel(this);
+    label->setObjectName(QString::fromUtf8("label"));
+    label->setPixmap(QPixmap(QString::fromUtf8(":/icon/cn.kt.doc.logo.svg")));
+    // QLabel* icon_label = new QLabel();
+    // icon_label->setFixedSize(24, 24);
+    // icon_label->set(QPixmap(Ktd::getPathImage(_icon))); // 设置图标路径
+    // icon_label->setStyleSheet("border: none;");
+
     layout->addWidget(toolbar);
     layout->addStretch();
+    layout->addWidget(label);
     layoutV->addLayout(layout);
 
     // 垂直方向空间

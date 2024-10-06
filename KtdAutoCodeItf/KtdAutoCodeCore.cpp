@@ -487,6 +487,16 @@ const char* KtdAutoCodeCore::process_message() const {
     return _codeCli->message_get();
 }
 //------------------------------------------------
+int KtdAutoCodeCore::showDialog(int type) {
+    if (parameter)
+        _codeCli->setCurrentFolder(parameter->CurrentFolder.toUtf8().constData()); // set folder
+
+    int code = _codeCli->show_dialog((KtaAutoCodeCli::DialogType)type);
+    // fun 2
+    qDebug() << __FUNCTION__ << "(), code=" << code;
+    return code;
+}
+//------------------------------------------------
 KtCode KtdAutoCodeCore::sort() {
     if (!parameter) return KT_E_POINTER;
     // KT_INSIDE_LOG();

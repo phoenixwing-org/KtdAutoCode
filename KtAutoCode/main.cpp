@@ -38,7 +38,7 @@ int main(int argc, char* argv[]) {
 
     // windows title
     // default windows title
-    cmd.giveMyView()->setWindowTitle(QObject::tr("Kt Auto Code"));
+    cmd.giveMyView()->setWindowTitle(QString::fromUtf8("锟钛 / 自动代码 (Kt Auto Code)"));
 
     return app.exec();
 }

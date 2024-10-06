@@ -129,6 +129,12 @@ public:
     const char* process_message() const;
 
     /**
+     * @brief remove Files
+     * @return count
+     */
+    int showDialog(int type);
+
+    /**
      * @brief sort the ID
      * @return error code
      */

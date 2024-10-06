@@ -29,6 +29,20 @@
 // inside
 #include "KtinInclude.h"
 
+KtdAutoCodeView* g_dialog = nullptr; // 公共变量
+
+/**
+ * @brief 自定义消息处理程序
+ * @param[in] type message type
+ * @param[in] context context
+ * @param[in] msg message
+ */
+void myMessageOutput(QtMsgType type, const QMessageLogContext& context, const QString& msg) {
+    if (g_dialog) {
+        emit g_dialog->sendOutputStr(msg);
+    }
+}
+
 //------------------------------------------------
 KtdAutoCodeCmd::KtdAutoCodeCmd(QObject* parent)
     : KtdBaseCmd(parent)
@@ -48,6 +62,7 @@ KtdAutoCodeCmd::~KtdAutoCodeCmd() {
 
     //  delete
     KTDelete(dialog);
+    g_dialog  = nullptr;
     parameter = nullptr;
     core      = nullptr;
 
@@ -60,6 +75,7 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
 
     // dialog
     dialog            = new KtdAutoCodeView(parent);
+    g_dialog          = dialog;
     _build            = this->bind(dialog);
     dialog->parameter = parameter;
     dialog->core      = core;
@@ -74,8 +90,8 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
     KtCode code = Kt::License::authorized(141258792, 160133544);
     if (code != 0) {
         // dialog->setEnabled(false); // 将QWidget设置为不可用 //TODO:临时屏蔽
-        QMessageBox::critical(dialog, "License Error",
-                              Kt::License::message(code).str()); // 弹出错误信息
+        // QMessageBox::critical(dialog, "License Error",
+        //                       Kt::License::message(code).str()); // 弹出错误信息
     }
 
     // pass action
@@ -238,6 +254,12 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Table.Apply")) {
         onApply(); // on Apply
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.View.SettingDlg")) {
+        onShowDialog(0); // 0:SettingDlg
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.View.FolderTool")) {
+        onShowDialog(1); // 1:FolderTool
     }
     else {
         spdlog::error("Error: No Action for  [{0}].", iid.toLocal8Bit().constData());
@@ -440,6 +462,13 @@ int KtdAutoCodeCmd::onSave() {
 //--------------------------------------------------
 void KtdAutoCodeCmd::onShowPrimarySideBar() {
     dialog->togglePrimarySideBar();
+}
+//------------------------------------------------
+int KtdAutoCodeCmd::onShowDialog(int type) {
+    qDebug() << __FUNCTION__ << type;
+    if (!core) return 1; // error
+    dialog->UpdateInfos();
+    return core->showDialog(type);
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onSort() {
