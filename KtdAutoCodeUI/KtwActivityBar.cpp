@@ -53,24 +53,22 @@ KtCode KtwActivityBar::build(const char* iid) {
     connect(this, SIGNAL(sendPrimarySideBarHide(bool, QString)), toolbar,
             SIGNAL(sendPrimarySideBarHide(bool, QString)));
 
-    // icon
-    // QIcon icon1;
-    // QSize size1 = QSize(16, 16);
-    // icon1.addFile(":/icon/cn.kt.doc.logo.svg", size1);
-    // // QLabel* label = new QLabel();
+    // logo
+    // 加载原始的 Pixmap
+    QPixmap originalPixmap(":/icon/cn.kt.doc.logo.svg");
+    // 创建一个新的 QPixmap，并将其缩放为指定的大小
+    QPixmap scaledPixmap = originalPixmap.scaled(24, 24, Qt::KeepAspectRatio);
 
     QLabel* label = new QLabel(this);
     label->setObjectName(QString::fromUtf8("label"));
-    label->setPixmap(QPixmap(QString::fromUtf8(":/icon/cn.kt.doc.logo.svg")));
-    // QLabel* icon_label = new QLabel();
-    // icon_label->setFixedSize(24, 24);
-    // icon_label->set(QPixmap(Ktd::getPathImage(_icon))); // 设置图标路径
-    // icon_label->setStyleSheet("border: none;");
+    label->setPixmap(originalPixmap);
 
+    // add toolbar layout
     layout->addWidget(toolbar);
     layout->addStretch();
-    layout->addWidget(label);
     layoutV->addLayout(layout);
+    layoutV->addStretch();
+    layoutV->addWidget(label);
 
     // 垂直方向空间
     QSpacerItem* spacer = new QSpacerItem(0, 0, QSizePolicy::Fixed, QSizePolicy::Expanding);
