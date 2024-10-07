@@ -7,11 +7,13 @@
 // Qt
 #include <QCoreApplication>
 #include <QDebug>
+#include <QDesktopServices>
 #include <QDir>
 #include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QMessageBox>
+#include <QUrl>
 
 // Kt
 #include "KtLicense.h"
@@ -261,6 +263,9 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
     else if (0 == iid.compare("cn.kt.doc.AutoCode.View.FolderTool")) {
         onShowDialog(1); // 1:FolderTool
     }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.View.Help")) {
+        onOpenWebsite(); // help
+    }
     else {
         spdlog::error("Error: No Action for  [{0}].", iid.toLocal8Bit().constData());
         return KT_E_INVALIDARG;
@@ -414,6 +419,15 @@ int KtdAutoCodeCmd::onOpen() {
         return KT_E_INVALIDARG;
     }
     return onOpenCurrentFolder();
+}
+//---------------------------------------------------------------
+int KtdAutoCodeCmd::onOpenWebsite() {
+    QUrl url("http://www.kuntaisoft.cn");
+    if (QDesktopServices::openUrl(url))
+        qDebug() << "Website opened successfully.";
+    else
+        qDebug() << "Failed to open website.";
+    return 0;
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onOutputClear() {

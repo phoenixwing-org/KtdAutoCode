@@ -53,22 +53,22 @@ KtCode KtwActivityBar::build(const char* iid) {
     connect(this, SIGNAL(sendPrimarySideBarHide(bool, QString)), toolbar,
             SIGNAL(sendPrimarySideBarHide(bool, QString)));
 
-    // logo
-    // 加载原始的 Pixmap
-    QPixmap originalPixmap(":/icon/cn.kt.doc.logo.svg");
-    // 创建一个新的 QPixmap，并将其缩放为指定的大小
-    QPixmap scaledPixmap = originalPixmap.scaled(24, 24, Qt::KeepAspectRatio);
+    // // logo
+    // // 加载原始的 Pixmap
+    // QPixmap originalPixmap(":/icon/cn.kt.doc.logo.svg");
+    // // 创建一个新的 QPixmap，并将其缩放为指定的大小
+    // QPixmap scaledPixmap = originalPixmap.scaled(24, 24, Qt::KeepAspectRatio);
 
-    QLabel* label = new QLabel(this);
-    label->setObjectName(QString::fromUtf8("label"));
-    label->setPixmap(originalPixmap);
+    // QLabel* label = new QLabel(this);
+    // label->setObjectName(QString::fromUtf8("label"));
+    // label->setPixmap(originalPixmap);
 
     // add toolbar layout
     layout->addWidget(toolbar);
     layout->addStretch();
     layoutV->addLayout(layout);
     layoutV->addStretch();
-    layoutV->addWidget(label);
+    // layoutV->addWidget(label);
 
     // 垂直方向空间
     QSpacerItem* spacer = new QSpacerItem(0, 0, QSizePolicy::Fixed, QSizePolicy::Expanding);

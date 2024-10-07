@@ -164,7 +164,7 @@ int KtdAutoCodeView::build() {
 
     // footer
     _footer = new KtdFooter(this);
-    _footer->setMessage(tr(" V5.0 2024"));
+    _footer->setMessage(QString::fromUtf8(" V5.0 - 2024SR1374380 - 上海锟钛"));
     _footer->addAction("cn.kt.doc.AutoCode.Panel.Toggle.Primary");
     _footer->addAction("cn.kt.doc.AutoCode.Panel.Toggle.Output");
     connect(_footer, SIGNAL(sendAction(QString, QString)), // br

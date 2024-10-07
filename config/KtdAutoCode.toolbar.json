@@ -29,13 +29,18 @@
         },
         {
             "iid": "cn.kt.doc.AutoCode.View.SettingDlg",
-            "text": "Setting Dialog",
+            "text": "Setting",
             "iconPath": "cn.kt.doc.AutoCode.View.SettingDlg.svg"
         },
         {
             "iid": "cn.kt.doc.AutoCode.View.FolderTool",
             "text": "Folder Tools",
             "iconPath": "cn.kt.doc.AutoCode.View.FolderTool.svg"
+        },
+        {
+            "iid": "cn.kt.doc.AutoCode.View.Help",
+            "text": "Web help",
+            "iconPath": "cn.kt.doc.AutoCode.View.Help.svg"
         },
         {
             "iid": "cn.kt.doc.AutoCode.Panel.Project",
@@ -89,7 +94,7 @@
         },
         {
             "iid": "cn.kt.doc.AutoCode.Table.Apply",
-            "text": "Apply",
+            "text": "Apply Code",
             "iconPath": "cn.kt.doc.AutoCode.Table.Apply.svg"
         },
         {
@@ -161,9 +166,10 @@
                 "cn.kt.doc.AutoCode.View.Open",
                 "cn.kt.doc.AutoCode.View.Save",
                 "cn.kt.doc.AutoCode.View.Refresh",
-                "cn.kt.doc.AutoCode.Table.Apply",
+                "cn.kt.doc.AutoCode.View.SettingDlg",
                 "cn.kt.doc.AutoCode.View.FolderTool",
-                "cn.kt.doc.AutoCode.View.SettingDlg"
+                "cn.kt.doc.AutoCode.Table.Apply",
+                "cn.kt.doc.AutoCode.View.Help"
             ]
         },
         {

@@ -214,6 +214,11 @@ public slots:
     int onOpen();
 
     /**
+     * @brief Open Website
+     */
+    int onOpenWebsite();
+
+    /**
      * @brief open config file
      *
      * @return int error code
