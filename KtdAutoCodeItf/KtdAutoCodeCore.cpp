@@ -329,7 +329,7 @@ QStringList KtdAutoCodeCore::checkoutFileList(const QString&     folder_path,
 //------------------------------------------------
 KtCode KtdAutoCodeCore::checkoutFileList() {
 
-    QStringList fileExtensions = {"*.csv", "*.json"};
+    QStringList fileExtensions = {"*.json"};
     QStringList fileList       = checkoutFileList(parameter->CurrentFolder, fileExtensions);
     parameter->fileList        = fileList;
 

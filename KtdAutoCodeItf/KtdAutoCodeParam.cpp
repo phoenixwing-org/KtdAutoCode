@@ -48,7 +48,7 @@ KtdAutoCodeParam::KtdAutoCodeParam(QObject* parent)
     , selectedRow(-1) // 13
     , tempItem(nullptr) // 14
     , flagTableChanged(0) // 15
-    , ControlOutput(0) // 16
+    , ControlOutput(1) // 16
     , RecentFolders() // 100
     , fileList() // 101
 
@@ -80,7 +80,7 @@ KtdAutoCodeParam::~KtdAutoCodeParam() {
     // selectedRow = -1; // 13
     // tempItem = nullptr; // 14
     // flagTableChanged = 0; // 15
-    // ControlOutput = 0; // 16
+    // ControlOutput = 1; // 16
     // RecentFolders = ""; // 100
     // fileList = ""; // 101
 

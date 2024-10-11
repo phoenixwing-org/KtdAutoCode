@@ -396,9 +396,10 @@ int KtdAutoCodeView::UpdateDialog() {
 
     if (_panelCodeProperty) _panelCodeProperty->UpdateDialog();
 
-    this->updateTablePanel();      // update image area
-    this->updateConfigFilePanel(); // update  Config File panel
-    this->UpdateSensitivity();     // update sensitivity
+    this->updateTablePanel();          // update image area
+    this->updateConfigFilePanel();     // update  Config File panel
+    this->UpdateSensitivity();         // update sensitivity
+    _panelFindReplace->UpdateDialog(); // update FindReplace
     return 0;
 }
 //-----------------------------------------------------------------
