@@ -66,7 +66,7 @@ public:
     // clang-format off
 
     // @app Kt Auto Code
-    // @version 3.4.0, (2024)
+    // @version 5.0.0, (2024)
 
     /**
      * @brief Name Suffix

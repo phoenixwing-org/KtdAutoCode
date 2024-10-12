@@ -75,6 +75,7 @@ KtCode KtwOutputPanel::build() {
         // check box
         _checkBoxAutoClear = new QCheckBox("Auto Clear", this);
         KtwBasePanel::addTitleWidget(_checkBoxAutoClear, 0);
+        _checkBoxAutoClear->setChecked(true);
         _checkBoxPrintCodes = new QCheckBox("Print Codes", this);
         KtwBasePanel::addTitleWidget(_checkBoxPrintCodes, 0);
 

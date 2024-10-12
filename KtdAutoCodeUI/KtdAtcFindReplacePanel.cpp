@@ -67,7 +67,6 @@ KtCode KtdAtcFindReplacePanel::build() {
     // TODO set default value
     ui->lineEditSearchStr->setText("SourceFolder");
     ui->lineEditReplaceStr->setText("CurrentFolder");
-    UpdateDialog(); // Update dialog
     return 0;
 }
 //----------------------------------------
