@@ -24,7 +24,6 @@ include_directories (./public
   ../KtdAutoCodeItf/public
   ${KT_ROOT_CORE}/include
   ${KT_ROOT_VIEWER}/include
-  ${KT_ROOT_LICNESE}/include
   ${KT_3rdParty}/spdlog/include
 )
 
@@ -74,7 +73,6 @@ target_compile_definitions(${PROJECT_NAME}
 target_link_directories(${PROJECT_NAME} PUBLIC
   ${KT_ROOT_CORE}/lib
   ${KT_ROOT_VIEWER}/lib
-  ${KT_ROOT_LICNESE}/lib
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE 
@@ -83,7 +81,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
   KtdBase
   KtdAutoCodeItf
   KtwWidgets
-  KtLicense
+  KtaCodeModel
 )
 
 message("<<============END KtdAutoCodeUI/" ${PROJECT_NAME} " ===================" )

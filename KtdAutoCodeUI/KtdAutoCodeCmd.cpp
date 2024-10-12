@@ -16,8 +16,8 @@
 #include <QUrl>
 
 // Kt
-#include "KtLicense.h"
 #include "KtTimer.h"
+#include "KtaCodeModel.h"
 #include "KtdAutoCodeCmd.h"
 #include "KtdAutoCodeUI.h"
 #include "KtdAutoCodeView.h"
@@ -88,13 +88,7 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
         dialog->show();
     }
 
-    // 检查 KAC 自动代码许可
-    KtCode code = Kt::License::authorized(141258792, 160133544);
-    if (code != 0) {
-        // dialog->setEnabled(false); // 将QWidget设置为不可用 //TODO:临时屏蔽
-        // QMessageBox::critical(dialog, "License Error",
-        //                       Kt::License::message(code).str()); // 弹出错误信息
-    }
+    // 不检查 KAC 自动代码许可 使用到相关功能时会检查
 
     // pass action
     connect(dialog, SIGNAL(sendAction(QString, QString)), this, SLOT(onAction(QString, QString)),

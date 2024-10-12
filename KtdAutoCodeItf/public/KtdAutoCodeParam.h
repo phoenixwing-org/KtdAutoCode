@@ -29,12 +29,11 @@ class KtdAutoCodeTableModel;
 /**
  * @brief Class KtdAutoCodeParam
  */
-class ExportedByKtdAutoCodeItf KtdAutoCodeParam : public QObject {
-    Q_OBJECT;
+class ExportedByKtdAutoCodeItf KtdAutoCodeParam {
 
 public:
     /** @brief Standard constructors and destructors */
-    KtdAutoCodeParam(QObject* parent = nullptr);
+    KtdAutoCodeParam();
     virtual ~KtdAutoCodeParam();
 
     /** @brief Copy constructor and equal operator */

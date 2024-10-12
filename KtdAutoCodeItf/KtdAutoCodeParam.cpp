@@ -29,7 +29,7 @@
 #include "KtinInclude.h"
 
 //--------------------------------------------------------------------
-KtdAutoCodeParam::KtdAutoCodeParam(QObject* parent)
+KtdAutoCodeParam::KtdAutoCodeParam()
     // START KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM CONSTRUCTOR
 
     // clang-format off
@@ -52,9 +52,9 @@ KtdAutoCodeParam::KtdAutoCodeParam(QObject* parent)
     , RecentFolders() // 100
     , fileList() // 101
 
-    // clang-format on
-    // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM CONSTRUCTOR
-    , QObject(parent) {
+// clang-format on
+// END KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM CONSTRUCTOR
+{
     // url for debug
     spModelMain = std::make_shared<KtdAutoCodeTableModel>();
 }
@@ -88,8 +88,7 @@ KtdAutoCodeParam::~KtdAutoCodeParam() {
     // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM DESTRUCTOR
 }
 //--------------------------------------------------------------------
-KtdAutoCodeParam::KtdAutoCodeParam(const KtdAutoCodeParam& iOriginal)
-    : QObject(iOriginal.parent()) {
+KtdAutoCodeParam::KtdAutoCodeParam(const KtdAutoCodeParam& iOriginal) {
     *this = iOriginal;
 }
 //--------------------------------------------------------------------
