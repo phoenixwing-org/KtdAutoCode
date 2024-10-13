@@ -221,13 +221,14 @@ int KtdAtcConfigFilesPanel::UpdateDialog() {
         ui->comboBoxRecentFolders->setCurrentText(parameter->CurrentFolder);
     }
 
+    _fileModel.clear(); // 清空列表
+
     QStringList fileList = parameter->fileList;
     if (fileList.isEmpty()) {
         qDebug() << "fileList is empty";
         return 0;
     }
 
-    _fileModel.clear();
     // prepare model
     for (const QString filePath : fileList) {
         QString fileName = filePath.right(filePath.length() - filePath.lastIndexOf("/") - 1);

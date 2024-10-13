@@ -435,7 +435,7 @@ int KtdAutoCodeCmd::onMoveTableItems(int direction) {
 }
 //--------------------------------------------------
 int KtdAutoCodeCmd::onOpenCurrentFolder() {
-    if (parameter->CurrentFolder.size() < 5) return KT_E_INVALIDARG;
+    if (parameter->CurrentFolder.size() < 4) return KT_E_INVALIDARG;
     if (!QDir(parameter->CurrentFolder).exists()) {
         QMessageBox::information(nullptr, "KtdAutoCode",
                                  "The folder does not exist:" + parameter->CurrentFolder);
@@ -454,12 +454,17 @@ int KtdAutoCodeCmd::onOpenCurrentFolder() {
 
         return onOpenCurrentFile(); // 加载文件
     }
+    else {
+        onUpdateModel();             // 更新(清空)table
+        parameter->CurrentFile = ""; // 清空当前文件名
+        dialog->UpdateDialog();
+    }
 
     return code;
 }
 //--------------------------------------------------
 int KtdAutoCodeCmd::onOpenCurrentFile() {
-    if (parameter->CurrentFile.size() < 5) return KT_E_INVALIDARG;
+    if (parameter->CurrentFile.size() < 3) return KT_E_INVALIDARG;
 
     // 加载文件
     qDebug() << "parameter->CurrentFile =" << parameter->CurrentFile;
@@ -557,6 +562,7 @@ int KtdAutoCodeCmd::onSave() {
 
     // core->calculate(); // 仅供测试CLI调用VB
     parameter->flagTableChanged = 0;
+    if (parameter->CurrentFile.size() < 1) return KT_E_INVALIDARG; // 空文件名，不保存
 
     QString filePath = parameter->CurrentFolder + "/" + parameter->CurrentFile;
     int     code     = core->configOfClassSave(filePath);
