@@ -52,6 +52,14 @@ signals:
     void searchReplace();
 
     /**
+     * @brief emit action signal
+     * @param iid action iid
+     * @param value extend value
+     * @return int
+     */
+    int sendAction(const QString& iid, const QString& value = "");
+
+    /**
      * @brief send Direction
      *
      * @param direction 0:up -1:down
@@ -122,6 +130,13 @@ public:
      *
      * @return void
      */
+    KtCode judgeIfConvert();
+
+    /**
+     * @brief judge If Save
+     *
+     * @return void
+     */
     KtCode judgeIfSave();
 
 public slots:
@@ -142,11 +157,25 @@ public slots:
     int onApply();
 
     /**
+     * @brief apply all
+     *
+     * @return int error code
+     */
+    int onApplyAll();
+
+    /**
      * @brief paste item
      *
      * @return int error code
      */
     int onClone();
+
+    /**
+     * @brief copy item
+     *
+     * @return int error code
+     */
+    int onConvertFiles();
 
     /**
      * @brief copy item

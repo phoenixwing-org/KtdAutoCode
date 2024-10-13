@@ -123,6 +123,9 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
 
     connect(this, SIGNAL(dataTableChanged()), dialog, SIGNAL(dataTableChanged()));
 
+    connect(this, SIGNAL(sendAction(QString, QString)), this, SLOT(onAction(QString, QString)),
+            Qt::QueuedConnection);
+
     // TODO 临时调试加载
     parameter->setDebugData(); // 设置临时数据
 
@@ -135,6 +138,31 @@ int KtdAutoCodeCmd::buildDialog(QWidget* parent) {
 //------------------------------------------------
 QString KtdAutoCodeCmd::getIID() const {
     return IID_CMD_KtdAutoCodeCmd;
+}
+//------------------------------------------------
+KtCode KtdAutoCodeCmd::judgeIfConvert() {
+    // 创建QMessageBox对象
+    QMessageBox::StandardButton reply;
+    reply = QMessageBox::question(dialog, "Confirm",
+                                  "Do you want to convert CSV files to JSON files, overwrite the "
+                                  "JSON file with the same name, and delete the CSV file?",
+                                  QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel);
+    if (reply == QMessageBox::Yes) {
+        // 点击"Yes"：继续操作
+        qDebug() << "Yes";
+    }
+    else if (reply == QMessageBox::No) {
+        // 点击"No"：关闭对话框：退出
+        qDebug() << "No";
+        return 1;
+    }
+    else {
+        // 点击"Cancel"：关闭对话框：退出
+        qDebug() << "Cancel";
+        return 1;
+    }
+
+    return 0;
 }
 //------------------------------------------------
 KtCode KtdAutoCodeCmd::judgeIfSave() {
@@ -216,6 +244,17 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
         if (judgeIfSave() != 0) return 0;
         onOpenCurrentFolder(); // read current List
     }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Project.ApplyAll")) {
+        if (judgeIfSave() != 0) return 0;
+        onApplyAll(); // apply all
+        emit sendAction("cn.kt.doc.AutoCode.Project.List", "");
+    }
+    else if (0 == iid.compare("cn.kt.doc.AutoCode.Project.ImportCsv")) {
+        if (judgeIfConvert() != 0) return 0;
+        if (judgeIfSave() != 0) return 0;
+        onConvertFiles(); // convert Files
+        emit sendAction("cn.kt.doc.AutoCode.Project.List", "");
+    }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Search.Replace")) {
         onReplace(true); // replace string
     }
@@ -283,6 +322,34 @@ int KtdAutoCodeCmd::onApply() {
     return code;
 }
 //---------------------------------------------------------------
+int KtdAutoCodeCmd::onApplyAll() {
+    if (!parameter) return KT_E_POINTER;
+    if (!core) return KT_E_POINTER;
+    QString OutputStr = "";
+    // 读取json列表
+    core->checkoutFileList();
+    for (int i = 0; i < parameter->fileList.size(); i++) {
+        // 挨个读取json文件
+        QDir dir(parameter->CurrentFolder);
+        parameter->CurrentFile = parameter->fileList.at(i);
+        QString filePath       = dir.filePath(parameter->CurrentFile);
+        int     code           = onLoadModelFile(filePath);
+        onUpdateModel();
+
+        // 应用文件
+        onApply();
+        // message
+        if ((parameter->ControlOutput & (1 << 0)) == (1 << 0)) {
+            OutputStr += QString::fromUtf8(core->process_message()) + "\n";
+        }
+    }
+    // message
+    if ((parameter->ControlOutput & (1 << 0)) == (1 << 0)) {
+        emit sendOutputStr(OutputStr);
+    }
+    return 0;
+}
+//---------------------------------------------------------------
 int KtdAutoCodeCmd::onClone() {
     // KT_INSIDE_LOG();
     if (!parameter) return KT_E_POINTER;
@@ -290,6 +357,30 @@ int KtdAutoCodeCmd::onClone() {
     if (parameter->selectedRow < 0 || parameter->selectedRow >= parameter->spModelMain->rowCount())
         return 0;
     core->pasteItem(parameter->selectedRow);
+    return 0;
+}
+//---------------------------------------------------------------
+int KtdAutoCodeCmd::onConvertFiles() {
+    if (!parameter) return KT_E_POINTER;
+    if (!core) return KT_E_POINTER;
+    //  读取csv列表
+    QStringList csvFileList = core->checkoutCSVFileList();
+    for (int i = 0; i < csvFileList.size(); i++) {
+        //   挨个读取csv文件
+        QDir dir(parameter->CurrentFolder);
+        parameter->CurrentFile = csvFileList.at(i);
+        QString filePath       = dir.filePath(parameter->CurrentFile);
+        int     code           = onLoadModelFile(filePath);
+        onUpdateModel();
+
+        //    转换成json文件并保存
+        onSave();
+
+        //    删除csv文件
+        QFile file(filePath);
+        QFile::remove(filePath);
+    }
+
     return 0;
 }
 //---------------------------------------------------------------

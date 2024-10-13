@@ -298,6 +298,13 @@ int KtdAutoCodeCore::configToJson(KtString& jsonStr) const {
     jsonStr = QString(doc.toJson(QJsonDocument::Compact)).toUtf8().constData();
     return 0;
 }
+//------------------------------------------------
+QStringList KtdAutoCodeCore::checkoutCSVFileList() {
+    QStringList fileExtensions = {"*.csv"};
+    QStringList fileList       = checkoutFileList(parameter->CurrentFolder, fileExtensions);
+
+    return fileList;
+}
 //------------------------------------------------------------------
 QStringList KtdAutoCodeCore::checkoutFileList(const QString&     folder_path,
                                               const QStringList& file_extensions) {
