@@ -19,6 +19,9 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 
+// 3rd
+#include "spdlog/spdlog.h"
+
 // Kt
 #include "public/KtdAutoCodeCore.h"
 #include "public/KtdAutoCodeItem.h"
@@ -26,29 +29,20 @@
 #include "public/KtdAutoCodeTableModel.h"
 #include "public/KtinError.h"
 
-// cli header
-#include "KtaAutoCodeCli.h"
-
-// 3rd
-#include "spdlog/spdlog.h"
-
-// Kt inside
+// Kt
+#include "KtaCodeModel.h"
 #include "KtdAutoCodeCore.h"
 #include "KtinInclude.h"
 
 //------------------------------------------------
 KtdAutoCodeCore::KtdAutoCodeCore()
-    : parameter(NULL)
-    , _pretreat(1000)
-    , _codeCli(nullptr) {
-    // KT_INSIDE_LOG();
-    _codeCli = std::make_shared<KtaAutoCodeCli>();
+    : KtaCodeCore()
+    , parameter(NULL) {
 }
 //------------------------------------------------
 KtdAutoCodeCore::~KtdAutoCodeCore() {
-    _codeCli = nullptr;
 
-    // KTSetNULL(parameter); // outside
+    KTSetNULL(parameter); // outside
 }
 //------------------------------------------------
 KtCode KtdAutoCodeCore::calculate() {
@@ -188,6 +182,7 @@ KtCode KtdAutoCodeCore::configOfAppSave(KtinError* err) {
 }
 //--------------------------------------------------------------------
 KtCode KtdAutoCodeCore::configOfClassSave(const QString& filePath, KtinError* err) {
+    if (_codeModel) _codeModel->message_clear();
     if (!parameter) return KT_E_INVALIDARG;
 
     QString filePathTarget = filePath;
@@ -215,8 +210,9 @@ KtCode KtdAutoCodeCore::configOfClassSave(const QString& filePath, KtinError* er
         return KT_E_FILE_OPEN;
     }
 
-    QString jsonString;
-    int     code = configToJson(jsonString); // 紧凑格式json字符串
+    KtString json1;
+    int      code       = configToJson(json1); // 紧凑格式json字符串
+    QString  jsonString = QString::fromUtf8(json1.str());
 
     // QByteArray data = doc.toJson(QJsonDocument::Indented); // 非紧凑格式json
     //  if (0 > fileToWrite.write(data)) {
@@ -231,11 +227,9 @@ KtCode KtdAutoCodeCore::configOfClassSave(const QString& filePath, KtinError* er
     return 0;
 }
 //--------------------------------------------------------------------
-int KtdAutoCodeCore::configToJson(QString& jsonStr) const {
-    if (!parameter) {
-        jsonStr = "{}";
-        return 0;
-    }
+int KtdAutoCodeCore::configToJson(KtString& jsonStr) const {
+    jsonStr = "{}";
+    if (!parameter) return 0;
 
     // serialize the data into json
     QJsonObject jsRoot{{"type", "100106"},
@@ -300,9 +294,10 @@ int KtdAutoCodeCore::configToJson(QString& jsonStr) const {
     jsRoot.insert("headers", headersArray);
     jsRoot.insert("data", dataArray);
 
-    QJsonDocument doc(jsRoot);                    // doc
-    jsonStr = doc.toJson(QJsonDocument::Compact); // 紧凑格式json字符串
+    QJsonDocument doc(jsRoot); // doc
 
+    // 紧凑格式json字符串
+    jsonStr = QString(doc.toJson(QJsonDocument::Compact)).toUtf8().constData();
     return 0;
 }
 //------------------------------------------------------------------
@@ -406,10 +401,10 @@ KtCode KtdAutoCodeCore::exchangeData(int row1, int row2) {
 //-------------------------------------------------
 KtCode KtdAutoCodeCore::folderFileTextReplace(bool isReplace) {
     if (!parameter) return KT_E_POINTER;
-    if (!_codeCli) return KT_E_POINTER;
+    if (!_codeModel) return KT_E_POINTER;
     KtCode code = 0;
     // 设置文件夹
-    _codeCli->setCurrentFolder(parameter->CurrentFolder.toUtf8().constData()); // set folder
+    _codeModel->setCurrentFolder(parameter->CurrentFolder.toUtf8().constData()); // set folder
 
     // 设置文本控制
     bool isFolderRename = parameter->ControlReplace & 1 << 0;
@@ -417,11 +412,11 @@ KtCode KtdAutoCodeCore::folderFileTextReplace(bool isReplace) {
     bool isTextReplace  = parameter->ControlReplace & 1 << 2;
 
     // set text control
-    _codeCli->setTextControl(isFileRename, isTextReplace, isFolderRename);
+    _codeModel->setTextControl(isFileRename, isTextReplace, isFolderRename);
 
     // replace file
-    code = _codeCli->folder_text_replace(parameter->SearchStr.toUtf8().constData(),
-                                         parameter->ReplaceStr.toUtf8().constData(), isReplace);
+    code = _codeModel->folder_text_replace(parameter->SearchStr.toUtf8().constData(),
+                                           parameter->ReplaceStr.toUtf8().constData(), isReplace);
 
     return code;
 }
@@ -473,28 +468,16 @@ KtCode KtdAutoCodeCore::pasteItem(int row) {
 }
 //------------------------------------------------
 KtCode KtdAutoCodeCore::pretreat() {
-    // KT_INSIDE_LOG();
     _pretreat = 1001;
     if (NULL == parameter) {
         return _pretreat;
     }
-    _pretreat = 1002; // unfinished
-    return _pretreat;
-}
-//------------------------------------------------
-const char* KtdAutoCodeCore::process_message() const {
-    if (!_codeCli) return nullptr;
-    return _codeCli->message_get();
-}
-//------------------------------------------------
-int KtdAutoCodeCore::showDialog(int type) {
-    if (parameter)
-        _codeCli->setCurrentFolder(parameter->CurrentFolder.toUtf8().constData()); // set folder
 
-    int code = _codeCli->show_dialog((KtaAutoCodeCli::DialogType)type);
-    // fun 2
-    qDebug() << __FUNCTION__ << "(), code=" << code;
-    return code;
+    // 初始化
+    _currentFolder = parameter->CurrentFolder.toUtf8().constData();
+
+    _pretreat = 0; // ok
+    return _pretreat;
 }
 //------------------------------------------------
 KtCode KtdAutoCodeCore::sort() {
@@ -558,22 +541,4 @@ KtCode KtdAutoCodeCore::sort() {
     parameter->spModelMain->setModelBackend(itemsSwap);
 
     return 0;
-}
-
-//------------------------------------------------
-KtCode KtdAutoCodeCore::update_auto_code() {
-    if (!parameter) return KT_E_POINTER;
-    _codeCli->message_clear();
-
-    // get json string
-    QString jsonStr;
-    int     code = configToJson(jsonStr); // get json
-    if (code) return code;
-
-    _codeCli->setCurrentFolder(parameter->CurrentFolder.toUtf8().constData()); // set folder
-
-    // 执行
-    code = _codeCli->update_auto_code(jsonStr.toUtf8().constData());
-
-    return code;
 }

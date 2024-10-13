@@ -16,22 +16,25 @@
 #include <QObject>
 
 // Kt
+#include "KtaCodeCore.h"
 #include "KtdAutoCodeDefine.h"
 #include "KtdAutoCodeItem.h"
 #include "KtdAutoCodeParam.h"
 
 struct KtinError;
-class KtaAutoCodeCli;
 
 /**
  * @brief Class KtdAutoCodeCore
  */
-class ExportedByKtdAutoCodeItf KtdAutoCodeCore {
-    Q_DISABLE_COPY(KtdAutoCodeCore);
+class ExportedByKtdAutoCodeItf KtdAutoCodeCore : public KtaCodeCore {
 
 public:
     explicit KtdAutoCodeCore();
     ~KtdAutoCodeCore();
+
+    /** @brief Copy constructor and equal operator */
+    KtdAutoCodeCore(const KtdAutoCodeCore&)            = delete;
+    KtdAutoCodeCore& operator=(const KtdAutoCodeCore&) = delete;
 
 public:
     /**
@@ -60,7 +63,7 @@ public:
     /**
      * @brief config from json
      */
-    int configToJson(QString& jsonStr) const;
+    int configToJson(KtString& jsonStr) const override;
 
     /**
      * @brief checkout the file list
@@ -123,16 +126,11 @@ public:
     KtCode pretreat();
 
     /**
-     * @brief get process message
-     * @return message
+     * @brief get process message of utf8 format
      */
-    const char* process_message() const;
-
-    /**
-     * @brief remove Files
-     * @return count
-     */
-    int showDialog(int type);
+    inline QString process_message_utf8() const {
+        return QString::fromUtf8(process_message());
+    };
 
     /**
      * @brief sort the ID
@@ -140,16 +138,7 @@ public:
      */
     KtCode sort();
 
-    /**
-     * @brief update auto code
-     */
-    KtCode update_auto_code();
-
 public:
     KtdAutoCodeParam_spr parameter; // parameter pointer
-
-private:
-    KtCode                          _pretreat; // pretreat
-    std::shared_ptr<KtaAutoCodeCli> _codeCli;  // cli pointer
 };
 #endif

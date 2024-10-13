@@ -21,6 +21,7 @@
 #include "KtdAutoCodeCmd.h"
 #include "KtdAutoCodeUI.h"
 #include "KtdAutoCodeView.h"
+#include "KtinError.h"
 #include "KtwBasePanel.h"
 
 // KtdAutoCode
@@ -174,7 +175,11 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
         return onReplace(false); // false:search
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.View.Refresh")) {
-        return dialog->UpdateDialog();
+        int code = dialog->UpdateDialog();
+        // 输出信息
+        QString msg = QString("Update Dialog, code=%2").arg(code);
+        emit    sendOutputStr(msg);
+        return code;
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.View.Replace")) {
         emit searchReplace();
@@ -268,11 +273,14 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onApply() {
-    if (!core) return KT_E_POINTER;
+    if (!core || !dialog) return KT_E_POINTER;
+
+    dialog->UpdateInfos();
+    core->pretreat();
     int code = core->update_auto_code(); // core's
 
     // message
-    emit sendOutputStr(QString::fromUtf8(core->process_message()));
+    emit sendOutputStr(core->process_message_utf8());
     return code;
 }
 //---------------------------------------------------------------
@@ -449,7 +457,7 @@ int KtdAutoCodeCmd::onReplace(bool isReplace) {
     int code = core->folderFileTextReplace(isReplace); // 替换 or 搜索
 
     // 输出信息
-    emit sendOutputStr(QString::fromUtf8(core->process_message()));
+    emit sendOutputStr(core->process_message_utf8());
     return code;
 }
 //---------------------------------------------------------------
@@ -464,7 +472,8 @@ int KtdAutoCodeCmd::onSave() {
     int     code     = core->configOfClassSave(filePath);
 
     // 输出信息
-    emit sendOutputStr(QString::fromUtf8(core->process_message()));
+    QString msg = QString("save file %1, code=%2").arg(filePath).arg(code);
+    emit    sendOutputStr(msg);
     return code;
 }
 //--------------------------------------------------
@@ -476,6 +485,7 @@ int KtdAutoCodeCmd::onShowDialog(int type) {
     qDebug() << __FUNCTION__ << type;
     if (!core) return 1; // error
     dialog->UpdateInfos();
+    core->pretreat();
     return core->showDialog(type);
 }
 //---------------------------------------------------------------

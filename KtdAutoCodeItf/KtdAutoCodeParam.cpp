@@ -52,9 +52,10 @@ KtdAutoCodeParam::KtdAutoCodeParam()
     , RecentFolders() // 100
     , fileList() // 101
 
-// clang-format on
-// END KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM CONSTRUCTOR
-{
+    // clang-format on
+    // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM CONSTRUCTOR
+
+    , KtaCodeParam() {
     // url for debug
     spModelMain = std::make_shared<KtdAutoCodeTableModel>();
 }
@@ -93,6 +94,7 @@ KtdAutoCodeParam::KtdAutoCodeParam(const KtdAutoCodeParam& iOriginal) {
 }
 //--------------------------------------------------------------------
 KtdAutoCodeParam& KtdAutoCodeParam::operator=(const KtdAutoCodeParam& iOriginal) {
+    KtaCodeParam::operator=(iOriginal);
 
     // START KEVIN CAA WIZARD SECTION KtdAutoCodeParam PARAM EQUAL
 

@@ -17,9 +17,9 @@
 
 // Kt
 #include "KtCoreDefine.h"
+#include "KtaCodeParam.h"
 #include "KtdAutoCodeDefine.h"
 #include "KtdAutoCodeItf.h"
-#include "KtinError.h"
 
 // pre-declare
 class KtdAutoCodeTableModel;
@@ -29,7 +29,7 @@ class KtdAutoCodeTableModel;
 /**
  * @brief Class KtdAutoCodeParam
  */
-class ExportedByKtdAutoCodeItf KtdAutoCodeParam {
+class ExportedByKtdAutoCodeItf KtdAutoCodeParam : public KtaCodeParam {
 
 public:
     /** @brief Standard constructors and destructors */
