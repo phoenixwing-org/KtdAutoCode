@@ -30,7 +30,6 @@
 #include "public/KtinError.h"
 
 // Kt
-#include "KtaCodeModel.h"
 #include "KtdAutoCodeCore.h"
 #include "KtinInclude.h"
 
@@ -41,7 +40,6 @@ KtdAutoCodeCore::KtdAutoCodeCore()
 }
 //------------------------------------------------
 KtdAutoCodeCore::~KtdAutoCodeCore() {
-
     KTSetNULL(parameter); // outside
 }
 //------------------------------------------------
@@ -182,7 +180,7 @@ KtCode KtdAutoCodeCore::configOfAppSave(KtinError* err) {
 }
 //--------------------------------------------------------------------
 KtCode KtdAutoCodeCore::configOfClassSave(const QString& filePath, KtinError* err) {
-    if (_codeModel) _codeModel->message_clear();
+    message_set("");
     if (!parameter) return KT_E_INVALIDARG;
 
     QString filePathTarget = filePath;
@@ -401,10 +399,9 @@ KtCode KtdAutoCodeCore::exchangeData(int row1, int row2) {
 //-------------------------------------------------
 KtCode KtdAutoCodeCore::folderFileTextReplace(bool isReplace) {
     if (!parameter) return KT_E_POINTER;
-    if (!_codeModel) return KT_E_POINTER;
     KtCode code = 0;
     // 设置文件夹
-    _codeModel->setCurrentFolder(parameter->CurrentFolder.toUtf8().constData()); // set folder
+    KtaCodeCore::setCurrentFolder(parameter->CurrentFolder.toUtf8().constData()); // set folder
 
     // 设置文本控制
     bool isFolderRename = parameter->ControlReplace & 1 << 0;
@@ -412,11 +409,11 @@ KtCode KtdAutoCodeCore::folderFileTextReplace(bool isReplace) {
     bool isTextReplace  = parameter->ControlReplace & 1 << 2;
 
     // set text control
-    _codeModel->setTextControl(isFileRename, isTextReplace, isFolderRename);
+    KtaCodeCore::setTextControl(isFileRename, isTextReplace, isFolderRename);
 
     // replace file
-    code = _codeModel->folder_text_replace(parameter->SearchStr.toUtf8().constData(),
-                                           parameter->ReplaceStr.toUtf8().constData(), isReplace);
+    code = KtaCodeCore::folder_text_replace(parameter->SearchStr.toUtf8().constData(),
+                                            parameter->ReplaceStr.toUtf8().constData(), isReplace);
 
     return code;
 }
@@ -474,7 +471,7 @@ KtCode KtdAutoCodeCore::pretreat() {
     }
 
     // 初始化
-    _currentFolder = parameter->CurrentFolder.toUtf8().constData();
+    KtaCodeCore::setCurrentFolder(parameter->CurrentFolder.toUtf8().constData()); // set folder
 
     _pretreat = 0; // ok
     return _pretreat;

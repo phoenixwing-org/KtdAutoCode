@@ -17,7 +17,6 @@
 
 // Kt
 #include "KtTimer.h"
-#include "KtaCodeModel.h"
 #include "KtdAutoCodeCmd.h"
 #include "KtdAutoCodeUI.h"
 #include "KtdAutoCodeView.h"
@@ -486,7 +485,7 @@ int KtdAutoCodeCmd::onShowDialog(int type) {
     if (!core) return 1; // error
     dialog->UpdateInfos();
     core->pretreat();
-    return core->showDialog(type);
+    return core->show_dialog(type);
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onSort() {
