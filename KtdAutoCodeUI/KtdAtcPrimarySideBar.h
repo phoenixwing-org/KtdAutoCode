@@ -31,12 +31,6 @@ class KtdAtcPrimarySideBar : public QFrame {
     Q_OBJECT;
 
 signals:
-    /**
-     * @brief emit change signal
-     * @param
-     * @return
-     */
-    void panelPropertyChanged();
 
     /**
      * @brief send searchReplace
@@ -125,12 +119,6 @@ public:
      * @return KtCode
      */
     KtCode updatePropertyPanel();
-
-public slots:
-    /**
-     * @brief on Panel Panel Property Changed
-     */
-    void onPanelPropertyChanged();
 
 private:
     /**

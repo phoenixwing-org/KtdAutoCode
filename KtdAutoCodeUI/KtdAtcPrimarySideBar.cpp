@@ -94,10 +94,6 @@ void KtdAtcPrimarySideBar::initPropertyLayout(QWidget* parent, QBoxLayout* paren
 
     _panelCodeProperty->build();                 // build
     parentLayout->addWidget(_panelCodeProperty); // add to parent layout
-
-    // connect change
-    connect(_panelCodeProperty, SIGNAL(valueChanged()), this, SLOT(onPanelPropertyChanged()),
-            Qt::UniqueConnection); // connect unique
 }
 //-----------------------------------------------------------------
 bool KtdAtcPrimarySideBar::isPanelActionExtendIsVisible() const {
@@ -122,10 +118,6 @@ bool KtdAtcPrimarySideBar::isPanelPropertyIsVisible() const {
 //-----------------------------------------------------------------
 bool KtdAtcPrimarySideBar::isPanelPropertyNull() const {
     return _panelCodeProperty == nullptr;
-}
-//-----------------------------------------------------------------
-void KtdAtcPrimarySideBar::onPanelPropertyChanged() {
-    emit panelPropertyChanged();
 }
 //-----------------------------------------------------------------
 KtCode KtdAtcPrimarySideBar::showPanelActionExtend() {

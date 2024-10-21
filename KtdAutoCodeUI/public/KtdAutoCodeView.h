@@ -246,11 +246,6 @@ public slots:
      */
     void onOutputPaste();
 
-    /**
-     * @brief on Panel Panel Property Changed
-     */
-    void onPanelPropertyChanged();
-
 private:
     /**
      * @brief init tool active layout

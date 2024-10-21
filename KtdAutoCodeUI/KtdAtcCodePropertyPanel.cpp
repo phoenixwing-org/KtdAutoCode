@@ -85,9 +85,7 @@ void KtdAtcCodePropertyPanel::initialComboImgColorCount() {
 //----------------------------------------
 void KtdAtcCodePropertyPanel::onValueChanged() {
     if (nullptr == parameter) return; // check
-    this->UpdateInfos();              // get values
-    this->UpdateDialog();             // refresh dialog
-    emit valueChanged();              // send signal
+    // NONE to do
 }
 //----------------------------------------
 void KtdAtcCodePropertyPanel::showMessage(const QString& msg) {
@@ -98,12 +96,16 @@ void KtdAtcCodePropertyPanel::SetAcceptOnNotifyOfValueChange(bool isConnect) {
     KT_INSIDE_LOG();
 
     if (isConnect) {
+        // 实时发信号，导致从字符串中间输入时，就会触发信号，然后光标就移到了末尾了。
+        // 临时不连接
+        /*
         connect(ui->lineEditNamePrefix, SIGNAL(textChanged(const QString&)), this,
                 SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
         connect(ui->lineEditNameMiddle, SIGNAL(textChanged(const QString&)), this,
                 SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
         connect(ui->lineEditNameSpace, SIGNAL(textChanged(const QString&)), this,
                 SLOT(onValueChanged()), Qt::UniqueConnection); // connect unique
+        */
     }
     else {
         disconnect(ui->comboBoxAppendFunction, 0, 0, 0); // disconnect all

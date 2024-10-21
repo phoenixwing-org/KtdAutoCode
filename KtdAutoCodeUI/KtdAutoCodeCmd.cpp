@@ -547,6 +547,7 @@ int KtdAutoCodeCmd::onOutputPaste() {
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onReplace(bool isReplace) {
     if (!core) return KT_E_POINTER;
+    if (!dialog) return KT_E_POINTER;
     dialog->UpdateInfos();
 
     int code = core->folderFileTextReplace(isReplace); // 替换 or 搜索
@@ -559,6 +560,9 @@ int KtdAutoCodeCmd::onReplace(bool isReplace) {
 int KtdAutoCodeCmd::onSave() {
     // KT_INSIDE_LOG();
     if (!core) return KT_E_POINTER;
+    if (!dialog) return KT_E_POINTER;
+
+    dialog->UpdateInfos(); // 更新信息
 
     // core->calculate(); // 仅供测试CLI调用VB
     parameter->flagTableChanged = 0;

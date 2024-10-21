@@ -53,7 +53,12 @@ set(PROJECT_SOURCES
 )
 
 # set exe
+# Debug or Release
+if (CMAKE_BUILD_TYPE MATCHES Debug) # debug
 add_executable(${PROJECT_NAME} ${PROJECT_SOURCES})
+else ()
+add_executable(${PROJECT_NAME} WIN32 ${PROJECT_SOURCES})
+endif ()
 
 # link lib
 target_link_libraries(${PROJECT_NAME} PRIVATE 

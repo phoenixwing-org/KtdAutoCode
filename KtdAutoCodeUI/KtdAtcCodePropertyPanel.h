@@ -52,12 +52,6 @@ signals:
      */
     int sendAction(const QString& iid, const QString& value = "");
 
-    /**
-     * @brief signal for value changed
-     *
-     */
-    void valueChanged();
-
 public:
     /**
      * @brief initial
@@ -104,11 +98,11 @@ public slots:
     void onValueChanged();
 
 private:
-    KtdAutoCodeParam_spr     parameter;   // Param
+    KtdAutoCodeParam_spr         parameter;   // Param
     Ui::KtdAtcCodePropertyFrame* ui;          // inside ui
-    QString                  _title1;     // panel title string
-    QVBoxLayout*             _layout;     // layout for window
-    QLabel*                  _labelTitle; // title for panel
+    QString                      _title1;     // panel title string
+    QVBoxLayout*                 _layout;     // layout for window
+    QLabel*                      _labelTitle; // title for panel
 };
 
 #endif

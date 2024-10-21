@@ -294,8 +294,8 @@ int KtdAutoCodeCore::configToJson(KtString& jsonStr) const {
 
     QJsonDocument doc(jsRoot); // doc
 
-    // 紧凑格式json字符串
-    jsonStr = QString(doc.toJson(QJsonDocument::Compact)).toUtf8().constData();
+    // 正常格式json字符串
+    jsonStr = QString(doc.toJson(QJsonDocument::Indented)).toUtf8().constData();
     return 0;
 }
 //------------------------------------------------

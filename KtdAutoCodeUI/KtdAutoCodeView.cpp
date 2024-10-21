@@ -134,9 +134,6 @@ int KtdAutoCodeView::build() {
         connect(_primarySideBar, SIGNAL(sendAction(QString, QString)), // br
                 this, SIGNAL(sendAction(QString, QString)));
 
-        connect(_primarySideBar, SIGNAL(panelPropertyChanged()), this,
-                SLOT(onPanelPropertyChanged()));
-
         connect(this, SIGNAL(searchReplace()), _primarySideBar, SIGNAL(searchReplace()));
 
         splitter->addWidget(_primarySideBar);
@@ -276,12 +273,6 @@ void KtdAutoCodeView::onOutputPaste() {
     QClipboard* clipboard = QApplication::clipboard();
     if (_panelOutput) _panelOutput->messageAppendLine(clipboard->text());
 }
-//-------------------------------------------
-void KtdAutoCodeView::onPanelPropertyChanged() {
-    //  KT_INSIDE_LOG();
-
-    this->updateTablePanel(); // update image area
-}
 // -----------------------------------------------------------------
 void KtdAutoCodeView::showErrorDialog(const QString& errString) {
     QString Message = QString("<html><b>Details:</b> %1 </html>").arg(errString);
@@ -418,7 +409,9 @@ KtCode KtdAutoCodeView::updateConfigFilePanel() {
 }
 //-----------------------------------------------------------------
 int KtdAutoCodeView::UpdateInfos() {
-    // KT_INSIDE_LOG();
+    if (_panelCodeProperty) _panelCodeProperty->UpdateInfos();
+    if (_panelFindReplace) _panelFindReplace->UpdateInfos();
+    if (_panelConfigFiles) _panelConfigFiles->UpdateInfos();
     return 0;
 }
 //-----------------------------------------------------------------
