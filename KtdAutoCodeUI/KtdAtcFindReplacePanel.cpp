@@ -146,6 +146,10 @@ int KtdAtcFindReplacePanel::UpdateDialog() {
     ui->checkBoxControlOutput0->setChecked( parameter->ControlOutput & (1<<0));
     ui->checkBoxControlOutput1->setChecked( parameter->ControlOutput & (1<<1));
 
+    // 17, OpenedFolder, ,NO ACTION, QLineEdit,0
+
+    // 18, OpenedFile, ,NO ACTION, ,0
+
     // 100, RecentFolders, ,NO ACTION, QComboBox,0
 
     // 101, fileList, ,NO ACTION, ,0

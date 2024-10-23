@@ -49,6 +49,8 @@ KtdAutoCodeParam::KtdAutoCodeParam()
     , tempItem(nullptr) // 14
     , flagTableChanged(0) // 15
     , ControlOutput(1) // 16
+    , OpenedFolder() // 17
+    , OpenedFile() // 18
     , RecentFolders() // 100
     , fileList() // 101
 
@@ -82,6 +84,8 @@ KtdAutoCodeParam::~KtdAutoCodeParam() {
     // tempItem = nullptr; // 14
     // flagTableChanged = 0; // 15
     // ControlOutput = 1; // 16
+    // OpenedFolder = ""; // 17
+    // OpenedFile = ""; // 18
     // RecentFolders = ""; // 100
     // fileList = ""; // 101
 
@@ -115,6 +119,8 @@ KtdAutoCodeParam& KtdAutoCodeParam::operator=(const KtdAutoCodeParam& iOriginal)
     tempItem = iOriginal.tempItem; // 14
     flagTableChanged = iOriginal.flagTableChanged; // 15
     ControlOutput = iOriginal.ControlOutput; // 16
+    OpenedFolder = iOriginal.OpenedFolder; // 17
+    OpenedFile = iOriginal.OpenedFile; // 18
     RecentFolders = iOriginal.RecentFolders; // 100
     fileList = iOriginal.fileList; // 101
 

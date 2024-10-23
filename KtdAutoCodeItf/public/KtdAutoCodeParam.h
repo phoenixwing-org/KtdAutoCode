@@ -195,6 +195,22 @@ public:
     int ControlOutput;
 
     /**
+     * @brief Opened Folder
+     * @author LinLZ
+     * @date 2024-10-23
+     * @id 17
+     */
+    QString OpenedFolder;
+
+    /**
+     * @brief Opened File
+     * @author LinLZ
+     * @date 2024-10-23
+     * @id 18
+     */
+    QString OpenedFile;
+
+    /**
      * @brief Recent Folders
      * @author Kuntai
      * @date 2023-12-02

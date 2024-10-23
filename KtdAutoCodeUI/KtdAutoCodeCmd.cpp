@@ -414,6 +414,9 @@ int KtdAutoCodeCmd::onLoadModelFile(const QString& filePath) {
     KT_DEBUG_FUNCTION_NAME_QT() << filePath;
     KtinError error;
 
+    parameter->OpenedFile   = "";
+    parameter->OpenedFolder = "";
+
     // fetch data from network and/or file
     KtinLoadDelegate::getInstance()->fetchData(filePath, &error);
 
@@ -422,6 +425,10 @@ int KtdAutoCodeCmd::onLoadModelFile(const QString& filePath) {
         qDebug() << "load json file error:" << error.errorString();
         return KT_E_FILE_OPEN;
     }
+
+    parameter->OpenedFile   = parameter->CurrentFile;
+    parameter->OpenedFolder = parameter->CurrentFolder;
+
     return 0;
 }
 //--------------------------------------------------
@@ -565,13 +572,29 @@ int KtdAutoCodeCmd::onSave() {
     dialog->UpdateInfos(); // 更新信息
 
     // core->calculate(); // 仅供测试CLI调用VB
-    parameter->flagTableChanged = 0;
+
+    QString tempFile   = "";
+    QString tempFolder = "";
+    // 将table保存至table原有的文件夹和文件名下
+    // 临时存储当前路径
+    tempFile   = parameter->CurrentFile;
+    tempFolder = parameter->CurrentFolder;
+    // 使用table原有路径
+    parameter->CurrentFile   = parameter->OpenedFile;
+    parameter->CurrentFolder = parameter->OpenedFolder;
+
     if (parameter->CurrentFile.size() < 1) return KT_E_INVALIDARG; // 空文件名，不保存
 
     QString filePath = parameter->CurrentFolder + "/" + parameter->CurrentFile;
     int     code     = core->configOfClassSave(filePath);
 
-    // 输出信息
+    parameter->flagTableChanged = 0;
+
+    // 还原当前路径
+    parameter->CurrentFile   = tempFile;
+    parameter->CurrentFolder = tempFolder;
+
+    //  输出信息
     QString msg = QString("save file %1, code=%2").arg(filePath).arg(code);
     emit    sendOutputStr(msg);
     return code;
