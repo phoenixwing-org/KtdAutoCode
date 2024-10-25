@@ -197,7 +197,7 @@ KtCode KtdAtcTablePanel::onDataChanged() {
     if (!parameter) return KT_E_POINTER;
     // KT_INSIDE_LOG();
 
-    parameter->flagTableChanged = 1;
+    parameter->flagTableChanged = 101230;
     UpdateDialog();
 
     return 0;
@@ -281,7 +281,7 @@ int KtdAtcTablePanel::UpdateDialog() {
 
     _tableView->resizeColumnsToContents(); // 设置所有列宽度自适应内容
 
-    KtwBasePanel::setTitle(parameter->CurrentFile);
+    KtwBasePanel::setTitle(parameter->OpenedFile); // 打开的文档
     return 0;
 }
 //------------------------------------------------------------------

@@ -165,25 +165,34 @@ KtCode KtdAutoCodeCmd::judgeIfConvert() {
     return 0;
 }
 //------------------------------------------------
-KtCode KtdAutoCodeCmd::judgeIfSave() {
-    if (parameter->flagTableChanged == 1) {
+KtCode KtdAutoCodeCmd::judgeIfSave(bool clearIfNotSave) {
+    if (parameter->flagTableChanged != 0) {
         // 创建QMessageBox对象
         QMessageBox::StandardButton reply;
         reply = QMessageBox::question(dialog, "Confirm", "Do you want to save file changes?",
                                       QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel);
         if (reply == QMessageBox::Yes) {
             // 点击"Yes"：先保存文件
-            qDebug() << "Yes";
+            // qDebug() << "Yes";
             onSave();
+            if (parameter->flagTableChanged != 0) return 101228; // 保存失败
         }
         else if (reply == QMessageBox::No) {
             // 点击"No"：继续操作
-            qDebug() << "No";
+            // qDebug() << "No";
+            parameter->flagTableChanged = 0;
+            if (clearIfNotSave) {
+                parameter->OpenedFile   = "";
+                parameter->OpenedFolder = "";
+                // clear data
+                KtinLoadDelegate::getInstance()->fetchData("", NULL);
+            }
+            return 0;
         }
         else {
             // 点击"Cancel"、关闭对话框：退出
-            qDebug() << "Cancel";
-            return 1;
+            // qDebug() << "Cancel";
+            return 101229; // 取消关闭
         }
     }
     return 0;
@@ -202,7 +211,9 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
         return onReplace(false); // false:search
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.View.Refresh")) {
-        int code = dialog->UpdateDialog();
+        // 判断是否保存
+        int code = judgeIfSave(false /* 不保存时不清空*/); // 取消或者没有保存成功，不执行下一步
+        if (code == 0) code = dialog->UpdateDialog();
         // 输出信息
         QString msg = QString("Update Dialog, code=%2").arg(code);
         emit    sendOutputStr(msg);
@@ -237,21 +248,17 @@ int KtdAutoCodeCmd::onAction(const QString& iid, const QString& value) {
         if (dialog) dialog->closePrimarySideBar(); // close PrimarySideBar
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Project.Read")) {
-        if (judgeIfSave() != 0) return 0;
         onOpenCurrentFile(); // read current File
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Project.List")) {
-        if (judgeIfSave() != 0) return 0;
         onOpenCurrentFolder(); // read current List
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Project.ApplyAll")) {
-        if (judgeIfSave() != 0) return 0;
         onApplyAll(); // apply all
         emit sendAction("cn.kt.doc.AutoCode.Project.List", "");
     }
     else if (0 == iid.compare("cn.kt.doc.AutoCode.Project.ImportCsv")) {
         if (judgeIfConvert() != 0) return 0;
-        if (judgeIfSave() != 0) return 0;
         onConvertFiles(); // convert Files
         emit sendAction("cn.kt.doc.AutoCode.Project.List", "");
     }
@@ -325,6 +332,11 @@ int KtdAutoCodeCmd::onApply() {
 int KtdAutoCodeCmd::onApplyAll() {
     if (!parameter) return KT_E_POINTER;
     if (!core) return KT_E_POINTER;
+
+    // 判断是否保存
+    int code = judgeIfSave(true /* 不保存就清空*/);
+    if (code) return code; // 取消或者没有保存成功，不执行下一步
+
     QString OutputStr = "";
     // 读取json列表
     core->checkoutFileList();
@@ -363,6 +375,11 @@ int KtdAutoCodeCmd::onClone() {
 int KtdAutoCodeCmd::onConvertFiles() {
     if (!parameter) return KT_E_POINTER;
     if (!core) return KT_E_POINTER;
+
+    // 判断是否保存
+    int code = judgeIfSave(true /* 不保存就清空*/);
+    if (code) return code; // 取消或者没有保存成功，不执行下一步
+
     //  读取csv列表
     QStringList csvFileList = core->checkoutCSVFileList();
     for (int i = 0; i < csvFileList.size(); i++) {
@@ -411,7 +428,7 @@ int KtdAutoCodeCmd::onInsert() {
 //------------------------------------------------
 int KtdAutoCodeCmd::onLoadModelFile(const QString& filePath) {
     if (!parameter) return KT_E_POINTER;
-    KT_DEBUG_FUNCTION_NAME_QT() << filePath;
+    // KT_DEBUG_FUNCTION_NAME_QT() << filePath;
     KtinError error;
 
     parameter->OpenedFile   = "";
@@ -442,6 +459,11 @@ int KtdAutoCodeCmd::onMoveTableItems(int direction) {
 }
 //--------------------------------------------------
 int KtdAutoCodeCmd::onOpenCurrentFolder() {
+
+    // 判断是否保存
+    int code = judgeIfSave(true /* 不保存就清空*/);
+    if (code) return code; // 取消或者没有保存成功，不执行下一步
+
     if (parameter->CurrentFolder.size() < 4) return KT_E_INVALIDARG;
     if (!QDir(parameter->CurrentFolder).exists()) {
         QMessageBox::information(nullptr, "KtdAutoCode",
@@ -449,7 +471,7 @@ int KtdAutoCodeCmd::onOpenCurrentFolder() {
         return KT_E_FILE_EXISTS;
     }
 
-    int code = core->checkoutFileList();
+    code = core->checkoutFileList();
     if (code) {
         qDebug() << "onOpenCurrentFolder() error: " << code;
         return code;
@@ -471,6 +493,10 @@ int KtdAutoCodeCmd::onOpenCurrentFolder() {
 }
 //--------------------------------------------------
 int KtdAutoCodeCmd::onOpenCurrentFile() {
+    // 判断是否保存
+    int code = judgeIfSave(true /* 不保存就清空*/);
+    if (code) return code; // 取消或者没有保存成功，不执行下一步
+
     if (parameter->CurrentFile.size() < 3) return KT_E_INVALIDARG;
 
     // 加载文件
@@ -480,7 +506,7 @@ int KtdAutoCodeCmd::onOpenCurrentFile() {
     QString filePath = dir.filePath(parameter->CurrentFile);
     qDebug() << "filePath =" << filePath;
 
-    int code = onLoadModelFile(filePath);
+    code = onLoadModelFile(filePath);
 
     dialog->UpdateDialog();
     return code;
@@ -565,34 +591,19 @@ int KtdAutoCodeCmd::onReplace(bool isReplace) {
 }
 //---------------------------------------------------------------
 int KtdAutoCodeCmd::onSave() {
-    // KT_INSIDE_LOG();
     if (!core) return KT_E_POINTER;
     if (!dialog) return KT_E_POINTER;
 
     dialog->UpdateInfos(); // 更新信息
 
-    // core->calculate(); // 仅供测试CLI调用VB
+    // 将table保存至table原有的文件夹OpenedFolder和文件名OpenedFile下
+    if (parameter->OpenedFile.size() < 1) return KT_E_INVALIDARG; // 空文件名，不保存
 
-    QString tempFile   = "";
-    QString tempFolder = "";
-    // 将table保存至table原有的文件夹和文件名下
-    // 临时存储当前路径
-    tempFile   = parameter->CurrentFile;
-    tempFolder = parameter->CurrentFolder;
-    // 使用table原有路径
-    parameter->CurrentFile   = parameter->OpenedFile;
-    parameter->CurrentFolder = parameter->OpenedFolder;
-
-    if (parameter->CurrentFile.size() < 1) return KT_E_INVALIDARG; // 空文件名，不保存
-
-    QString filePath = parameter->CurrentFolder + "/" + parameter->CurrentFile;
+    // 保存文件
+    QString filePath = parameter->OpenedFolder + "/" + parameter->OpenedFile;
     int     code     = core->configOfClassSave(filePath);
-
-    parameter->flagTableChanged = 0;
-
-    // 还原当前路径
-    parameter->CurrentFile   = tempFile;
-    parameter->CurrentFolder = tempFolder;
+    // 保存成功，将table的修改标志置0
+    parameter->flagTableChanged = code;
 
     //  输出信息
     QString msg = QString("save file %1, code=%2").arg(filePath).arg(code);

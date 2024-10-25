@@ -78,6 +78,8 @@ KtCode KtdAtcConfigFilesPanel::build() {
     ui->listViewConfigFiles->setVisible(true);
     ui->listViewConfigFiles->setContentsMargins(10, 10, 10, 10);
 
+    ui->comboBoxRecentFolders->view()->setMinimumWidth(480); // 设置最小宽度
+
     // 无法连接，连接后会产生无限循环调用（comboBoxRecentFolders索引发生变更）
     //  SetAcceptOnNotifyOfValueChange(true);
     //  connect(ui->comboBoxRecentFolders, SIGNAL(currentIndexChanged(int)), this,
@@ -141,70 +143,6 @@ void KtdAtcConfigFilesPanel::setParameter(KtdAutoCodeParam_spr& smart) {
 //----------------------------------------
 int KtdAtcConfigFilesPanel::UpdateDialog() {
     if (nullptr == parameter) return 0;
-    // KT_INSIDE_LOG();
-
-    // //===========================================
-    // // Kt Auto Code: Param Update QT Dialog
-    // //===========================================
-
-    // // START KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE DIALOG
-
-    // // clang-format off
-
-    // // 1, CurrentFolder, ,NO ACTION, QLineEdit,0
-
-    // // 2, CurrentFile, ,NO ACTION, ,0
-
-    // // 3, NamePrefix, 
-    // ui->lineEditNamePrefix->setText( parameter->NamePrefix);
-
-    // // 4, NameMiddle, 
-    // ui->lineEditNameMiddle->setText( parameter->NameMiddle);
-
-    // // 5, NameSpace, 
-    // ui->lineEditNameSpace->setText( parameter->NameSpace);
-
-    // // 6, AppendFunction, 
-    // ui->comboBoxAppendFunction->setEditText(parameter->AppendFunction);
-
-    // // 7, suffixList, ,NO ACTION, ,0
-
-    // // 8, SearchStr, 
-    // ui->lineEditSearchStr->setText( parameter->SearchStr);
-
-    // // 9, ReplaceStr, 
-    // ui->lineEditReplaceStr->setText( parameter->ReplaceStr);
-
-    // // 10, IsSingleSuffix, ,NO ACTION, QCheckBox,0
-
-    // // 11, ControlReplace, 
-    // ui->checkBoxControlReplace0->setChecked( parameter->ControlReplace & (1<<0));
-    // ui->checkBoxControlReplace1->setChecked( parameter->ControlReplace & (1<<1));
-    // ui->checkBoxControlReplace2->setChecked( parameter->ControlReplace & (1<<2));
-    // ui->checkBoxControlReplace3->setChecked( parameter->ControlReplace & (1<<3));
-
-    // // 12, spModelMain, ,NO ACTION, ,0
-
-    // // 13, selectedRow, ,NO ACTION, ,0
-
-    // // 14, tempItem, ,NO ACTION, ,0
-
-    // // 15, flagTableChanged, ,NO ACTION, ,0
-
-    // // 16, ControlOutput, 
-    // ui->checkBoxControlOutput0->setChecked( parameter->ControlOutput & (1<<0));
-    // ui->checkBoxControlOutput1->setChecked( parameter->ControlOutput & (1<<1));
-
-    // // 17, OpenedFolder, ,NO ACTION, QLineEdit,0
-
-    // // 18, OpenedFile, ,NO ACTION, ,0
-
-    // // 100, RecentFolders, ,NO ACTION, QComboBox,0
-
-    // // 101, fileList, ,NO ACTION, ,0
-
-    // // clang-format on
-    // // END KEVIN CAA WIZARD SECTION KtdAutoCodeParam QT UPDATE DIALOG
 
     //=User code here:==========================================
 

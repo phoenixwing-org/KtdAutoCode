@@ -135,9 +135,10 @@ public:
     /**
      * @brief judge If Save
      *
+     * @param clearIfNotSave clear if not save
      * @return void
      */
-    KtCode judgeIfSave();
+    KtCode judgeIfSave(bool clearIfNotSave);
 
 public slots:
 

@@ -8,6 +8,7 @@
  */
 
 // Qt
+#include <QAbstractItemView>
 #include <QComboBox>
 
 // Ktin
@@ -27,6 +28,8 @@ QWidget* KtdAutoCodeComboBoxDelegate::createEditor(QWidget*                    p
                                                    const QStyleOptionViewItem& option,
                                                    const QModelIndex&          index) const {
     QComboBox* comboBox = new QComboBox(parent);
+    comboBox->view()->setMinimumWidth(150); // 设置最小宽度为 150 像素，你可以根据需要调整这个值
+
     comboBox->addItems(_options);
     return comboBox;
 }

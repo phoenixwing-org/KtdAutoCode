@@ -70,12 +70,15 @@ KtCode KtinLoadDelegate::fetchData(const QString& filePath, KtinError* error) {
     // 获取文件后缀
     QString fileExtension = QFileInfo(filePath).suffix().toLower();
 
-    qDebug() << "文件后缀: " << fileExtension;
+    // qDebug() << "文件后缀: " << fileExtension;
     if (fileExtension == "csv") {
         return fetchDataCsv(filePath, error);
     }
     else if (fileExtension == "json") {
         return fetchDataJson(filePath, error);
+    }
+    else {
+        fetchDataJson("", error);
     }
     return KT_E_INVALIDARG;
 }
@@ -230,6 +233,8 @@ KtCode KtinLoadDelegate::loadDataJson() {
 
         return 0;
     }
+
+    return 0;
 }
 //------------------------------------------------
 void KtinLoadDelegate::loadModelFromSwap(KtdAutoCodeTableModel* model) {
