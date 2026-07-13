@@ -1,6 +1,6 @@
 /**
  * @copyright   Shanghai Kuntai Software Technology Co., Ltd. 2022
- * @license     LGPL 3.0
+ * SPDX-License-Identifier: Apache-2.0
  * @author      Kuntai
  * @file        KtdAtcCodePropertyPanel.cpp
  */

@@ -1,6 +1,6 @@
 /**
  * @copyright   Shanghai Kuntai Software Technology Co., Ltd. 2021
- * @license     Shanghai Kuntai Private license.
+ * SPDX-License-Identifier: Apache-2.0
  * @author      Kuntai
  * @file        KtdAutoCodeUI.h
  * @version		V1.0

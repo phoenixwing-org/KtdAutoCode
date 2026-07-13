@@ -1,6 +1,6 @@
 /**
  * @copyright   Shanghai Kuntai Software Technology Co., Ltd. 2022
- * @license     Private License
+ * SPDX-License-Identifier: Apache-2.0
  * @author      Kuntai
  * @file        KtdAutoCodeItem.h
  * @version		V1.0

@@ -1,6 +1,6 @@
 /**
  * @copyright   Shanghai Kuntai Software Technology Co., Ltd. 2023
- * @license     Shanghai Kuntai Private license.
+ * SPDX-License-Identifier: Apache-2.0
  * @author      Kuntai
  * @file        KtdAutoCodeView.h
  * @brief       Auto Code View class
