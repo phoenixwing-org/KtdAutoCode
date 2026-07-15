@@ -4,8 +4,8 @@
             "name": "Windows",
             "includePath": [
                 "${workspaceFolder}/**",
-                "${KT_ROOT}/kt/core/include/**",
-                "${KT_ROOT}/kt/viewer/include/**",
+                "${ROOT_DIR}/kt/core/include/**",
+                "${ROOT_DIR}/kt/viewer/include/**",
                 "${QT5_DIR}/include/QtWidgets/**",
                 "${QT5_DIR}/include/QtCore/**"
             ],

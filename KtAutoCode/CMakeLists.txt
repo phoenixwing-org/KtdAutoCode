@@ -41,9 +41,9 @@ ENDIF ()
 include_directories (
   ../KtdAutoCodeUI/public
   ../KtdAutoCodeUI
-  ${KT_ROOT_CORE}/include
-  ${KT_ROOT_VIEWER}/include
-  ${KT_3rdParty}/spdlog/include
+  ${ROOT_DIR_CORE}/include
+  ${ROOT_DIR_VIEWER}/include
+  ${ROOT_DIR_3rdParty}/spdlog/include
 ) 
 
 # 将项目中的源文件添加到列表中
