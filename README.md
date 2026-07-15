@@ -14,4 +14,4 @@
 
 当前构建需要 Qt5、spdlog、nlohmann/json，以及内部基础设施 `KtCore`、`KtViewer`、`KtdBase`、`KtwWidgets`、`KtdMainUI`。这五个库属于同一套内部基础设施，均不在本次开源范围，将在后续单独处理；在此之前，本项目不保证可独立构建。
 
-有关发布顺序、许可证迁移和第三方声明，请参阅父仓库的 [开源迁移计划](../doc/OPEN_SOURCE_AUDIT.md)。
+依赖版本、许可证和发布核对项见本仓库的 [第三方声明](THIRD_PARTY_NOTICES.md)。贡献和安全报告要求见 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [SECURITY.md](SECURITY.md)；聚合仓库中的 [开源迁移计划](../doc/OPEN_SOURCE_AUDIT.md) 仅作为补充材料。
