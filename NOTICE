@@ -2,9 +2,9 @@ KtdAutoCode license transition notice
 
 Copyright (c) 2021-2023 Shanghai Kuntai Software Technology Co., Ltd.
 
-The project-owned C/C++ files that carry the SPDX identifier
-Apache-2.0 are licensed under the Apache License, Version 2.0. A complete
-copy is provided in LICENSES/Apache-2.0.txt.
+All project-owned content in this repository is licensed under the Apache
+License, Version 2.0. A complete copy is provided in LICENSE.
 
-This notice does not change the license of third-party components or the
-excluded internal infrastructure described in the repository documentation.
+Third-party components, source files, and redistributed materials retain their
+own copyright notices and license terms. See THIRD_PARTY_NOTICES.md in the
+aggregate repository for the current dependency inventory.
